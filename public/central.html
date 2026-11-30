@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central do Instituto</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D3B4E">
+<link rel="icon" href="/ia-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --azul:#0D3B4E; --azul2:#145066; --ouro:#D4B483; --marfim:#F8F6EF; --tinta:#1E2A2F; --fraco:#5E6B6F; --linha:#E2DED2; --erro:#B3261E; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--marfim); color:var(--tinta); font:14px/1.5 Montserrat,system-ui,sans-serif; }
+  header{ background:linear-gradient(150deg,var(--azul),var(--azul2)); color:#fff; padding:22px 20px 28px; }
+  .topo{ max-width:1000px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .topo img{ width:58px; height:58px; border-radius:50%; box-shadow:0 4px 18px rgba(0,0,0,.3); }
+  .topo h1{ font:700 23px 'Playfair Display',serif; margin:0; }
+  .topo .sub{ color:var(--ouro); font-size:11.5px; letter-spacing:1.6px; text-transform:uppercase; }
+  .topo .acoes{ margin-left:auto; font-size:12.5px; }
+  .topo button{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; margin-left:8px; }
+  main{ max-width:1000px; margin:-14px auto 0; padding:0 16px 40px; }
+  .ola{ background:#fff; border:1px solid var(--linha); border-radius:14px; padding:12px 16px; margin-bottom:14px; }
+  .grade{ display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+  .pilar{ background:#fff; border:1px solid var(--linha); border-top:6px solid var(--cor); border-radius:16px; padding:16px; display:flex; flex-direction:column; }
+  .pilar h2{ font:700 19px 'Playfair Display',serif; margin:0; color:var(--azul); display:flex; align-items:center; gap:8px; }
+  .pilar .desc{ color:var(--fraco); font-size:12.5px; margin:2px 0 12px; }
+  .nums{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+  .num{ background:var(--fundo); border-radius:12px; padding:10px 8px; text-align:center; }
+  .num .v{ font:700 22px 'Playfair Display',serif; color:var(--azul); } .num .k{ font-size:11px; color:var(--fraco); line-height:1.3; }
+  .num.alerta .v{ color:var(--erro); }
+  .btn{ border:none; border-radius:999px; padding:11px 16px; font:600 13.5px Montserrat,sans-serif; cursor:pointer; background:var(--azul); color:#fff; width:100%; margin-top:auto; }
+  .btn.leve{ background:transparent; color:var(--azul); border:1px solid var(--azul); }
+  .mini{ margin-top:auto; }
+  input{ width:100%; padding:10px; border:1px solid var(--linha); border-radius:9px; font:inherit; margin-top:6px; }
+  .muted{ color:var(--fraco); font-size:12.5px; }
+  .msg{ font-size:12.5px; color:var(--erro); min-height:16px; margin-top:6px; }
+  .hide{ display:none !important; }
+  #entrada{ max-width:420px; margin:30px auto; background:#fff; border:1px solid var(--linha); border-radius:16px; padding:20px; }
+  #entrada h2{ font:700 20px 'Playfair Display',serif; color:var(--azul); margin:0 0 4px; }
+  .opc{ border:1px solid var(--linha); border-radius:12px; padding:12px; margin-top:12px; }
+  .opc summary{ cursor:pointer; font-weight:600; }
+  .pri{ font-size:11.5px; color:var(--fraco); margin-top:12px; border-top:1px dashed var(--linha); padding-top:8px; }
+</style>
+</head>
+<body>
+<header><div class="topo">
+  <img src="/logo-instituto.png" alt="">
+  <div><div class="sub">Instituto Américo · equipe</div><h1>Central do Instituto</h1></div>
+  <div class="acoes hide" id="acoes"><span id="quem"></span><button type="button" id="btnSair">Sair de tudo</button></div>
+</div></header>
+
+<main>
+  <!-- primeira entrada -->
+  <section id="entrada" class="hide">
+    <h2>Entrar na Central</h2>
+    <p class="muted" style="margin:0">Use o acesso que você já tem. Depois você pode conectar os outros pilares aqui dentro.</p>
+    <details class="opc" open><summary>🧠 Sou terapeuta (acesso da Terapia)</summary>
+      <input id="tUser" placeholder="Usuário ou e-mail" autocomplete="username"><input id="tSenha" type="password" placeholder="Senha" autocomplete="current-password">
+      <button class="btn" style="margin-top:10px" type="button" id="btnTer">Entrar</button><div class="msg" id="tMsg"></div></details>
+    <details class="opc"><summary>💚 Sou da equipe Social</summary>
+      <input id="sUser" placeholder="Usuário" autocomplete="username"><input id="sSenha" type="password" placeholder="Senha" autocomplete="current-password">
+      <button class="btn" style="margin-top:10px" type="button" id="btnSoc">Entrar</button><div class="msg" id="sMsg"></div></details>
+    <details class="opc"><summary>🔑 Sou o administrador do Instituto</summary>
+      <input id="aChave" type="password" placeholder="Chave de administrador" autocomplete="off">
+      <button class="btn" style="margin-top:10px" type="button" id="btnAdm">Entrar</button><div class="msg" id="aMsg"></div></details>
+  </section>
+
+  <section id="painel" class="hide">
+    <div class="ola" id="ola"></div>
+    <div class="grade">
+      <div class="pilar" id="pTer" style="--cor:#B8912F;--fundo:#F5ECD8">
+        <h2>🧠 Terapia</h2><div class="desc">TriLumen · acompanhamento terapêutico com a Lúmen</div>
+        <div id="cTer"></div></div>
+      <div class="pilar" id="pSoc" style="--cor:#7F8F7A;--fundo:#E7ECE4">
+        <h2>💚 Américo Social</h2><div class="desc">Dignidade e cuidado · famílias, cestas e atendimentos</div>
+        <div id="cSoc"></div></div>
+      <div class="pilar" style="--cor:#2F6EA5;--fundo:#E1EBF5">
+        <h2>📘 Américo Futuro</h2><div class="desc">Educação e capacitação · cursos no portal</div>
+        <p class="muted">Alunos, matrículas e cursos ficam no portal de membros do Instituto.</p>
+        <a class="btn" style="text-align:center;text-decoration:none" id="lFuturo" target="_blank" rel="noopener">Abrir o portal (admin) ↗</a></div>
+      <div class="pilar" style="--cor:#6B4C9A;--fundo:#ECE5F5">
+        <h2>🌱 Américo Desenvolve</h2><div class="desc">Desenvolvimento pessoal · treinamentos no portal</div>
+        <p class="muted">Treinamentos e progresso dos alunos ficam no portal de membros do Instituto.</p>
+        <a class="btn" style="text-align:center;text-decoration:none" id="lDesenvolve" target="_blank" rel="noopener">Abrir o portal (admin) ↗</a></div>
+    </div>
+    <p class="pri">🔒 A Central mostra só números gerais. Conversas, fichas e dados das famílias ficam dentro de cada painel, visíveis só para quem tem permissão (na Terapia, só a terapeuta responsável).</p>
+  </section>
+</main>
+
+<script>
+// endereço do admin do portal de cursos (Futuro e Desenvolve)
+const PORTAL_ADMIN = 'https://institutoamerico.com.br/admin';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// mesmos lugares que os painéis usam: ao abrir um painel, ele já entra sozinho
+const S = {
+  get chave(){ try{ return sessionStorage.getItem('lumen_admin_key') || ''; }catch(_){ return ''; } },
+  get ter(){ try{ return localStorage.getItem('trilumen_mentor_token') || ''; }catch(_){ return ''; } },
+  get soc(){ try{ return sessionStorage.getItem('soc_eq_token') || ''; }catch(_){ return ''; } },
+  set(k, v, local){ try{ const st = local ? localStorage : sessionStorage; v ? st.setItem(k, v) : st.removeItem(k); }catch(_){} }
+};
+$('lFuturo').href = PORTAL_ADMIN; $('lDesenvolve').href = PORTAL_ADMIN;
+
+async function req(url, opt){ const r = await fetch(url, opt); const j = await r.json().catch(() => ({})); if(!r.ok) throw Object.assign(new Error(j.error || 'erro'), { status:r.status }); return j; }
+const num = (v, k, alerta) => '<div class="num'+(alerta && v > 0 ? ' alerta' : '')+'"><div class="v">'+(v == null ? '—' : v)+'</div><div class="k">'+k+'</div></div>';
+
+// ---- entradas ----
+async function loginTerapia(u, s){ const d = await req('/api/mentor/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ login:u, password:s }) });
+  S.set('trilumen_mentor_token', d.token, true); S.set('lumen_admin_key', ''); return d; }
+async function loginSocial(u, s){ const d = await req('/api/social/equipe/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ usuario:u, senha:s }) });
+  S.set('soc_eq_token', d.token); S.set('soc_eq_chave', ''); return d; }
+async function loginAdm(k){
+  await req('/api/social/equipe/eu', { headers:{ 'X-Admin-Key':k } });   // confere a chave
+  S.set('lumen_admin_key', k); S.set('soc_eq_chave', k); S.set('trilumen_mentor_token', '', true); S.set('soc_eq_token', '');
+}
+$('btnTer').onclick = async () => { $('tMsg').textContent = ''; try{ await loginTerapia($('tUser').value.trim(), $('tSenha').value); montar(); }catch(e){ $('tMsg').textContent = e.message; } };
+$('btnSoc').onclick = async () => { $('sMsg').textContent = ''; try{ await loginSocial($('sUser').value.trim(), $('sSenha').value); montar(); }catch(e){ $('sMsg').textContent = e.message; } };
+$('btnAdm').onclick = async () => { $('aMsg').textContent = ''; try{ await loginAdm($('aChave').value.trim()); montar(); }catch(e){ $('aMsg').textContent = 'Chave inválida.'; } };
+$('btnSair').onclick = () => { ['lumen_admin_key','soc_eq_token','soc_eq_chave'].forEach(k => S.set(k, '')); S.set('trilumen_mentor_token', '', true); montar(); };
+
+// ---- cartões ----
+async function cartaoTerapia(){
+  const c = $('cTer');
+  if(S.chave){
+    try{ const d = await req('/api/admin/orgs?key=' + encodeURIComponent(S.chave));
+      const ativas = d.orgs.filter(o => o.status === 'ativa');
+      c.innerHTML = '<div class="nums">'+num(ativas.length,'clínicas ativas')+num(ativas.reduce((a,o) => a + Number(o.pessoas||0), 0),'pacientes cadastrados')+num(d.orgs.filter(o => o.status !== 'ativa').length,'pausadas')+'</div>'+
+        '<p class="muted">Como administrador você vê as licenças e os clientes. Os pacientes ficam só com cada terapeuta.</p>'+
+        '<button class="btn" type="button" onclick="location.href=\'/painel.html\'">Abrir administração da Terapia →</button>';
+      return 'adm';
+    }catch(_){}
+  }
+  if(S.ter){
+    try{
+      const me = await req('/api/mentor/me', { headers:{ Authorization:'Bearer ' + S.ter } });
+      const [ov, on] = await Promise.all([ req('/api/admin/overview', { headers:{ Authorization:'Bearer ' + S.ter } }), req('/api/admin/online', { headers:{ Authorization:'Bearer ' + S.ter } }).catch(() => ({ online:[] })) ]);
+      const st = ov.stats || {};
+      c.innerHTML = '<div class="nums">'+num(st.pessoas,'pacientes')+num((on.online||[]).length,'online agora')+num(st.alertas,'alertas',true)+'</div>'+
+        '<p class="muted">'+esc(me.org && (me.org.marca_nome || me.org.nome) || '')+'</p>'+
+        '<button class="btn" type="button" onclick="location.href=\'/painel.html\'">Abrir painel da Terapia →</button>';
+      return esc(me.org && (me.org.marca_nome || me.org.nome) || 'Terapia');
+    }catch(_){ S.set('trilumen_mentor_token', '', true); }
+  }
+  c.innerHTML = '<div class="mini"><p class="muted">Conecte com o seu acesso da Terapia.</p><input id="xTU" placeholder="Usuário ou e-mail"><input id="xTS" type="password" placeholder="Senha">'+
+    '<button class="btn leve" style="margin-top:10px" type="button" id="xTB">Conectar Terapia</button><div class="msg" id="xTM"></div></div>';
+  $('xTB').onclick = async () => { try{ await loginTerapia($('xTU').value.trim(), $('xTS').value); montar(); }catch(e){ $('xTM').textContent = e.message; } };
+  return null;
+}
+async function cartaoSocial(){
+  const c = $('cSoc');
+  const h = S.soc ? { Authorization:'Bearer ' + S.soc } : (S.chave ? { 'X-Admin-Key':S.chave } : null);
+  if(h){
+    try{
+      const [eu, r] = await Promise.all([ req('/api/social/equipe/eu', { headers:h }), req('/api/social/equipe/resumo', { headers:h }) ]);
+      c.innerHTML = '<div class="nums">'+num(r.aguardando,'aguardando o 1º encontro',true)+num(r.abertos,'pedidos em aberto',true)+num(r.cestas_mes,'cestas no mês')+'</div>'+
+        '<p class="muted">'+r.familias+' famílias cadastradas · '+r.atendidos_mes+' atendimentos concluídos no mês</p>'+
+        '<button class="btn" type="button" onclick="location.href=\'/social-painel.html\'">Abrir painel Social →</button>';
+      return eu.nome + ' (' + eu.papel + ')';
+    }catch(_){ S.set('soc_eq_token', ''); }
+  }
+  c.innerHTML = '<div class="mini"><p class="muted">Conecte com o seu acesso da equipe Social.</p><input id="xSU" placeholder="Usuário"><input id="xSS" type="password" placeholder="Senha">'+
+    '<button class="btn leve" style="margin-top:10px" type="button" id="xSB">Conectar Social</button><div class="msg" id="xSM"></div></div>';
+  $('xSB').onclick = async () => { try{ await loginSocial($('xSU').value.trim(), $('xSS').value); montar(); }catch(e){ $('xSM').textContent = e.message; } };
+  return null;
+}
+
+async function montar(){
+  if(!S.chave && !S.ter && !S.soc){ $('entrada').classList.remove('hide'); $('painel').classList.add('hide'); $('acoes').classList.add('hide'); return; }
+  $('entrada').classList.add('hide'); $('painel').classList.remove('hide'); $('acoes').classList.remove('hide');
+  $('cTer').innerHTML = $('cSoc').innerHTML = '<p class="muted">carregando…</p>';
+  const [t, s] = await Promise.all([cartaoTerapia(), cartaoSocial()]);
+  if(!S.chave && !S.ter && !S.soc){ montar(); return; }
+  const h = new Date().getHours();
+  $('quem').textContent = S.chave ? 'Administrador' : (s || t || '');
+  $('ola').innerHTML = '<b>' + (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + '!</b> ' +
+    (S.chave ? 'Você está como administrador: todos os pilares conectados.' : 'Pilares conectados: ' + [t && 'Terapia', s && 'Social'].filter(Boolean).join(' e ') + '. Os outros você conecta no próprio cartão.');
+}
+montar();
+setInterval(() => { if(document.visibilityState === 'visible' && !$('painel').classList.contains('hide') && !document.activeElement.matches('input')) montar(); }, 60000);
+</script>
+</body>
+</html>

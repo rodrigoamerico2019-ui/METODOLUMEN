@@ -2031,6 +2031,10 @@ app.use((req, res, next) => {
   next();
 });
 
+// atalhos do ecossistema Instituto Américo
+app.get(['/central', '/equipe'], (req, res) => res.redirect('/central.html'));
+app.get(['/inicio', '/social'], (req, res) => res.redirect(req.path === '/social' ? '/social.html' : '/inicio.html'));
+
 // Américo Social: módulo separado (cadastro da família, pedidos, painel da equipe)
 registrarSocial(app, { pool: dbPool, sendWhatsApp, adminKey: String(process.env.ADMIN_KEY || '').trim() });
 
