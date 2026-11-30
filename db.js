@@ -13,6 +13,7 @@ const pool = process.env.DATABASE_URL
   : null;
 
 export const dbReady = !!pool;
+export { pool as dbPool };
 
 // --- cria as tabelas na subida (idempotente) ---
 export async function initDb() {

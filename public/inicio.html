@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instituto Américo</title>
+<meta name="theme-color" content="#0D3B4E">
+<meta name="description" content="Instituto Américo · Um lugar de novos começos. Terapia, Américo Social, Américo Futuro e Américo Desenvolve.">
+<link rel="icon" href="/ia-icon-192.png">
+<link rel="apple-touch-icon" href="/ia-apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --azul:#0D3B4E; --ouro:#D4B483; --marfim:#F8F6EF; --tinta:#1E2A2F; --fraco:#5E6B6F; --linha:#E2DED2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; background:radial-gradient(circle at 50% -10%, #1B5A70 0%, var(--azul) 55%, #08293A 100%); color:#fff; font:15px/1.5 Montserrat,system-ui,sans-serif; }
+  main{ max-width:520px; margin:0 auto; padding:34px 16px 40px; text-align:center; }
+  .logo{ width:120px; height:120px; border-radius:50%; box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  h1{ font:700 26px 'Playfair Display',serif; margin:16px 0 2px; letter-spacing:.4px; }
+  .slogan{ color:var(--ouro); font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+  .intro{ opacity:.85; margin:14px 0 22px; font-size:14px; }
+  .porta{ display:flex; align-items:center; gap:14px; text-align:left; text-decoration:none; color:var(--tinta); background:var(--marfim); border-radius:18px; padding:16px; margin:12px 0; border-left:6px solid var(--cor); box-shadow:0 6px 22px rgba(0,0,0,.18); transition:transform .15s; }
+  .porta:active{ transform:scale(.98); }
+  .porta .ic{ width:50px; height:50px; flex:0 0 50px; border-radius:14px; display:grid; place-items:center; font-size:26px; background:var(--fundo); }
+  .porta b{ display:block; font:700 17px 'Playfair Display',serif; color:var(--azul); }
+  .porta span{ font-size:13px; color:var(--fraco); }
+  .porta .seta{ margin-left:auto; color:var(--cor); font-size:22px; }
+  footer{ opacity:.7; font-size:12px; margin-top:26px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/logo-instituto.png" alt="Instituto Américo">
+  <h1>Instituto Américo</h1>
+  <div class="slogan">Um lugar de novos começos</div>
+  <p class="intro">Escolha por onde você quer seguir.</p>
+
+  <a class="porta" href="/" style="--cor:#B8912F;--fundo:#F5ECD8">
+    <div class="ic">🧠</div><div><b>Terapia</b><span>Acompanhamento com o seu terapeuta e a Lúmen. Acesso por convite.</span></div><div class="seta">›</div></a>
+  <a class="porta" href="/social.html" style="--cor:#7F8F7A;--fundo:#E7ECE4">
+    <div class="ic">💚</div><div><b>Américo Social</b><span>Dignidade e cuidado: cadastro da família, cesta básica, atendimentos e ajuda.</span></div><div class="seta">›</div></a>
+  <a class="porta" id="pFuturo" href="#" target="_blank" rel="noopener" style="--cor:#2F6EA5;--fundo:#E1EBF5">
+    <div class="ic">📘</div><div><b>Américo Futuro</b><span>Educação e capacitação. Conhecimento que abre caminhos.</span></div><div class="seta">›</div></a>
+  <a class="porta" id="pDesenvolve" href="#" target="_blank" rel="noopener" style="--cor:#6B4C9A;--fundo:#ECE5F5">
+    <div class="ic">🌱</div><div><b>Américo Desenvolve</b><span>Desenvolvimento pessoal. Transformação que começa por dentro.</span></div><div class="seta">›</div></a>
+
+  <footer>Cuidando de pessoas. Fortalecendo vidas.</footer>
+</main>
+<script>
+  // Futuro e Desenvolve ficam no portal de membros do Instituto
+  const PORTAL = 'https://institutoamerico.com.br';
+  document.getElementById('pFuturo').href = PORTAL;
+  document.getElementById('pDesenvolve').href = PORTAL;
+</script>
+</body>
+</html>

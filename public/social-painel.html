@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Américo Social</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/ia-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --azul:#0D3B4E; --azul2:#145066; --ouro:#D4B483; --salvia:#7F8F7A; --salvia-cl:#E7ECE4; --marfim:#F8F6EF; --tinta:#1E2A2F; --fraco:#5E6B6F; --linha:#E2DED2; --ok:#2E7D4F; --erro:#B3261E; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--marfim); color:var(--tinta); font:14px/1.5 Montserrat,system-ui,sans-serif; }
+  header{ background:var(--azul); color:#fff; padding:12px 18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  header img{ width:38px; height:38px; border-radius:50%; }
+  header h1{ font:700 18px 'Playfair Display',serif; margin:0; }
+  header .sub{ font-size:11px; color:var(--ouro); letter-spacing:1.2px; text-transform:uppercase; }
+  header .eu{ margin-left:auto; font-size:12.5px; opacity:.9; }
+  header button{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:5px 12px; cursor:pointer; font:inherit; font-size:12px; margin-left:8px; }
+  nav{ display:flex; gap:6px; padding:10px 18px; background:#fff; border-bottom:1px solid var(--linha); overflow-x:auto; }
+  nav button{ border:none; background:transparent; padding:8px 14px; border-radius:999px; font:600 13.5px Montserrat,sans-serif; color:var(--fraco); cursor:pointer; white-space:nowrap; }
+  nav button.on{ background:var(--azul); color:#fff; }
+  main{ max-width:1100px; margin:0 auto; padding:16px; }
+  .kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi{ background:#fff; border:1px solid var(--linha); border-radius:14px; padding:12px 14px; }
+  .kpi .v{ font:700 24px 'Playfair Display',serif; color:var(--azul); } .kpi .k{ font-size:12px; color:var(--fraco); }
+  .card{ background:#fff; border:1px solid var(--linha); border-radius:14px; padding:14px 16px; margin:10px 0; }
+  h2{ font:700 18px 'Playfair Display',serif; color:var(--azul); margin:0 0 10px; }
+  table{ width:100%; border-collapse:collapse; }
+  th,td{ text-align:left; padding:9px 8px; border-bottom:1px solid var(--linha); vertical-align:top; }
+  th{ font-size:11.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--fraco); }
+  tr.clic{ cursor:pointer; } tr.clic:hover{ background:var(--marfim); }
+  .chip{ display:inline-block; font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; background:var(--salvia-cl); color:#3F5139; white-space:nowrap; }
+  .chip.recebido,.chip.em_analise,.chip.novo{ background:#FFF3DA; color:#8A5A00; }
+  .chip.agendado,.chip.aprovado,.chip.pronto_retirada{ background:#E1EEF6; color:var(--azul); }
+  .chip.entregue,.chip.conhecida{ background:#E3F1E7; color:var(--ok); }
+  .chip.recusado,.chip.cancelado,.chip.inativa{ background:#F6E3E1; color:var(--erro); }
+  .pri{ font-size:11px; font-weight:700; } .pri.alta{ color:var(--erro); } .pri.media{ color:#8A5A00; } .pri.normal{ color:var(--fraco); }
+  .muted{ color:var(--fraco); font-size:12.5px; }
+  input,select,textarea{ width:100%; padding:10px; border:1px solid var(--linha); border-radius:9px; font:inherit; background:#fff; }
+  textarea{ min-height:70px; }
+  label{ display:block; font-size:12px; font-weight:600; color:var(--fraco); margin:10px 0 4px; }
+  .btn{ border:none; border-radius:999px; padding:10px 18px; font:600 13.5px Montserrat,sans-serif; cursor:pointer; background:var(--azul); color:#fff; }
+  .btn.leve{ background:transparent; color:var(--azul); border:1px solid var(--azul); }
+  .btn.ouro{ background:var(--ouro); color:var(--azul); }
+  .filtros{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; } .filtros select{ width:auto; }
+  .hide{ display:none !important; }
+  .modal{ position:fixed; inset:0; background:rgba(13,59,78,.45); display:flex; align-items:flex-start; justify-content:center; padding:30px 12px; overflow:auto; z-index:40; }
+  .modal .caixa{ background:var(--marfim); border-radius:16px; width:100%; max-width:760px; padding:18px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tl{ border-left:2px solid var(--linha); padding-left:10px; margin:6px 0 0 4px; font-size:12.5px; color:var(--fraco); }
+  #login{ max-width:400px; margin:60px auto; }
+  .msg{ font-size:13px; margin-top:8px; min-height:16px; } .msg.erro{ color:var(--erro); }
+  @media (max-width:700px){ .grid2{ grid-template-columns:1fr; } .esconde-m{ display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="/ia-icon-192.png" alt=""><div><div class="sub">Instituto Américo</div><h1>Painel Américo Social</h1></div>
+  <div class="eu hide" id="eu"></div>
+</header>
+
+<div id="login" class="card">
+  <h2>Entrar na equipe</h2>
+  <label>Usuário</label><input id="lUser" autocomplete="username">
+  <label>Senha</label><input id="lSenha" type="password" autocomplete="current-password">
+  <button class="btn" style="margin-top:14px;width:100%" id="btnLogin" type="button">Entrar</button>
+  <details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Sou o administrador do Instituto</summary>
+    <label>Chave de administrador</label><input id="lChave" type="password" autocomplete="off">
+    <button class="btn leve" style="margin-top:10px;width:100%" id="btnChave" type="button">Entrar com a chave</button>
+  </details>
+  <div class="msg" id="lMsg"></div>
+</div>
+
+<div id="app" class="hide">
+  <nav id="nav">
+    <button data-v="fila" class="on">📥 Pedidos</button>
+    <button data-v="familias">🏠 Famílias</button>
+    <button data-v="avisos">📢 Avisos</button>
+    <button data-v="equipe" id="navEquipe">👥 Equipe</button>
+  </nav>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <section id="v-fila">
+      <div class="filtros">
+        <select id="fStatus"><option value="abertos">Em aberto</option><option value="todos">Todos</option></select>
+        <select id="fTipo"><option value="">Todos os tipos</option></select>
+      </div>
+      <div class="card" style="padding:4px 8px"><table><thead><tr><th>Prioridade</th><th>Pedido</th><th>Família</th><th class="esconde-m">Bairro</th><th>Situação</th><th class="esconde-m">Data</th></tr></thead><tbody id="tFila"></tbody></table></div>
+    </section>
+    <section id="v-familias" class="hide">
+      <div class="filtros"><select id="fFam"><option value="">Todas</option><option value="novo">Aguardando o primeiro encontro</option><option value="conhecida">Acompanhadas</option><option value="inativa">Inativas</option></select>
+        <input id="fBusca" placeholder="Buscar por nome ou bairro" style="max-width:280px"></div>
+      <div class="card" style="padding:4px 8px"><table><thead><tr><th>Prioridade</th><th>Responsável</th><th>Pessoas</th><th class="esconde-m">Bairro</th><th>Situação</th><th class="esconde-m">Última cesta</th></tr></thead><tbody id="tFam"></tbody></table></div>
+    </section>
+    <section id="v-avisos" class="hide">
+      <div class="card"><h2>Novo aviso para as famílias</h2>
+        <label>Título</label><input id="aTit" placeholder="Ex.: Distribuição de cestas sábado às 9h">
+        <label>Texto</label><textarea id="aTxt"></textarea>
+        <button class="btn" style="margin-top:10px" id="btnAviso" type="button">Publicar aviso</button></div>
+      <div id="lAvisos"></div>
+    </section>
+    <section id="v-equipe" class="hide">
+      <div class="card"><h2>Adicionar pessoa à equipe</h2>
+        <div class="grid2"><div><label>Nome</label><input id="mNome"></div><div><label>Usuário (para entrar)</label><input id="mUser" placeholder="ex.: maria.silva"></div>
+        <div><label>Senha inicial (mín. 6)</label><input id="mSenha" type="password" autocomplete="new-password"></div>
+        <div><label>Papel</label><select id="mPapel"><option value="voluntario">Voluntário(a)</option><option value="coordenador">Coordenador(a)</option></select></div>
+        <div><label>Celular (opcional)</label><input id="mTel" inputmode="tel"></div></div>
+        <button class="btn" style="margin-top:12px" id="btnMembro" type="button">Adicionar</button> <span class="muted" id="mMsg"></span>
+        <p class="muted" style="margin-top:10px">Coordenadores aprovam, gerenciam a equipe e veem tudo. Voluntários atendem a fila de pedidos e as famílias.</p></div>
+      <div class="card" style="padding:4px 8px"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Papel</th><th>Último acesso</th><th></th></tr></thead><tbody id="tEq"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hide" id="modal"><div class="caixa" id="mBody"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dataBR = d => d ? new Date(d).toLocaleDateString('pt-BR') : '—';
+const dataHora = d => d ? new Date(d).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+const PRI = { alta:'● Alta', media:'● Média', normal:'○ Normal' };
+const MORADIA = { propria:'Própria', alugada:'Alugada', cedida:'Cedida / de favor', ocupacao:'Ocupação', rua:'Situação de rua', outra:'Outra' };
+let TOKEN = null, CHAVE = null, EU = null, TIPOS = {}, STATUS = {}, FAMS = [];
+try{ TOKEN = sessionStorage.getItem('soc_eq_token'); CHAVE = sessionStorage.getItem('soc_eq_chave'); }catch(_){}
+async function api(url, corpo){
+  const h = { 'Content-Type':'application/json' };
+  if(TOKEN) h.Authorization = 'Bearer ' + TOKEN; if(CHAVE) h['X-Admin-Key'] = CHAVE;
+  const r = await fetch(url, { method: corpo ? 'POST' : 'GET', headers:h, body: corpo ? JSON.stringify(corpo) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if(r.status === 401){ sair(); throw new Error(j.error || 'Entre de novo.'); }
+  if(!r.ok) throw new Error(j.error || 'Erro');
+  return j;
+}
+function guardar(){ try{ TOKEN ? sessionStorage.setItem('soc_eq_token', TOKEN) : sessionStorage.removeItem('soc_eq_token'); CHAVE ? sessionStorage.setItem('soc_eq_chave', CHAVE) : sessionStorage.removeItem('soc_eq_chave'); }catch(_){} }
+function sair(){ TOKEN = null; CHAVE = null; guardar(); $('app').classList.add('hide'); $('login').classList.remove('hide'); $('eu').classList.add('hide'); }
+$('btnLogin').onclick = async () => {
+  $('lMsg').textContent = 'Entrando…'; $('lMsg').className = 'msg';
+  try{ CHAVE = null; const r = await api('/api/social/equipe/login', { usuario:$('lUser').value, senha:$('lSenha').value }); TOKEN = r.token; guardar(); await iniciar(); }
+  catch(e){ $('lMsg').className = 'msg erro'; $('lMsg').textContent = e.message; }
+};
+$('btnChave').onclick = async () => { TOKEN = null; CHAVE = $('lChave').value.trim(); try{ await iniciar(); guardar(); }catch(e){ CHAVE = null; $('lMsg').className = 'msg erro'; $('lMsg').textContent = 'Chave inválida.'; } };
+
+async function iniciar(){
+  EU = await api('/api/social/equipe/eu');
+  $('login').classList.add('hide'); $('app').classList.remove('hide');
+  $('eu').classList.remove('hide'); $('eu').innerHTML = esc(EU.nome) + ' · ' + esc(EU.papel) + ' <button type="button" id="btnSair">Sair</button>';
+  $('btnSair').onclick = sair;
+  $('navEquipe').classList.toggle('hide', EU.papel !== 'coordenador');
+  await Promise.all([carregarResumo(), carregarFila()]);
+}
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  ['fila','familias','avisos','equipe'].forEach(v => $('v-'+v).classList.toggle('hide', v !== b.dataset.v));
+  ({ fila:carregarFila, familias:carregarFamilias, avisos:carregarAvisos, equipe:carregarEquipe })[b.dataset.v]();
+});
+
+async function carregarResumo(){
+  const r = await api('/api/social/equipe/resumo');
+  const k = (v, t) => '<div class="kpi"><div class="v">'+v+'</div><div class="k">'+t+'</div></div>';
+  $('kpis').innerHTML = k(r.familias,'famílias cadastradas') + k(r.aguardando,'aguardando o 1º encontro') + k(r.abertos,'pedidos em aberto') + k(r.cestas_mes,'cestas entregues no mês') + k(r.atendidos_mes,'atendimentos concluídos no mês');
+}
+async function carregarFila(){
+  const r = await api('/api/social/equipe/pedidos?status=' + $('fStatus').value);
+  TIPOS = r.tipos; STATUS = r.status;
+  if($('fTipo').options.length === 1) Object.keys(TIPOS).forEach(k => $('fTipo').add(new Option(TIPOS[k], k)));
+  const t = $('fTipo').value;
+  const lista = r.pedidos.filter(x => !t || x.tipo === t);
+  $('tFila').innerHTML = lista.length ? lista.map(x => '<tr class="clic" onclick="abrirFamilia('+x.familia_id+','+x.id+')">'+
+    '<td><span class="pri '+x.prioridade+'" title="'+esc((x.motivos||[]).join(', '))+'">'+PRI[x.prioridade]+'</span></td>'+
+    '<td><b>'+esc(TIPOS[x.tipo]||x.tipo)+'</b>'+(x.descricao?'<div class="muted">'+esc(x.descricao.slice(0,90))+'</div>':'')+'</td>'+
+    '<td>'+esc(x.nome)+(x.familia_status==='novo'?'<div class="muted">ainda não conhecida</div>':'')+'</td>'+
+    '<td class="esconde-m">'+esc(x.bairro||'')+'</td><td><span class="chip '+x.status+'">'+esc(STATUS[x.status]||x.status)+'</span>'+(x.agendado_em&&x.status==='agendado'?'<div class="muted">'+dataHora(x.agendado_em)+'</div>':'')+'</td>'+
+    '<td class="esconde-m">'+dataBR(x.criado_em)+'</td></tr>').join('') : '<tr><td colspan="6" class="muted">Nenhum pedido aqui.</td></tr>';
+}
+$('fStatus').onchange = carregarFila; $('fTipo').onchange = carregarFila;
+
+async function carregarFamilias(){
+  FAMS = (await api('/api/social/equipe/familias')).familias; desenharFamilias();
+}
+function desenharFamilias(){
+  const st = $('fFam').value, b = $('fBusca').value.trim().toLowerCase();
+  const l = FAMS.filter(f => (!st || f.status === st) && (!b || (f.nome + ' ' + (f.bairro||'')).toLowerCase().includes(b)));
+  $('tFam').innerHTML = l.length ? l.map(f => '<tr class="clic" onclick="abrirFamilia('+f.id+')"><td><span class="pri '+f.prioridade+'" title="'+esc(f.motivos.join(', '))+'">'+PRI[f.prioridade]+'</span></td>'+
+    '<td><b>'+esc(f.nome)+'</b><div class="muted">'+esc(f.telefone||'')+'</div></td><td>'+f.pessoas+'</td><td class="esconde-m">'+esc(f.bairro||'')+'</td>'+
+    '<td><span class="chip '+f.status+'">'+esc(f.status_txt||f.status)+'</span>'+(f.abertos?'<div class="muted">'+f.abertos+' pedido(s) em aberto</div>':'')+'</td><td class="esconde-m">'+dataBR(f.ultima_cesta)+'</td></tr>').join('')
+    : '<tr><td colspan="6" class="muted">Nenhuma família.</td></tr>';
+}
+$('fFam').onchange = desenharFamilias; $('fBusca').oninput = desenharFamilias;
+
+function fechar(){ $('modal').classList.add('hide'); }
+$('modal').onclick = e => { if(e.target.id === 'modal') fechar(); };
+async function abrirFamilia(id, pedidoFoco){
+  $('mBody').innerHTML = '<p class="muted">carregando…</p>'; $('modal').classList.remove('hide');
+  const r = await api('/api/social/equipe/familia?id=' + id); const f = r.familia; TIPOS = r.tipos; STATUS = r.status;
+  const membros = (f.membros || []);
+  const statusSel = Object.keys(STATUS).map(k => '<option value="'+k+'">'+esc(STATUS[k])+'</option>').join('');
+  $('mBody').innerHTML =
+    '<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h2 style="margin:0">'+esc(f.nome)+'</h2><button class="btn leve" type="button" onclick="fechar()">Fechar</button></div>'+
+    '<p style="margin:6px 0"><span class="chip '+f.status+'">'+esc(f.status_txt)+'</span> <span class="pri '+f.prioridade+'">'+PRI[f.prioridade]+'</span>'+(f.motivos.length?' <span class="muted">· '+esc(f.motivos.join(', '))+'</span>':'')+'</p>'+
+    '<div class="card"><div class="grid2">'+
+      '<div><b>CPF</b><br>'+esc(f.cpf)+'</div><div><b>Celular</b><br>'+esc(f.telefone||'')+' '+(f.telefone?'<a href="https://wa.me/55'+esc(String(f.telefone).replace(/\D/g,''))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>'+
+      '<div><b>Endereço</b><br>'+esc([f.endereco,f.bairro,f.cidade].filter(Boolean).join(', '))+(f.referencia?'<div class="muted">Ref.: '+esc(f.referencia)+'</div>':'')+'</div>'+
+      '<div><b>Moradia</b><br>'+esc(MORADIA[f.moradia]||f.moradia||'—')+'</div>'+
+      '<div><b>Renda da casa</b><br>'+(f.renda_total!=null?'R$ '+Number(f.renda_total).toLocaleString('pt-BR',{minimumFractionDigits:2}):'—')+' <span class="muted">('+(membros.length+1)+' pessoas)</span></div>'+
+      '<div><b>Benefícios</b><br>'+esc(f.beneficios||'—')+'</div></div>'+
+      (f.necessidades?'<p style="margin:10px 0 0"><b>Cuidados especiais:</b> '+esc(f.necessidades)+'</p>':'')+
+      '<p style="margin:10px 0 0"><b>Quem mora com '+esc(f.nome.split(' ')[0])+':</b></p>'+
+      (membros.length?'<ul style="margin:4px 0 0 18px">'+membros.map(m => '<li>'+esc(m.nome)+' · '+esc(m.parentesco||'')+(m.nascimento?' · '+dataBR(m.nascimento+'T12:00'):'')+(m.deficiencia?' · <b>cuidado especial</b>':'')+'</li>').join('')+'</ul>':'<p class="muted" style="margin:2px 0 0">mora sozinho(a)</p>')+
+      '<p class="muted" style="margin:10px 0 0">Cesta: '+esc(f.cesta.pode?'liberada para pedir':f.cesta.motivo)+'</p></div>'+
+    '<div class="card"><h2 style="font-size:16px">Situação da família</h2>'+
+      '<div class="grid2"><div><select id="famSt"><option value="novo">Aguardando o primeiro encontro</option><option value="conhecida">Família acompanhada (já conhecemos)</option><option value="inativa">Inativa</option></select></div>'+
+      '<div><button class="btn" type="button" onclick="salvarFamilia('+f.id+')">Salvar situação e anotações</button></div></div>'+
+      '<label>Anotações da equipe (a família não vê)</label><textarea id="famObs">'+esc(f.obs_equipe||'')+'</textarea>'+
+      (f.conhecida_em?'<p class="muted">Conhecida em '+dataBR(f.conhecida_em)+(f.conhecida_por?' por '+esc(f.conhecida_por):'')+'</p>':'')+'</div>'+
+    '<h2 style="font-size:16px;margin-top:16px">Pedidos</h2>'+
+    r.pedidos.map(x => '<div class="card" id="ped'+x.id+'" style="'+(x.id===pedidoFoco?'border:2px solid var(--ouro)':'')+'">'+
+      '<div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(TIPOS[x.tipo]||x.tipo)+'</b><span class="chip '+x.status+'">'+esc(STATUS[x.status]||x.status)+'</span></div>'+
+      '<div class="muted">pedido em '+dataBR(x.criado_em)+(x.preferencia?' · prefere: '+esc(x.preferencia):'')+'</div>'+
+      (x.descricao?'<p style="margin:6px 0">'+esc(x.descricao)+'</p>':'')+
+      '<div class="tl">'+(x.eventos||[]).map(e => '<div>'+dataHora(e.em)+' · '+esc(e.texto||'')+(e.por&&e.por!=='sistema'?' <i>('+esc(e.por)+')</i>':'')+'</div>').join('')+'</div>'+
+      (['entregue','recusado','cancelado'].includes(x.status) ? '' :
+      '<div class="grid2" style="margin-top:10px"><div><label>Nova situação</label><select id="st'+x.id+'">'+statusSel+'</select></div>'+
+      '<div><label>Dia e horário (se agendar)</label><input type="datetime-local" id="dt'+x.id+'"></div>'+
+      '<div><label>Local</label><input id="lc'+x.id+'" placeholder="Ex.: sede do Instituto" value="'+esc(x.local||'')+'"></div>'+
+      '<div><label>Mensagem para a família</label><input id="rs'+x.id+'" placeholder="Ex.: traga um documento com foto"></div></div>'+
+      '<label class="muted" style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="av'+x.id+'" checked style="width:auto"> avisar a família pelo WhatsApp</label>'+
+      '<button class="btn ouro" style="margin-top:8px" type="button" onclick="atualizarPedido('+x.id+','+f.id+')">Atualizar pedido</button>'+
+      (x.tipo==='acolhimento'?'<p class="muted" style="margin:6px 0 0">Ao marcar o primeiro encontro como <b>Entregue / concluído</b>, a família passa a ser acompanhada e a cesta é liberada.</p>':''))+
+      '</div>').join('');
+  $('famSt').value = f.status;
+  r.pedidos.forEach(x => { const s = $('st'+x.id); if(s) s.value = x.status; });
+  if(pedidoFoco && $('ped'+pedidoFoco)) $('ped'+pedidoFoco).scrollIntoView({ behavior:'smooth', block:'center' });
+}
+async function salvarFamilia(id){
+  try{ await api('/api/social/equipe/familia', { id, status:$('famSt').value, obs_equipe:$('famObs').value }); await abrirFamilia(id); carregarResumo(); }
+  catch(e){ alert(e.message); }
+}
+async function atualizarPedido(id, fid){
+  const dt = $('dt'+id).value;
+  try{ await api('/api/social/equipe/pedido', { id, status:$('st'+id).value, agendado_em: dt ? new Date(dt).toISOString() : null, local:$('lc'+id).value, resposta:$('rs'+id).value, avisar:$('av'+id).checked });
+    await abrirFamilia(fid, id); carregarFila(); carregarResumo(); }
+  catch(e){ alert(e.message); }
+}
+
+async function carregarAvisos(){
+  const r = await api('/api/social/equipe/avisos');
+  $('lAvisos').innerHTML = r.avisos.map(a => '<div class="card"'+(a.ativo?'':' style="opacity:.5"')+'><b>'+esc(a.titulo)+'</b>'+(a.ativo?'':' <span class="muted">(retirado)</span>')+
+    (a.texto?'<p style="margin:6px 0">'+esc(a.texto)+'</p>':'')+'<div class="muted">'+dataBR(a.criado_em)+(a.criado_por?' · '+esc(a.criado_por):'')+'</div>'+
+    (a.ativo?'<button class="btn leve" style="margin-top:8px;padding:6px 12px" type="button" onclick="retirarAviso('+a.id+')">Retirar</button>':'')+'</div>').join('');
+}
+$('btnAviso').onclick = async () => { try{ await api('/api/social/equipe/avisos', { titulo:$('aTit').value, texto:$('aTxt').value }); $('aTit').value=''; $('aTxt').value=''; carregarAvisos(); }catch(e){ alert(e.message); } };
+async function retirarAviso(id){ await api('/api/social/equipe/avisos', { remover:id }); carregarAvisos(); }
+
+async function carregarEquipe(){
+  const r = await api('/api/social/equipe/membros');
+  $('tEq').innerHTML = r.membros.length ? r.membros.map(m => '<tr'+(m.ativo?'':' style="opacity:.5"')+'><td>'+esc(m.nome)+'</td><td>'+esc(m.usuario)+'</td><td>'+esc(m.papel)+'</td><td>'+(m.ultimo_acesso?dataHora(m.ultimo_acesso):'nunca')+'</td>'+
+    '<td>'+(m.ativo?'<button class="btn leve" style="padding:5px 10px" type="button" onclick="membro({desativar:'+m.id+'})">Desativar</button>':'<button class="btn leve" style="padding:5px 10px" type="button" onclick="membro({reativar:'+m.id+'})">Reativar</button>')+'</td></tr>').join('')
+    : '<tr><td colspan="5" class="muted">Ninguém na equipe ainda.</td></tr>';
+}
+async function membro(b){ try{ await api('/api/social/equipe/membros', b); carregarEquipe(); }catch(e){ alert(e.message); } }
+$('btnMembro').onclick = async () => {
+  $('mMsg').textContent = 'salvando…';
+  try{ await api('/api/social/equipe/membros', { nome:$('mNome').value, usuario:$('mUser').value, senha:$('mSenha').value, papel:$('mPapel').value, telefone:$('mTel').value });
+    ['mNome','mUser','mSenha','mTel'].forEach(i => $(i).value=''); $('mMsg').textContent = 'adicionado ✓'; carregarEquipe(); }
+  catch(e){ $('mMsg').textContent = e.message; }
+};
+setInterval(() => { if(EU && document.visibilityState === 'visible' && $('modal').classList.contains('hide')){ carregarResumo().catch(()=>{}); if(!$('v-fila').classList.contains('hide')) carregarFila().catch(()=>{}); } }, 45000);
+if(TOKEN || CHAVE) iniciar().catch(() => sair());
+</script>
+</body>
+</html>

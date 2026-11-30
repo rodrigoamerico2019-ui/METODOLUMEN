@@ -1,0 +1,18 @@
+{
+  "name": "Américo Social",
+  "short_name": "Américo Social",
+  "description": "Instituto Américo · Dignidade e cuidado para a sua família.",
+  "id": "/social.html",
+  "start_url": "/social.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D3B4E",
+  "theme_color": "#0D3B4E",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/ia-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/ia-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/ia-icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

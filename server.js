@@ -64,6 +64,8 @@ import { initDb, dbReady, register, login, requireAuth, saveMessage, recentHisto
 import { buildReportPdf } from './relatorio.js';
 import { buildReciboPdf } from './recibo.js';
 import { buildLeituraPdf } from './leitura-pdf.js';
+import { initSocial, registrarSocial } from './social.js';
+import { dbPool } from './db.js';
 import { blocoAbertura } from './abertura.js';
 import { ESCALAS, catalogoEscalas, escalaByKey, pontuar, faixaPorChave } from './escalas.js';
 import { catalogoMapa, processarMapa, MAPA } from './mapa.js';
@@ -2029,6 +2031,9 @@ app.use((req, res, next) => {
   next();
 });
 
+// Américo Social: módulo separado (cadastro da família, pedidos, painel da equipe)
+registrarSocial(app, { pool: dbPool, sendWhatsApp, adminKey: String(process.env.ADMIN_KEY || '').trim() });
+
 app.use(express.static('public'));
 
 // --- Limite de mensagens (protege seus créditos do Opus) ---
@@ -3058,7 +3063,7 @@ async function updateColetivo() {
 setInterval(updateColetivo, 6 * 3600 * 1000);   // reavalia a cada 6h (só regenera se >20h)
 setTimeout(updateColetivo, 35 * 1000);          // e uma vez após subir
 
-initDb().catch(e => console.error('  Banco: falha ao iniciar —', e.message));
+initDb().then(() => initSocial(dbPool)).catch(e => console.error('  Banco: falha ao iniciar —', e.message));
 
 app.listen(PORT, () => {
   console.log(`\n  LÚMEN no ar em http://localhost:${PORT}`);
