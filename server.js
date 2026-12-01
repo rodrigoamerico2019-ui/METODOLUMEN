@@ -65,6 +65,7 @@ import { buildReportPdf } from './relatorio.js';
 import { buildReciboPdf } from './recibo.js';
 import { buildLeituraPdf } from './leitura-pdf.js';
 import { initSocial, registrarSocial } from './social.js';
+import { initGestao, registrarGestao } from './gestao.js';
 import { dbPool } from './db.js';
 import { blocoAbertura } from './abertura.js';
 import { ESCALAS, catalogoEscalas, escalaByKey, pontuar, faixaPorChave } from './escalas.js';
@@ -2032,11 +2033,13 @@ app.use((req, res, next) => {
 });
 
 // atalhos do ecossistema Instituto Américo
-app.get(['/central', '/equipe'], (req, res) => res.redirect('/central.html'));
+app.get(['/central', '/equipe', '/gestao', '/admin'], (req, res) => res.redirect('/gestao.html'));
 app.get(['/inicio', '/social'], (req, res) => res.redirect(req.path === '/social' ? '/social.html' : '/inicio.html'));
 
 // Américo Social: módulo separado (cadastro da família, pedidos, painel da equipe)
-registrarSocial(app, { pool: dbPool, sendWhatsApp, adminKey: String(process.env.ADMIN_KEY || '').trim() });
+// Sistema de Gestão do Instituto (usuários, permissões, financeiro, tesouraria, estoque)
+const gestaoApi = registrarGestao(app, { pool: dbPool, adminKey: String(process.env.ADMIN_KEY || '').trim() });
+registrarSocial(app, { pool: dbPool, sendWhatsApp, adminKey: String(process.env.ADMIN_KEY || '').trim(), gestao: gestaoApi });
 
 app.use(express.static('public'));
 
@@ -3067,7 +3070,7 @@ async function updateColetivo() {
 setInterval(updateColetivo, 6 * 3600 * 1000);   // reavalia a cada 6h (só regenera se >20h)
 setTimeout(updateColetivo, 35 * 1000);          // e uma vez após subir
 
-initDb().then(() => initSocial(dbPool)).catch(e => console.error('  Banco: falha ao iniciar —', e.message));
+initDb().then(() => initSocial(dbPool)).then(() => initGestao(dbPool)).catch(e => console.error('  Banco: falha ao iniciar —', e.message));
 
 app.listen(PORT, () => {
   console.log(`\n  LÚMEN no ar em http://localhost:${PORT}`);

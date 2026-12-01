@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão Instituto Américo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D3B4E">
+<link rel="icon" href="/ia-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0D3B4E; --azul2:#145066; --ouro:#D4B483; --marfim:#F8F6EF; --tinta:#1E2A2F; --fraco:#5E6B6F; --linha:#E2DED2; --branco:#fff;
+    --ok:#2E7D4F; --erro:#B3261E; --aviso:#8A5A00;
+    --c-instituto:#0D3B4E; --c-terapia:#B8912F; --c-social:#7F8F7A; --c-financeiro:#2E7D4F; --c-futuro:#2F6EA5; --c-desenvolve:#6B4C9A; --c-admin:#5E6B6F;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--marfim); color:var(--tinta); font:14px/1.5 Montserrat,system-ui,sans-serif; }
+  a{ color:var(--azul); }
+  .hide{ display:none !important; }
+  h1,h2,h3{ font-family:'Playfair Display',serif; color:var(--azul); }
+  input,select,textarea{ width:100%; padding:10px 11px; border:1px solid var(--linha); border-radius:9px; font:inherit; background:#fff; color:var(--tinta); }
+  textarea{ min-height:70px; resize:vertical; }
+  label{ display:block; font-size:12px; font-weight:600; color:var(--fraco); margin:10px 0 4px; }
+  .btn{ border:none; border-radius:999px; padding:10px 18px; font:600 13.5px Montserrat,sans-serif; cursor:pointer; background:var(--azul); color:#fff; }
+  .btn.ouro{ background:var(--ouro); color:var(--azul); } .btn.leve{ background:transparent; color:var(--azul); border:1px solid var(--azul); }
+  .btn.peq{ padding:5px 12px; font-size:12px; } .btn.perigo{ background:transparent; color:var(--erro); border:1px solid var(--erro); }
+  .btn:disabled{ opacity:.5; cursor:default; }
+  .muted{ color:var(--fraco); font-size:12.5px; }
+  .msg{ font-size:13px; min-height:16px; margin-top:8px; } .msg.erro{ color:var(--erro); } .msg.ok{ color:var(--ok); }
+  .card{ background:#fff; border:1px solid var(--linha); border-radius:14px; padding:16px; margin:0 0 14px; }
+  .g2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } .g3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  table{ width:100%; border-collapse:collapse; } th,td{ text-align:left; padding:9px 8px; border-bottom:1px solid var(--linha); vertical-align:top; }
+  th{ font-size:11px; text-transform:uppercase; letter-spacing:.6px; color:var(--fraco); }
+  tr.clic{ cursor:pointer; } tr.clic:hover{ background:var(--marfim); }
+  .chip{ display:inline-block; font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; background:#E7ECE4; color:#3F5139; white-space:nowrap; }
+  .chip.amarelo,.chip.recebido,.chip.em_analise,.chip.novo,.chip.pendente{ background:#FFF3DA; color:var(--aviso); }
+  .chip.azul,.chip.agendado,.chip.aprovado,.chip.pronto_retirada{ background:#E1EEF6; color:var(--azul); }
+  .chip.verde,.chip.entregue,.chip.conhecida,.chip.realizado,.chip.entrada{ background:#E3F1E7; color:var(--ok); }
+  .chip.vermelho,.chip.recusado,.chip.cancelado,.chip.inativa,.chip.saida{ background:#F6E3E1; color:var(--erro); }
+  .val-e{ color:var(--ok); font-weight:600; } .val-s{ color:var(--erro); font-weight:600; }
+
+  /* entrada */
+  .entrada{ min-height:100vh; display:grid; place-items:center; padding:20px; background:radial-gradient(circle at 50% -10%, #1B5A70 0%, var(--azul) 55%, #08293A 100%); }
+  .entrada .caixa{ background:var(--marfim); width:100%; max-width:420px; border-radius:18px; padding:26px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .entrada img{ width:92px; height:92px; border-radius:50%; display:block; margin:0 auto 10px; }
+  .entrada h1{ text-align:center; margin:0; font-size:22px; } .entrada .sub{ text-align:center; color:var(--fraco); font-size:12.5px; margin-bottom:6px; }
+
+  /* casca */
+  .casca{ display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+  aside{ background:var(--azul); color:#fff; padding:18px 12px; position:sticky; top:0; height:100vh; overflow:auto; }
+  aside .marca{ display:flex; gap:10px; align-items:center; padding:0 6px 16px; border-bottom:1px solid rgba(255,255,255,.12); margin-bottom:10px; }
+  aside .marca img{ width:44px; height:44px; border-radius:50%; }
+  aside .marca b{ font:700 16px 'Playfair Display',serif; display:block; } aside .marca span{ font-size:10.5px; color:var(--ouro); letter-spacing:1.3px; text-transform:uppercase; }
+  .grupo{ font-size:10.5px; letter-spacing:1.4px; text-transform:uppercase; color:rgba(255,255,255,.5); margin:14px 8px 4px; }
+  .item{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:transparent; border:none; color:#fff; padding:9px 10px; border-radius:10px; font:500 13.5px Montserrat,sans-serif; cursor:pointer; }
+  .item:hover{ background:rgba(255,255,255,.08); } .item.on{ background:rgba(212,180,131,.22); color:var(--ouro); }
+  .item .pt{ width:8px; height:8px; border-radius:50%; background:var(--cor); flex:0 0 8px; }
+  .topo{ display:flex; align-items:center; gap:12px; padding:14px 22px; background:#fff; border-bottom:1px solid var(--linha); position:sticky; top:0; z-index:5; }
+  .topo h2{ margin:0; font-size:20px; } .topo .eu{ margin-left:auto; text-align:right; font-size:12.5px; }
+  .topo .menu-m{ display:none; }
+  .conteudo{ padding:20px 22px 50px; max-width:1180px; }
+
+  /* painel */
+  .boas{ background:linear-gradient(135deg,var(--azul),var(--azul2)); color:#fff; border-radius:18px; padding:20px 22px; margin-bottom:16px; display:flex; align-items:center; gap:16px; }
+  .boas img{ width:64px; height:64px; border-radius:50%; } .boas h3{ color:#fff; margin:0; font-size:21px; } .boas p{ margin:2px 0 0; opacity:.85; }
+  .tiles{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+  .tile{ background:#fff; border:1px solid var(--linha); border-radius:16px; padding:16px; border-top:5px solid var(--cor); cursor:pointer; transition:transform .12s, box-shadow .12s; }
+  .tile:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(13,59,78,.08); }
+  .tile .cab{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .tile .cab img{ width:40px; height:40px; border-radius:10px; object-fit:contain; background:var(--marfim); }
+  .tile .cab b{ font:700 16px 'Playfair Display',serif; color:var(--azul); display:block; } .tile .cab span{ font-size:11.5px; color:var(--fraco); }
+  .kp{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .kp div{ background:var(--marfim); border-radius:10px; padding:8px 10px; }
+  .kp .v{ font:700 20px 'Playfair Display',serif; color:var(--azul); line-height:1.2; } .kp .k{ font-size:11px; color:var(--fraco); }
+  .kp .alerta .v{ color:var(--erro); }
+  .barras{ display:flex; gap:12px; align-items:flex-end; height:150px; padding:10px 4px 0; }
+  .barras .m{ flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+  .barras .par{ display:flex; gap:3px; align-items:flex-end; height:100%; }
+  .barras .b{ width:14px; border-radius:4px 4px 0 0; min-height:2px; } .barras .e{ background:var(--ok); } .barras .s{ background:#D98B84; }
+  .barras small{ font-size:10.5px; color:var(--fraco); }
+  .pend li{ margin:4px 0; }
+
+  .abas{ display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+  .abas button{ border:1px solid var(--linha); background:#fff; padding:7px 14px; border-radius:999px; font:600 13px Montserrat,sans-serif; color:var(--fraco); cursor:pointer; }
+  .abas button.on{ background:var(--azul); color:#fff; border-color:var(--azul); }
+  .filtros{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; } .filtros select,.filtros input{ width:auto; }
+  .pri{ font-size:11px; font-weight:700; } .pri.alta{ color:var(--erro); } .pri.media{ color:var(--aviso); } .pri.normal{ color:var(--fraco); }
+  .tl{ border-left:2px solid var(--linha); padding-left:10px; margin:6px 0 0 4px; font-size:12.5px; color:var(--fraco); }
+  .matriz th,.matriz td{ text-align:center; padding:6px; } .matriz td:first-child,.matriz th:first-child{ text-align:left; }
+  .matriz .gr td{ background:var(--marfim); font-weight:700; color:var(--azul); text-align:left; }
+  .logos{ display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+  .logos .card{ text-align:center; } .logos img{ width:110px; height:110px; object-fit:contain; border-radius:12px; background:var(--marfim); }
+
+  .modal{ position:fixed; inset:0; background:rgba(13,59,78,.45); display:flex; align-items:flex-start; justify-content:center; padding:30px 12px; overflow:auto; z-index:40; }
+  .modal .caixa{ background:var(--marfim); border-radius:16px; width:100%; max-width:820px; padding:18px 20px; }
+  .toast{ position:fixed; right:18px; bottom:18px; background:var(--azul); color:#fff; padding:12px 16px; border-radius:12px; z-index:60; box-shadow:0 8px 24px rgba(0,0,0,.2); max-width:340px; }
+  .toast.erro{ background:var(--erro); }
+
+  @media (max-width:860px){
+    .casca{ grid-template-columns:1fr; }
+    aside{ position:fixed; left:0; top:0; width:260px; z-index:30; transform:translateX(-100%); transition:transform .2s; }
+    aside.aberto{ transform:none; box-shadow:0 0 0 100vmax rgba(0,0,0,.35); }
+    .topo .menu-m{ display:block; background:none; border:none; font-size:22px; cursor:pointer; color:var(--azul); }
+    .g2,.g3{ grid-template-columns:1fr; } .conteudo{ padding:16px 14px 40px; } .esconde-m{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CONFIGURAÇÃO INICIAL -->
+<div class="entrada hide" id="telaSetup"><div class="caixa">
+  <img src="/api/gestao/logo/instituto" alt=""><h1>Gestão Instituto Américo</h1><div class="sub">Configuração inicial · crie o primeiro Administrador geral</div>
+  <label>Chave de administrador do servidor (ADMIN_KEY)</label><input id="sChave" type="password" autocomplete="off">
+  <label>Seu nome</label><input id="sNome" autocomplete="name">
+  <div class="g2"><div><label>Usuário para entrar</label><input id="sUser" placeholder="ex.: rodrigo" autocomplete="username"></div><div><label>E-mail (opcional)</label><input id="sEmail" type="email"></div></div>
+  <div class="g2"><div><label>Senha (mín. 8)</label><input id="sSenha" type="password" autocomplete="new-password"></div><div><label>Repita a senha</label><input id="sSenha2" type="password" autocomplete="new-password"></div></div>
+  <button class="btn" style="width:100%;margin-top:16px" id="btnSetup" type="button">Criar e entrar</button><div class="msg" id="sMsg"></div>
+  <p class="muted" style="margin-top:12px">A chave só é pedida esta única vez. Depois, cada pessoa entra com o próprio usuário e senha.</p>
+</div></div>
+
+<!-- LOGIN -->
+<div class="entrada hide" id="telaLogin"><div class="caixa">
+  <img src="/api/gestao/logo/instituto" alt=""><h1>Gestão Instituto Américo</h1><div class="sub">Terapia · Social · Futuro · Desenvolve · Financeiro</div>
+  <label>Usuário ou e-mail</label><input id="lUser" autocomplete="username">
+  <label>Senha</label><input id="lSenha" type="password" autocomplete="current-password">
+  <button class="btn" style="width:100%;margin-top:16px" id="btnLogin" type="button">Entrar</button><div class="msg" id="lMsg"></div>
+  <p class="muted" style="margin-top:12px">Esqueceu a senha? Peça ao administrador para redefinir.</p>
+</div></div>
+
+<!-- TROCAR SENHA (primeiro acesso) -->
+<div class="entrada hide" id="telaSenha"><div class="caixa">
+  <img src="/api/gestao/logo/instituto" alt=""><h1>Crie a sua senha</h1><div class="sub">É o seu primeiro acesso: troque a senha que recebeu por uma só sua.</div>
+  <label>Senha que você recebeu</label><input id="tAtual" type="password" autocomplete="current-password">
+  <label>Nova senha (mín. 8)</label><input id="tNova" type="password" autocomplete="new-password">
+  <label>Repita a nova senha</label><input id="tNova2" type="password" autocomplete="new-password">
+  <button class="btn" style="width:100%;margin-top:16px" id="btnTroca" type="button">Salvar e continuar</button><div class="msg" id="tMsg"></div>
+</div></div>
+
+<!-- SISTEMA -->
+<div class="casca hide" id="casca">
+  <aside id="menu">
+    <div class="marca"><img src="/api/gestao/logo/instituto" alt=""><div><b>Instituto Américo</b><span>Gestão</span></div></div>
+    <div id="nav"></div>
+  </aside>
+  <div>
+    <div class="topo">
+      <button class="menu-m" id="btnMenu" type="button" aria-label="Menu">☰</button>
+      <h2 id="titulo">Painel</h2>
+      <div class="eu"><b id="euNome"></b><div class="muted" id="euPerfis"></div></div>
+      <button class="btn leve peq" type="button" id="btnMinhaSenha">Minha senha</button>
+      <button class="btn leve peq" type="button" id="btnSair">Sair</button>
+    </div>
+    <div class="conteudo" id="conteudo"></div>
+  </div>
+</div>
+
+<div class="modal hide" id="modal"><div class="caixa" id="mBody"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 });
+const dataBR = d => { if(!d) return '—'; const s = String(d); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.split('-').reverse().join('/') : new Date(d).toLocaleDateString('pt-BR'); };
+const dataHora = d => d ? new Date(d).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }) : '—';
+const hoje = () => new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+let TOKEN = null; try{ TOKEN = sessionStorage.getItem('ia_gestao_token'); }catch(_){}
+let EU = null, VIEW = 'painel';
+
+function guardar(t){ TOKEN = t; try{ t ? sessionStorage.setItem('ia_gestao_token', t) : sessionStorage.removeItem('ia_gestao_token'); }catch(_){} }
+async function api(url, corpo, raw){
+  const h = raw ? {} : { 'Content-Type':'application/json' }; if(TOKEN) h.Authorization = 'Bearer ' + TOKEN;
+  const r = await fetch(url, { method: corpo !== undefined ? 'POST' : 'GET', headers:h, body: corpo === undefined ? undefined : (raw ? corpo : JSON.stringify(corpo)) });
+  if(r.status === 401 && TOKEN){ guardar(null); iniciar(); throw new Error('Sua sessão terminou. Entre de novo.'); }
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(j.error || 'Não foi possível agora.');
+  return j;
+}
+async function baixar(url, nome){
+  const r = await fetch(url, { headers:{ Authorization:'Bearer ' + TOKEN } });
+  if(!r.ok){ const j = await r.json().catch(() => ({})); return toast(j.error || 'Erro ao exportar', true); }
+  const b = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+let _t; function toast(m, e){ let t = $('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.className = 'toast' + (e ? ' erro' : ''); t.textContent = m; t.classList.remove('hide'); clearTimeout(_t); _t = setTimeout(() => t.classList.add('hide'), 3500); }
+const pode = (m, a = 'ver') => !!(EU && EU.perms[m] && EU.perms[m].includes(a));
+const temSocial = () => pode('social_familias') || pode('social_pedidos') || pode('social_avisos');
+function abrirModal(html){ $('mBody').innerHTML = html; $('modal').classList.remove('hide'); }
+function fecharModal(){ $('modal').classList.add('hide'); }
+$('modal').onclick = e => { if(e.target.id === 'modal') fecharModal(); };
+function telas(id){ ['telaSetup','telaLogin','telaSenha','casca'].forEach(t => $(t).classList.toggle('hide', t !== id)); }
+
+// ===================== ENTRADA =====================
+async function iniciar(){
+  if(TOKEN){
+    try{ const r = await api('/api/gestao/eu'); EU = r.usuario; EU.modulos = r.modulos; EU.acoes = r.acoes;
+      if(EU.trocar_senha){ telas('telaSenha'); return; }
+      montarCasca(); return;
+    }catch(_){ guardar(null); }
+  }
+  try{ const e = await fetch('/api/gestao/estado').then(r => r.json()); telas(e.configurado ? 'telaLogin' : 'telaSetup'); }catch(_){ telas('telaLogin'); }
+}
+$('btnSetup').onclick = async () => {
+  const m = $('sMsg'); m.className = 'msg';
+  if($('sSenha').value !== $('sSenha2').value){ m.className = 'msg erro'; m.textContent = 'As senhas não são iguais.'; return; }
+  m.textContent = 'Criando…';
+  try{ const r = await api('/api/gestao/configurar', { chave:$('sChave').value.trim(), nome:$('sNome').value, usuario:$('sUser').value, email:$('sEmail').value, senha:$('sSenha').value }); guardar(r.token); iniciar(); }
+  catch(e){ m.className = 'msg erro'; m.textContent = e.message; }
+};
+$('btnLogin').onclick = async () => {
+  const m = $('lMsg'); m.className = 'msg'; m.textContent = 'Entrando…';
+  try{ const r = await api('/api/gestao/login', { usuario:$('lUser').value.trim(), senha:$('lSenha').value }); guardar(r.token); $('lSenha').value = ''; iniciar(); }
+  catch(e){ m.className = 'msg erro'; m.textContent = e.message; }
+};
+$('lSenha').addEventListener('keydown', e => { if(e.key === 'Enter') $('btnLogin').click(); });
+$('btnTroca').onclick = async () => {
+  const m = $('tMsg'); m.className = 'msg';
+  if($('tNova').value !== $('tNova2').value){ m.className = 'msg erro'; m.textContent = 'As senhas novas não são iguais.'; return; }
+  try{ await api('/api/gestao/minha-senha', { atual:$('tAtual').value, nova:$('tNova').value }); iniciar(); }
+  catch(e){ m.className = 'msg erro'; m.textContent = e.message; }
+};
+$('btnSair').onclick = () => { guardar(null); EU = null; telas('telaLogin'); };
+$('btnMenu').onclick = () => $('menu').classList.toggle('aberto');
+$('btnMinhaSenha').onclick = () => abrirModal(
+  '<h2 style="margin-top:0">Trocar minha senha</h2><label>Senha atual</label><input id="ms1" type="password"><label>Nova senha (mín. 8)</label><input id="ms2" type="password"><label>Repita</label><input id="ms3" type="password">'+
+  '<div style="margin-top:14px;display:flex;gap:8px"><button class="btn" type="button" id="msOk">Salvar</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button></div><div class="msg" id="msMsg"></div>');
+document.addEventListener('click', async e => {
+  if(e.target.id !== 'msOk') return;
+  if($('ms2').value !== $('ms3').value){ $('msMsg').className = 'msg erro'; $('msMsg').textContent = 'As senhas novas não são iguais.'; return; }
+  try{ await api('/api/gestao/minha-senha', { atual:$('ms1').value, nova:$('ms2').value }); fecharModal(); toast('Senha alterada ✓'); }
+  catch(er){ $('msMsg').className = 'msg erro'; $('msMsg').textContent = er.message; }
+});
+
+// ===================== MENU =====================
+const MENU = [
+  { grupo:'', itens:[ { v:'painel', t:'Painel geral', cor:'--c-instituto', ok:() => pode('painel') } ] },
+  { grupo:'Pilares', itens:[
+    { v:'terapia', t:'Terapia', cor:'--c-terapia', ok:() => pode('terapia') },
+    { v:'social', t:'Américo Social', cor:'--c-social', ok:temSocial },
+    { v:'educacao', t:'Futuro e Desenvolve', cor:'--c-futuro', ok:() => pode('educacao') } ] },
+  { grupo:'Financeiro e Tesouraria', itens:[
+    { v:'financeiro', t:'Financeiro', cor:'--c-financeiro', ok:() => pode('financeiro') || pode('contas') },
+    { v:'doacoes', t:'Doações', cor:'--c-financeiro', ok:() => pode('doacoes') },
+    { v:'estoque', t:'Estoque', cor:'--c-financeiro', ok:() => pode('estoque') } ] },
+  { grupo:'Administração', itens:[
+    { v:'usuarios', t:'Usuários e perfis', cor:'--c-admin', ok:() => pode('usuarios') },
+    { v:'auditoria', t:'Auditoria', cor:'--c-admin', ok:() => pode('auditoria') },
+    { v:'identidade', t:'Identidade visual', cor:'--c-admin', ok:() => pode('config') } ] }
+];
+const TITULOS = { painel:'Painel geral', terapia:'Terapia', social:'Américo Social', educacao:'Futuro e Desenvolve', financeiro:'Financeiro', doacoes:'Doações', estoque:'Estoque', usuarios:'Usuários e perfis de acesso', auditoria:'Trilha de auditoria', identidade:'Identidade visual' };
+function montarCasca(){
+  telas('casca');
+  $('euNome').textContent = EU.nome; $('euPerfis').textContent = EU.perfis.map(p => p.nome).join(' · ') || 'sem perfil';
+  $('nav').innerHTML = MENU.map(g => { const its = g.itens.filter(i => i.ok()); if(!its.length) return '';
+    return (g.grupo ? '<div class="grupo">'+esc(g.grupo)+'</div>' : '') + its.map(i => '<button class="item" type="button" data-v="'+i.v+'" style="--cor:var('+i.cor+')"><span class="pt"></span>'+esc(i.t)+'</button>').join(''); }).join('') ||
+    '<p class="muted" style="color:#fff;padding:8px">Você ainda não tem permissões. Fale com o administrador.</p>';
+  document.querySelectorAll('#nav .item').forEach(b => b.onclick = () => { ir(b.dataset.v); $('menu').classList.remove('aberto'); });
+  const primeira = MENU.flatMap(g => g.itens).find(i => i.ok());
+  ir(primeira ? (pode('painel') ? 'painel' : primeira.v) : 'painel');
+}
+function ir(v){
+  VIEW = v; $('titulo').textContent = TITULOS[v] || '';
+  document.querySelectorAll('#nav .item').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('conteudo').innerHTML = '<p class="muted">carregando…</p>';
+  ({ painel:vPainel, terapia:vTerapia, social:vSocial, educacao:vEducacao, financeiro:vFinanceiro, doacoes:vDoacoes, estoque:vEstoque, usuarios:vUsuarios, auditoria:vAuditoria, identidade:vIdentidade }[v] || vPainel)()
+    .catch(e => { $('conteudo').innerHTML = '<div class="card"><b>Não foi possível carregar.</b><p class="muted">'+esc(e.message)+'</p></div>'; });
+}
+
+// ===================== PAINEL =====================
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function tile(v, pilar, cor, titulo, sub, kps){
+  return '<div class="tile" style="--cor:var('+cor+')" onclick="ir(\''+v+'\')"><div class="cab"><img src="/api/gestao/logo/'+pilar+'" alt=""><div><b>'+titulo+'</b><span>'+sub+'</span></div></div>'+
+    '<div class="kp">'+kps.map(k => '<div class="'+(k[2] ? 'alerta' : '')+'"><div class="v">'+k[0]+'</div><div class="k">'+k[1]+'</div></div>').join('')+'</div></div>';
+}
+async function vPainel(){
+  const d = await api('/api/gestao/painel');
+  const h = new Date().getHours();
+  let html = '<div class="boas"><img src="/api/gestao/logo/instituto" alt=""><div><h3>'+(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', '+esc(EU.nome.split(' ')[0])+'!</h3><p>Cuidando de pessoas. Fortalecendo vidas.</p></div></div>';
+  const t = [];
+  if(d.terapia) t.push(tile('terapia','terapia','--c-terapia','Terapia','TriLumen · acompanhamento', [[d.terapia.pacientes,'pacientes'],[d.terapia.online,'online agora'],[d.terapia.ativos_semana,'ativos na semana'],[d.terapia.alertas_semana,'alertas (7 dias)',d.terapia.alertas_semana>0]]));
+  if(d.social) t.push(tile('social','social','--c-social','Américo Social','Dignidade e cuidado', [[d.social.familias,'famílias'],[d.social.aguardando,'aguardando 1º encontro',d.social.aguardando>0],[d.social.abertos,'pedidos em aberto',d.social.abertos>0],[d.social.cestas_mes,'cestas no mês']]));
+  if(d.financeiro) t.push(tile('financeiro','instituto','--c-financeiro','Financeiro','Contas e lançamentos', [[brl(d.financeiro.saldo),'saldo atual'],[d.financeiro.pendentes,'saídas a aprovar',d.financeiro.pendentes>0],[brl(d.financeiro.entradas_mes),'entradas no mês'],[brl(d.financeiro.saidas_mes),'saídas no mês']]));
+  if(d.doacoes) t.push(tile('doacoes','instituto','--c-financeiro','Doações','Tesouraria', [[d.doacoes.qtd_mes,'doações no mês'],[d.doacoes.doadores_mes,'doadores no mês'],[brl(d.doacoes.valor_mes),'valor no mês'],[(d.doacoes.por_tipo[0]||{}).tipo ? esc(({ dinheiro:'Dinheiro', cesta:'Cestas', alimento:'Alimentos', equipamento:'Equipamentos', roupa:'Roupas', higiene:'Higiene', outro:'Outros' })[d.doacoes.por_tipo[0].tipo] || d.doacoes.por_tipo[0].tipo) : '—','tipo mais doado']]));
+  if(d.estoque) t.push(tile('estoque','social','--c-financeiro','Estoque','Cestas, alimentos e itens', [[d.estoque.cestas,'cestas disponíveis',d.estoque.cestas<1],[d.estoque.itens,'itens cadastrados'],[d.estoque.abaixo_minimo.length,'abaixo do mínimo',d.estoque.abaixo_minimo.length>0],['','']]));
+  if(d.educacao){ t.push(tile('educacao','futuro','--c-futuro','Américo Futuro','Educação e capacitação', [['—','cursos'],['—','alunos']])); t.push(tile('educacao','desenvolve','--c-desenvolve','Américo Desenvolve','Desenvolvimento pessoal', [['—','treinamentos'],['—','alunos']])); }
+  if(d.usuarios) t.push(tile('usuarios','instituto','--c-admin','Equipe e acessos','Usuários do sistema', [[d.usuarios.ativos,'usuários ativos'],[d.usuarios.total - d.usuarios.ativos,'desativados']]));
+  html += t.length ? '<div class="tiles">'+t.join('')+'</div>' : '<div class="card">Você ainda não tem setores liberados. Fale com o administrador.</div>';
+  // atenção agora
+  const pend = [];
+  if(d.financeiro && d.financeiro.pendentes) pend.push('💰 '+d.financeiro.pendentes+' saída(s) aguardando aprovação no Financeiro');
+  if(d.social && d.social.aguardando) pend.push('🏠 '+d.social.aguardando+' família(s) aguardando o primeiro encontro');
+  if(d.social && d.social.abertos) pend.push('📥 '+d.social.abertos+' pedido(s) do Social em aberto');
+  if(d.estoque && d.estoque.cestas < 1) pend.push('🧺 Sem cestas básicas no estoque');
+  if(d.estoque && d.estoque.abaixo_minimo.length) pend.push('📦 Abaixo do mínimo: '+esc(d.estoque.abaixo_minimo.join(', ')));
+  if(d.terapia && d.terapia.alertas_semana) pend.push('🧠 '+d.terapia.alertas_semana+' alerta(s) de pacientes na semana (cada terapeuta vê os seus no TriLumen)');
+  html += '<div class="g2" style="margin-top:16px">';
+  if(d.financeiro){
+    const max = Math.max(1, ...d.financeiro.meses.flatMap(m => [Number(m.entradas), Number(m.saidas)]));
+    html += '<div class="card"><h3 style="margin:0 0 4px;font-size:16px">Entradas e saídas · 6 meses</h3><div class="muted"><span style="color:var(--ok)">■</span> entradas · <span style="color:#D98B84">■</span> saídas</div><div class="barras">'+
+      d.financeiro.meses.map(m => '<div class="m"><div class="par"><div class="b e" title="'+brl(m.entradas)+'" style="height:'+(Number(m.entradas)/max*100)+'%"></div><div class="b s" title="'+brl(m.saidas)+'" style="height:'+(Number(m.saidas)/max*100)+'%"></div></div><small>'+MESES[Number(m.mes.slice(5))-1]+'</small></div>').join('')+'</div></div>';
+  }
+  html += '<div class="card"><h3 style="margin:0 0 6px;font-size:16px">Atenção agora</h3>'+(pend.length ? '<ul class="pend" style="margin:0;padding-left:18px">'+pend.map(p => '<li>'+p+'</li>').join('')+'</ul>' : '<p class="muted" style="margin:0">Nada pendente. 🙌</p>')+'</div></div>';
+  $('conteudo').innerHTML = html;
+}
+
+// ===================== TERAPIA =====================
+async function vTerapia(){
+  const d = await api('/api/gestao/painel'); const t = d.terapia || {};
+  $('conteudo').innerHTML = '<div class="tiles">'+tile('terapia','terapia','--c-terapia','Terapia','TriLumen', [[t.clinicas,'clínicas ativas'],[t.pacientes,'pacientes'],[t.online,'online agora'],[t.alertas_semana,'alertas (7 dias)',t.alertas_semana>0]])+'</div>'+
+    '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Acompanhamento terapêutico</h3><p>As conversas, fichas, leituras semanais e alertas de cada paciente ficam no <b>TriLumen</b> e só a <b>terapeuta responsável</b> vê. Isso protege dados de saúde, que são sensíveis pela LGPD. Aqui na Gestão aparecem só os números gerais.</p>'+
+    '<a class="btn" href="/painel.html" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir o painel da Terapia ↗</a> <span class="muted">entra com o usuário e a senha de terapeuta</span></div>';
+}
+
+// ===================== EDUCAÇÃO =====================
+async function vEducacao(){
+  $('conteudo').innerHTML = '<div class="tiles">'+tile('educacao','futuro','--c-futuro','Américo Futuro','Educação e capacitação', [['—','cursos'],['—','alunos']])+tile('educacao','desenvolve','--c-desenvolve','Américo Desenvolve','Desenvolvimento pessoal', [['—','treinamentos'],['—','alunos']])+'</div>'+
+    '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Plataforma de cursos: próxima etapa</h3><p>Aqui vão ficar os cursos do Futuro e do Desenvolve, com tudo dentro do mesmo sistema:</p><ul><li>Cursos, módulos e aulas em vídeo, com apostilas em PDF</li><li>Matrícula de alunos (gratuita ou paga) e certificado de conclusão</li><li>Progresso de cada aluno e relatórios por curso</li><li>Área do aluno no app do Instituto, com o mesmo login</li></ul><p class="muted">As permissões já existem: o perfil "Educação" acessa este setor.</p></div>';
+}
+
+// ===================== SOCIAL =====================
+let SOC = { aba:'pedidos', tipos:{}, status:{}, fams:[] };
+const PRI = { alta:'● Alta', media:'● Média', normal:'○ Normal' };
+const MORADIA = { propria:'Própria', alugada:'Alugada', cedida:'Cedida / de favor', ocupacao:'Ocupação', rua:'Situação de rua', outra:'Outra' };
+async function vSocial(){
+  const abas = [['pedidos','📥 Pedidos',pode('social_pedidos')],['familias','🏠 Famílias',pode('social_familias')],['avisos','📢 Avisos',pode('social_avisos')]].filter(a => a[2]);
+  if(!abas.find(a => a[0] === SOC.aba)) SOC.aba = abas[0][0];
+  $('conteudo').innerHTML = '<div class="abas">'+abas.map(a => '<button type="button" class="'+(a[0]===SOC.aba?'on':'')+'" onclick="SOC.aba=\''+a[0]+'\';vSocial()">'+a[1]+'</button>').join('')+
+    '<a class="muted" style="margin-left:auto;align-self:center" href="/social.html" target="_blank" rel="noopener">ver o app das famílias ↗</a></div><div id="socBody"><p class="muted">carregando…</p></div>';
+  if(SOC.aba === 'pedidos') return socPedidos();
+  if(SOC.aba === 'familias') return socFamilias();
+  return socAvisos();
+}
+async function socPedidos(){
+  const st = SOC.fStatus || 'abertos';
+  const r = await api('/api/social/equipe/pedidos?status=' + st); SOC.tipos = r.tipos; SOC.status = r.status;
+  const tp = SOC.fTipo || '';
+  const l = r.pedidos.filter(x => !tp || x.tipo === tp);
+  $('socBody').innerHTML = '<div class="filtros"><select onchange="SOC.fStatus=this.value;socPedidos()"><option value="abertos"'+(st==='abertos'?' selected':'')+'>Em aberto</option><option value="todos"'+(st==='todos'?' selected':'')+'>Todos</option></select>'+
+    '<select onchange="SOC.fTipo=this.value;socPedidos()"><option value="">Todos os tipos</option>'+Object.keys(SOC.tipos).map(k => '<option value="'+k+'"'+(k===tp?' selected':'')+'>'+esc(SOC.tipos[k])+'</option>').join('')+'</select></div>'+
+    '<div class="card" style="padding:4px 8px"><table><thead><tr><th>Prioridade</th><th>Pedido</th><th>Família</th><th class="esconde-m">Bairro</th><th>Situação</th><th class="esconde-m">Data</th></tr></thead><tbody>'+
+    (l.length ? l.map(x => '<tr class="clic" onclick="socFamilia('+x.familia_id+','+x.id+')"><td><span class="pri '+x.prioridade+'" title="'+esc((x.motivos||[]).join(', '))+'">'+PRI[x.prioridade]+'</span></td>'+
+      '<td><b>'+esc(SOC.tipos[x.tipo]||x.tipo)+'</b>'+(x.descricao?'<div class="muted">'+esc(x.descricao.slice(0,90))+'</div>':'')+'</td><td>'+esc(x.nome)+(x.familia_status==='novo'?'<div class="muted">ainda não conhecida</div>':'')+'</td>'+
+      '<td class="esconde-m">'+esc(x.bairro||'')+'</td><td><span class="chip '+x.status+'">'+esc(SOC.status[x.status]||x.status)+'</span>'+(x.agendado_em&&x.status==='agendado'?'<div class="muted">'+dataHora(x.agendado_em)+'</div>':'')+'</td><td class="esconde-m">'+dataBR(x.criado_em)+'</td></tr>').join('')
+      : '<tr><td colspan="6" class="muted">Nenhum pedido aqui.</td></tr>')+'</tbody></table></div>';
+}
+async function socFamilias(){
+  if(!pode('social_familias')){ $('socBody').innerHTML = '<div class="card muted">Sem permissão para ver as famílias.</div>'; return; }
+  SOC.fams = (await api('/api/social/equipe/familias')).familias;
+  $('socBody').innerHTML = '<div class="filtros"><select id="ffSt"><option value="">Todas</option><option value="novo">Aguardando o 1º encontro</option><option value="conhecida">Acompanhadas</option><option value="inativa">Inativas</option></select><input id="ffB" placeholder="Buscar nome ou bairro" style="max-width:260px"></div><div class="card" style="padding:4px 8px"><table><thead><tr><th>Prioridade</th><th>Responsável</th><th>Pessoas</th><th class="esconde-m">Bairro</th><th>Situação</th><th class="esconde-m">Última cesta</th></tr></thead><tbody id="ffT"></tbody></table></div>';
+  const desenhar = () => { const st = $('ffSt').value, b = $('ffB').value.trim().toLowerCase();
+    const l = SOC.fams.filter(f => (!st || f.status === st) && (!b || (f.nome+' '+(f.bairro||'')).toLowerCase().includes(b)));
+    $('ffT').innerHTML = l.length ? l.map(f => '<tr class="clic" onclick="socFamilia('+f.id+')"><td><span class="pri '+f.prioridade+'" title="'+esc(f.motivos.join(', '))+'">'+PRI[f.prioridade]+'</span></td><td><b>'+esc(f.nome)+'</b><div class="muted">'+esc(f.telefone||'')+'</div></td><td>'+f.pessoas+'</td><td class="esconde-m">'+esc(f.bairro||'')+'</td><td><span class="chip '+f.status+'">'+esc(f.status_txt||f.status)+'</span>'+(f.abertos?'<div class="muted">'+f.abertos+' em aberto</div>':'')+'</td><td class="esconde-m">'+dataBR(f.ultima_cesta)+'</td></tr>').join('') : '<tr><td colspan="6" class="muted">Nenhuma família.</td></tr>'; };
+  $('ffSt').onchange = desenhar; $('ffB').oninput = desenhar; desenhar();
+}
+async function socFamilia(id, foco){
+  if(!pode('social_familias')){ toast('Sem permissão para abrir a ficha da família.', true); return; }
+  abrirModal('<p class="muted">carregando…</p>');
+  const r = await api('/api/social/equipe/familia?id=' + id); const f = r.familia; SOC.tipos = r.tipos; SOC.status = r.status;
+  const mem = f.membros || [], edita = pode('social_familias','editar'), editaPed = pode('social_pedidos','editar'), aprova = pode('social_pedidos','aprovar');
+  const stOpts = Object.keys(SOC.status).filter(k => aprova || !['aprovado','recusado'].includes(k)).map(k => '<option value="'+k+'">'+esc(SOC.status[k])+'</option>').join('');
+  $('mBody').innerHTML = '<div style="display:flex;justify-content:space-between;gap:10px"><h2 style="margin:0">'+esc(f.nome)+'</h2><button class="btn leve peq" type="button" onclick="fecharModal()">Fechar</button></div>'+
+    '<p style="margin:6px 0"><span class="chip '+f.status+'">'+esc(f.status_txt)+'</span> <span class="pri '+f.prioridade+'">'+PRI[f.prioridade]+'</span> <span class="muted">'+esc(f.motivos.join(', '))+'</span></p>'+
+    '<div class="card"><div class="g2"><div><b>CPF</b><br>'+esc(f.cpf)+'</div><div><b>Celular</b><br>'+esc(f.telefone||'')+(f.telefone?' · <a target="_blank" rel="noopener" href="https://wa.me/55'+esc(String(f.telefone).replace(/\D/g,''))+'">WhatsApp</a>':'')+'</div>'+
+    '<div><b>Endereço</b><br>'+esc([f.endereco,f.bairro,f.cidade].filter(Boolean).join(', '))+(f.referencia?'<div class="muted">Ref.: '+esc(f.referencia)+'</div>':'')+'</div><div><b>Moradia</b><br>'+esc(MORADIA[f.moradia]||f.moradia||'—')+'</div>'+
+    '<div><b>Renda da casa</b><br>'+(f.renda_total!=null?brl(f.renda_total):'—')+' <span class="muted">('+(mem.length+1)+' pessoas)</span></div><div><b>Benefícios</b><br>'+esc(f.beneficios||'—')+'</div></div>'+
+    (f.necessidades?'<p style="margin:10px 0 0"><b>Cuidados especiais:</b> '+esc(f.necessidades)+'</p>':'')+
+    '<p style="margin:10px 0 0"><b>Moram junto:</b> '+(mem.length ? mem.map(m => esc(m.nome)+' ('+esc(m.parentesco||'')+(m.nascimento?', '+dataBR(m.nascimento):'')+(m.deficiencia?', cuidado especial':'')+')').join('; ') : 'mora sozinho(a)')+'</p>'+
+    '<p class="muted" style="margin:8px 0 0">Cesta: '+esc(f.cesta.pode?'liberada para pedir':f.cesta.motivo)+'</p></div>'+
+    (edita ? '<div class="card"><h3 style="margin:0 0 8px;font-size:16px">Situação da família</h3><div class="g2"><select id="famSt"><option value="novo">Aguardando o primeiro encontro</option><option value="conhecida">Família acompanhada (já conhecemos)</option><option value="inativa">Inativa</option></select><button class="btn" type="button" onclick="socSalvarFam('+f.id+')">Salvar situação e anotações</button></div><label>Anotações da equipe (a família não vê)</label><textarea id="famObs">'+esc(f.obs_equipe||'')+'</textarea>'+(f.conhecida_em?'<p class="muted">Conhecida em '+dataBR(f.conhecida_em)+(f.conhecida_por?' por '+esc(f.conhecida_por):'')+'</p>':'')+'</div>' : '')+
+    '<h3 style="font-size:16px">Pedidos</h3>'+r.pedidos.map(x => '<div class="card" id="ped'+x.id+'" style="'+(x.id===foco?'border:2px solid var(--ouro)':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(SOC.tipos[x.tipo]||x.tipo)+'</b><span class="chip '+x.status+'">'+esc(SOC.status[x.status]||x.status)+'</span></div>'+
+      '<div class="muted">pedido em '+dataBR(x.criado_em)+(x.preferencia?' · prefere: '+esc(x.preferencia):'')+'</div>'+(x.descricao?'<p style="margin:6px 0">'+esc(x.descricao)+'</p>':'')+
+      '<div class="tl">'+(x.eventos||[]).map(e => '<div>'+dataHora(e.em)+' · '+esc(e.texto||'')+(e.por&&e.por!=='sistema'?' <i>('+esc(e.por)+')</i>':'')+'</div>').join('')+'</div>'+
+      (!editaPed || ['entregue','recusado','cancelado'].includes(x.status) ? '' :
+        '<div class="g2" style="margin-top:10px"><div><label>Nova situação</label><select id="st'+x.id+'">'+stOpts+'</select></div><div><label>Dia e horário (se agendar)</label><input type="datetime-local" id="dt'+x.id+'"></div>'+
+        '<div><label>Local</label><input id="lc'+x.id+'" value="'+esc(x.local||'')+'" placeholder="Ex.: sede do Instituto"></div><div><label>Mensagem para a família</label><input id="rs'+x.id+'" placeholder="Ex.: traga um documento com foto"></div></div>'+
+        '<label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="av'+x.id+'" checked style="width:auto"> avisar a família pelo WhatsApp</label>'+
+        '<button class="btn ouro" style="margin-top:8px" type="button" onclick="socAtualizar('+x.id+','+f.id+')">Atualizar pedido</button>'+
+        (x.tipo==='acolhimento'?'<p class="muted" style="margin:6px 0 0">Marcando o primeiro encontro como concluído, a família passa a ser acompanhada e a cesta é liberada.</p>':'')+
+        (x.tipo==='cesta_basica'?'<p class="muted" style="margin:6px 0 0">Ao marcar como entregue, sai 1 cesta do estoque automaticamente.</p>':''))+'</div>').join('');
+  if($('famSt')) $('famSt').value = f.status;
+  r.pedidos.forEach(x => { const s = $('st'+x.id); if(s) s.value = x.status; });
+  if(foco && $('ped'+foco)) $('ped'+foco).scrollIntoView({ behavior:'smooth', block:'center' });
+}
+async function socSalvarFam(id){ try{ await api('/api/social/equipe/familia', { id, status:$('famSt').value, obs_equipe:$('famObs').value }); toast('Família atualizada ✓'); socFamilia(id); }catch(e){ toast(e.message, true); } }
+async function socAtualizar(id, fid){
+  const dt = $('dt'+id).value;
+  try{ await api('/api/social/equipe/pedido', { id, status:$('st'+id).value, agendado_em: dt ? new Date(dt).toISOString() : null, local:$('lc'+id).value, resposta:$('rs'+id).value, avisar:$('av'+id).checked });
+    toast('Pedido atualizado ✓'); socFamilia(fid, id); if(SOC.aba === 'pedidos' && VIEW === 'social') socPedidos(); }
+  catch(e){ toast(e.message, true); }
+}
+async function socAvisos(){
+  const r = await api('/api/social/equipe/avisos');
+  $('socBody').innerHTML = (pode('social_avisos','criar') ? '<div class="card"><h3 style="margin-top:0;font-size:16px">Novo aviso para as famílias</h3><label>Título</label><input id="avT" placeholder="Ex.: Distribuição de cestas sábado às 9h"><label>Texto</label><textarea id="avX"></textarea><button class="btn" style="margin-top:10px" type="button" onclick="socNovoAviso()">Publicar aviso</button></div>' : '')+
+    r.avisos.map(a => '<div class="card"'+(a.ativo?'':' style="opacity:.55"')+'><b>'+esc(a.titulo)+'</b>'+(a.ativo?'':' <span class="muted">(retirado)</span>')+(a.texto?'<p style="margin:6px 0">'+esc(a.texto)+'</p>':'')+'<div class="muted">'+dataBR(a.criado_em)+(a.criado_por?' · '+esc(a.criado_por):'')+'</div>'+
+      (a.ativo && pode('social_avisos','excluir')?'<button class="btn perigo peq" style="margin-top:8px" type="button" onclick="socRetirar('+a.id+')">Retirar</button>':'')+'</div>').join('');
+}
+async function socNovoAviso(){ try{ await api('/api/social/equipe/avisos', { titulo:$('avT').value, texto:$('avX').value }); toast('Aviso publicado ✓'); socAvisos(); }catch(e){ toast(e.message, true); } }
+async function socRetirar(id){ try{ await api('/api/social/equipe/avisos', { remover:id }); socAvisos(); }catch(e){ toast(e.message, true); } }
+
+// ===================== FINANCEIRO =====================
+let FIN = { aba:'lancamentos', de:'', ate:'' };
+async function vFinanceiro(){
+  const abas = [['lancamentos','Lançamentos',pode('financeiro')],['contas','Contas e caixas',pode('contas')]].filter(a => a[2]);
+  if(!abas.find(a => a[0] === FIN.aba)) FIN.aba = abas[0][0];
+  $('conteudo').innerHTML = '<div class="abas">'+abas.map(a => '<button type="button" class="'+(a[0]===FIN.aba?'on':'')+'" onclick="FIN.aba=\''+a[0]+'\';vFinanceiro()">'+a[1]+'</button>').join('')+'</div><div id="finBody"></div>';
+  return FIN.aba === 'contas' ? finContas() : finLanc();
+}
+async function finLanc(){
+  if(!FIN.de){ const d = new Date(); FIN.de = new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0,10); FIN.ate = hoje(); }
+  const [r, c] = await Promise.all([ api('/api/gestao/financeiro/lancamentos?de='+FIN.de+'&ate='+FIN.ate), pode('contas') ? api('/api/gestao/financeiro/contas') : Promise.resolve({ contas:[] }) ]);
+  FIN.cat = { entrada:r.cat_entrada, saida:r.cat_saida }; FIN.contas = c.contas.filter(x => x.ativo);
+  const ent = r.lancamentos.filter(l => l.tipo==='entrada' && l.status==='realizado').reduce((a,l) => a+Number(l.valor), 0);
+  const sai = r.lancamentos.filter(l => l.tipo==='saida' && l.status==='realizado').reduce((a,l) => a+Number(l.valor), 0);
+  const aprova = pode('financeiro','aprovar'), exclui = pode('financeiro','excluir');
+  $('finBody').innerHTML =
+    '<div class="filtros"><label style="margin:0">De</label><input type="date" id="fDe" value="'+FIN.de+'"><label style="margin:0">até</label><input type="date" id="fAte" value="'+FIN.ate+'"><button class="btn leve peq" type="button" onclick="FIN.de=$(\'fDe\').value;FIN.ate=$(\'fAte\').value;finLanc()">Filtrar</button>'+
+    (pode('financeiro','criar')?'<button class="btn peq" type="button" onclick="finNovo(\'entrada\')">+ Entrada</button><button class="btn perigo peq" type="button" onclick="finNovo(\'saida\')">+ Saída</button>':'')+
+    (pode('financeiro','exportar')?'<button class="btn leve peq" type="button" onclick="baixar(\'/api/gestao/financeiro/lancamentos?csv=1&de='+FIN.de+'&ate='+FIN.ate+'\',\'lancamentos.csv\')">Exportar planilha</button>':'')+'</div>'+
+    '<div class="g3" style="margin-bottom:12px"><div class="card" style="margin:0"><div class="muted">Entradas no período</div><div class="val-e" style="font-size:20px">'+brl(ent)+'</div></div><div class="card" style="margin:0"><div class="muted">Saídas no período</div><div class="val-s" style="font-size:20px">'+brl(sai)+'</div></div><div class="card" style="margin:0"><div class="muted">Resultado</div><div style="font-size:20px;font-weight:700;color:'+(ent-sai>=0?'var(--ok)':'var(--erro)')+'">'+brl(ent-sai)+'</div></div></div>'+
+    '<div class="card" style="padding:4px 8px"><table><thead><tr><th>Data</th><th>Descrição</th><th class="esconde-m">Categoria</th><th class="esconde-m">Conta</th><th>Valor</th><th>Situação</th><th></th></tr></thead><tbody>'+
+    (r.lancamentos.length ? r.lancamentos.map(l => '<tr><td>'+dataBR(l.data)+'</td><td>'+esc(l.descricao||'—')+(l.pessoa?'<div class="muted">'+esc(l.pessoa)+'</div>':'')+'<div class="muted">por '+esc(l.criado_por||'')+(l.aprovado_por&&l.status==='realizado'&&l.tipo==='saida'?' · aprovado por '+esc(l.aprovado_por):'')+'</div></td>'+
+      '<td class="esconde-m">'+esc(l.categoria||'')+'</td><td class="esconde-m">'+esc(l.conta||'')+'</td><td class="'+(l.tipo==='entrada'?'val-e':'val-s')+'">'+(l.tipo==='entrada'?'+ ':'− ')+brl(l.valor)+'</td>'+
+      '<td><span class="chip '+l.status+'">'+(l.status==='pendente'?'aguardando aprovação':'realizado')+'</span></td><td style="white-space:nowrap">'+
+      (l.status==='pendente'&&aprova?'<button class="btn ouro peq" type="button" onclick="finAcao('+l.id+',\'aprovar\')">Aprovar</button> ':'')+
+      (exclui&&!l.doacao_id?'<button class="btn perigo peq" type="button" onclick="finAcao('+l.id+',\'excluir\')">Excluir</button>':'')+'</td></tr>').join('') : '<tr><td colspan="7" class="muted">Nenhum lançamento no período.</td></tr>')+'</tbody></table></div>'+
+    (!aprova && pode('financeiro','criar') ? '<p class="muted">Saídas lançadas por você ficam aguardando a aprovação de alguém da Tesouraria.</p>' : '');
+}
+function finNovo(tipo){
+  if(!FIN.contas || !FIN.contas.length){ toast('Cadastre uma conta ou caixa primeiro (ou peça acesso a "Contas").', true); return; }
+  abrirModal('<h2 style="margin-top:0">'+(tipo==='entrada'?'Nova entrada':'Nova saída')+'</h2><div class="g2"><div><label>Valor (R$)</label><input id="nlV" inputmode="decimal" placeholder="0,00"></div><div><label>Data</label><input id="nlD" type="date" value="'+hoje()+'"></div>'+
+    '<div><label>Conta ou caixa</label><select id="nlC">'+FIN.contas.map(c => '<option value="'+c.id+'">'+esc(c.nome)+'</option>').join('')+'</select></div><div><label>Categoria</label><select id="nlCat">'+FIN.cat[tipo].map(c => '<option>'+esc(c)+'</option>').join('')+'</select></div>'+
+    '<div><label>'+(tipo==='entrada'?'Recebido de':'Pago a')+'</label><input id="nlP"></div><div><label>Forma</label><select id="nlF"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Cartão</option><option>Boleto</option><option>Outro</option></select></div></div>'+
+    '<label>Descrição</label><input id="nlX"><label>Nº do comprovante / nota (opcional)</label><input id="nlDoc">'+
+    '<div style="margin-top:14px;display:flex;gap:8px"><button class="btn" type="button" id="nlOk">Salvar</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button></div><div class="msg" id="nlM"></div>');
+  $('nlOk').onclick = async () => {
+    try{ const r = await api('/api/gestao/financeiro/lancamentos', { tipo, valor:$('nlV').value.replace(/\./g,'').replace(',','.'), data:$('nlD').value, conta_id:$('nlC').value, categoria:$('nlCat').value, pessoa:$('nlP').value, forma:$('nlF').value, descricao:$('nlX').value, documento:$('nlDoc').value });
+      fecharModal(); toast(r.status==='pendente' ? 'Saída registrada: aguardando aprovação da Tesouraria.' : 'Lançamento salvo ✓'); finLanc(); }
+    catch(e){ $('nlM').className = 'msg erro'; $('nlM').textContent = e.message; }
+  };
+}
+async function finAcao(id, acao){
+  if(acao === 'excluir' && !confirm('Excluir este lançamento? Fica registrado na auditoria.')) return;
+  try{ await api('/api/gestao/financeiro/lancamentos/acao', { id, acao }); toast(acao==='aprovar'?'Aprovado ✓':'Excluído'); finLanc(); }catch(e){ toast(e.message, true); }
+}
+async function finContas(){
+  const r = await api('/api/gestao/financeiro/contas');
+  $('finBody').innerHTML = (pode('contas','criar') ? '<div class="card"><h3 style="margin-top:0;font-size:16px">Nova conta ou caixa</h3><div class="g3"><div><label>Nome</label><input id="ncN" placeholder="Ex.: Banco do Brasil"></div><div><label>Tipo</label><select id="ncT"><option value="banco">Conta bancária</option><option value="caixa">Caixa (dinheiro)</option><option value="outro">Outro</option></select></div><div><label>Saldo inicial (R$)</label><input id="ncS" inputmode="decimal" placeholder="0,00"></div></div><button class="btn" style="margin-top:10px" type="button" onclick="finNovaConta()">Adicionar</button></div>' : '')+
+    '<div class="tiles">'+r.contas.map(c => '<div class="card"'+(c.ativo?'':' style="opacity:.55"')+'><div class="muted">'+(c.tipo==='caixa'?'Caixa':c.tipo==='banco'?'Conta bancária':'Outro')+(c.ativo?'':' · desativada')+'</div><b style="font-size:16px">'+esc(c.nome)+'</b><div style="font:700 22px Playfair Display,serif;color:'+(Number(c.saldo)>=0?'var(--ok)':'var(--erro)')+'">'+brl(c.saldo)+'</div><div class="muted">saldo inicial '+brl(c.saldo_inicial)+'</div>'+
+      (pode('contas','editar')?'<button class="btn leve peq" style="margin-top:8px" type="button" onclick=\'finEditarConta('+JSON.stringify({ id:c.id, nome:c.nome, tipo:c.tipo, saldo_inicial:c.saldo_inicial, ativo:c.ativo }).replace(/'/g,"&#39;")+')\'>Editar</button>':'')+'</div>').join('')+'</div>';
+}
+async function finNovaConta(){ try{ await api('/api/gestao/financeiro/contas', { nome:$('ncN').value, tipo:$('ncT').value, saldo_inicial:$('ncS').value.replace(/\./g,'').replace(',','.') }); toast('Conta criada ✓'); finContas(); }catch(e){ toast(e.message, true); } }
+function finEditarConta(c){
+  abrirModal('<h2 style="margin-top:0">Editar conta</h2><label>Nome</label><input id="ecN" value="'+esc(c.nome)+'"><div class="g2"><div><label>Tipo</label><select id="ecT"><option value="banco">Conta bancária</option><option value="caixa">Caixa</option><option value="outro">Outro</option></select></div><div><label>Saldo inicial</label><input id="ecS" value="'+esc(String(c.saldo_inicial).replace('.',','))+'"></div></div>'+
+    '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ecA" style="width:auto" '+(c.ativo?'checked':'')+'> conta ativa</label><div style="margin-top:14px;display:flex;gap:8px"><button class="btn" type="button" id="ecOk">Salvar</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button></div>');
+  $('ecT').value = c.tipo;
+  $('ecOk').onclick = async () => { try{ await api('/api/gestao/financeiro/contas', { id:c.id, nome:$('ecN').value, tipo:$('ecT').value, saldo_inicial:$('ecS').value.replace(/\./g,'').replace(',','.'), ativo:$('ecA').checked }); fecharModal(); finContas(); }catch(e){ toast(e.message, true); } };
+}
+
+// ===================== DOAÇÕES =====================
+async function vDoacoes(){
+  const [r, c, e] = await Promise.all([ api('/api/gestao/doacoes'), pode('contas') ? api('/api/gestao/financeiro/contas') : Promise.resolve({ contas:[] }), pode('estoque') ? api('/api/gestao/estoque') : Promise.resolve({ itens:[] }) ]);
+  const T = r.tipos;
+  $('conteudo').innerHTML = '<div class="filtros">'+(pode('doacoes','criar')?'<button class="btn" type="button" id="dvNova">+ Registrar doação</button>':'')+
+    (pode('doacoes','exportar')?'<button class="btn leve peq" type="button" onclick="baixar(\'/api/gestao/doacoes?csv=1\',\'doacoes.csv\')">Exportar planilha</button>':'')+'</div>'+
+    '<div class="card" style="padding:4px 8px"><table><thead><tr><th>Data</th><th>Tipo</th><th>Doador</th><th>O quê</th><th>Valor</th><th class="esconde-m">Registrado por</th><th></th></tr></thead><tbody>'+
+    (r.doacoes.length ? r.doacoes.map(d => '<tr><td>'+dataBR(d.data)+'</td><td><span class="chip">'+esc(T[d.tipo]||d.tipo)+'</span></td><td>'+(d.anonima?'<i>Anônima</i>':esc(d.doador_nome||'—'))+(d.doador_contato&&!d.anonima?'<div class="muted">'+esc(d.doador_contato)+'</div>':'')+'</td>'+
+      '<td>'+(d.tipo==='dinheiro'?esc(d.conta?'→ '+d.conta:''):esc((d.quantidade!=null?Number(d.quantidade).toLocaleString('pt-BR')+' '+(d.unidade||'')+' · ':'')+(d.item||'')))+(d.descricao?'<div class="muted">'+esc(d.descricao)+'</div>':'')+'</td>'+
+      '<td>'+(d.valor!=null?brl(d.valor):'—')+(d.tipo!=='dinheiro'&&d.valor!=null?'<div class="muted">estimado</div>':'')+'</td><td class="esconde-m">'+esc(d.criado_por||'')+'</td>'+
+      '<td>'+(pode('doacoes','excluir')?'<button class="btn perigo peq" type="button" onclick="doaExcluir('+d.id+')">Excluir</button>':'')+'</td></tr>').join('') : '<tr><td colspan="7" class="muted">Nenhuma doação registrada ainda.</td></tr>')+'</tbody></table></div>';
+  if($('dvNova')) $('dvNova').onclick = () => doaNova(T, c.contas.filter(x => x.ativo), e.itens || []);
+}
+function doaNova(T, contas, itens){
+  abrirModal('<h2 style="margin-top:0">Registrar doação</h2><div class="g2"><div><label>Tipo</label><select id="dTipo">'+Object.keys(T).map(k => '<option value="'+k+'">'+esc(T[k])+'</option>').join('')+'</select></div><div><label>Data</label><input id="dData" type="date" value="'+hoje()+'"></div></div>'+
+    '<label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="dAnon" style="width:auto"> doação anônima</label>'+
+    '<div id="dDoador" class="g3"><div><label>Doador (pessoa ou empresa)</label><input id="dNome"></div><div><label>Contato</label><input id="dCont" placeholder="telefone ou e-mail"></div><div><label>CPF/CNPJ (opcional)</label><input id="dDoc"></div></div>'+
+    '<div id="dDin" class="g3"><div><label>Valor recebido (R$)</label><input id="dVal" inputmode="decimal" placeholder="0,00"></div><div><label>Entrou em</label><select id="dConta">'+(contas.length?contas.map(c => '<option value="'+c.id+'">'+esc(c.nome)+'</option>').join(''):'<option value="">(sem acesso às contas)</option>')+'</select></div><div><label>Forma</label><select id="dForma"><option>Pix</option><option>Dinheiro</option><option>Transferência</option><option>Cartão</option><option>Outro</option></select></div></div>'+
+    '<div id="dItem" class="g3 hide"><div><label>Item do estoque</label><select id="dIt"><option value="">+ item novo…</option>'+itens.map(i => '<option value="'+i.id+'" data-u="'+esc(i.unidade)+'">'+esc(i.nome)+'</option>').join('')+'</select><input id="dItNome" placeholder="Nome do item novo" style="margin-top:6px"></div>'+
+    '<div><label>Quantidade</label><input id="dQtd" inputmode="decimal"></div><div><label>Unidade</label><input id="dUn" placeholder="kg, unidade, cesta…"></div><div><label>Valor estimado (opcional)</label><input id="dValE" inputmode="decimal"></div></div>'+
+    '<label>Observação</label><input id="dDesc" placeholder="Ex.: campanha de Natal">'+
+    '<div style="margin-top:14px;display:flex;gap:8px"><button class="btn" type="button" id="dOk">Registrar</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button></div><div class="msg" id="dMsg"></div>'+
+    '<p class="muted">Dinheiro entra direto no Financeiro. Cestas, alimentos e itens entram no Estoque.</p>');
+  const ajusta = () => { const din = $('dTipo').value === 'dinheiro'; $('dDin').classList.toggle('hide', !din); $('dItem').classList.toggle('hide', din);
+    if($('dTipo').value === 'cesta'){ const op = [...$('dIt').options].find(o => o.text === 'Cesta básica'); if(op){ $('dIt').value = op.value; $('dUn').value = 'cesta'; } }
+    $('dItNome').classList.toggle('hide', !!$('dIt').value); $('dDoador').classList.toggle('hide', $('dAnon').checked); };
+  $('dTipo').onchange = ajusta; $('dAnon').onchange = ajusta; $('dIt').onchange = () => { const o = $('dIt').selectedOptions[0]; if(o && o.dataset.u) $('dUn').value = o.dataset.u; ajusta(); }; ajusta();
+  $('dOk').onclick = async () => {
+    const din = $('dTipo').value === 'dinheiro', v = s => s.replace(/\./g,'').replace(',','.');
+    try{ await api('/api/gestao/doacoes', { tipo:$('dTipo').value, data:$('dData').value, anonima:$('dAnon').checked, doador_nome:$('dNome').value, doador_contato:$('dCont').value, doador_doc:$('dDoc').value, descricao:$('dDesc').value,
+        valor: din ? v($('dVal').value) : v($('dValE').value), conta_id: din ? $('dConta').value : null, forma:$('dForma').value,
+        item_id: din ? null : $('dIt').value, item_nome:$('dItNome').value, quantidade: din ? null : v($('dQtd').value), unidade:$('dUn').value });
+      fecharModal(); toast('Doação registrada ✓ Obrigado a quem doou!'); vDoacoes(); }
+    catch(e){ $('dMsg').className = 'msg erro'; $('dMsg').textContent = e.message; }
+  };
+}
+async function doaExcluir(id){ if(!confirm('Excluir esta doação? O lançamento ou a entrada no estoque ligados a ela também saem. Fica registrado na auditoria.')) return; try{ await api('/api/gestao/doacoes/excluir', { id }); vDoacoes(); }catch(e){ toast(e.message, true); } }
+
+// ===================== ESTOQUE =====================
+let EST_NOMES = {};
+async function vEstoque(){
+  const r = await api('/api/gestao/estoque');
+  EST_NOMES = Object.fromEntries(r.itens.map(i => [i.id, i.nome]));
+  const ed = pode('estoque','editar');
+  $('conteudo').innerHTML = (pode('estoque','criar') ? '<div class="card"><h3 style="margin-top:0;font-size:16px">Novo item</h3><div class="g3"><div><label>Nome</label><input id="eiN" placeholder="Ex.: Arroz 5kg"></div><div><label>Unidade</label><input id="eiU" placeholder="unidade, kg, pacote…"></div><div><label>Estoque mínimo (alerta)</label><input id="eiM" inputmode="decimal" placeholder="0"></div></div><button class="btn" style="margin-top:10px" type="button" onclick="estNovo()">Adicionar item</button></div>' : '')+
+    '<div class="card" style="padding:4px 8px"><table><thead><tr><th>Item</th><th>Saldo</th><th class="esconde-m">Mínimo</th><th></th></tr></thead><tbody>'+
+    (r.itens.length ? r.itens.map(i => { const baixo = Number(i.minimo) > 0 && Number(i.saldo) < Number(i.minimo);
+      return '<tr><td><b>'+esc(i.nome)+'</b>'+(i.categoria?'<div class="muted">'+esc(i.categoria)+'</div>':'')+'</td><td><b style="color:'+(baixo||Number(i.saldo)<=0?'var(--erro)':'var(--tinta)')+'">'+Number(i.saldo).toLocaleString('pt-BR')+'</b> '+esc(i.unidade)+(baixo?' <span class="chip vermelho">abaixo do mínimo</span>':'')+'</td><td class="esconde-m">'+Number(i.minimo).toLocaleString('pt-BR')+'</td>'+
+        '<td style="white-space:nowrap">'+(ed?'<button class="btn peq" type="button" onclick="estMov('+i.id+',\'entrada\')">+ Entrada</button> <button class="btn perigo peq" type="button" onclick="estMov('+i.id+',\'saida\')">− Saída</button>':'')+'</td></tr>'; }).join('') : '<tr><td colspan="4" class="muted">Nenhum item.</td></tr>')+'</tbody></table></div>'+
+    '<h3 style="font-size:16px">Últimas movimentações</h3><div class="card" style="padding:4px 8px"><table><thead><tr><th>Quando</th><th>Item</th><th>Movimento</th><th class="esconde-m">Motivo</th><th class="esconde-m">Por</th></tr></thead><tbody>'+
+    (r.movimentos.length ? r.movimentos.map(m => '<tr><td>'+dataHora(m.criado_em)+'</td><td>'+esc(m.item)+'</td><td><span class="chip '+(m.tipo==='saida'?'saida':'entrada')+'">'+(m.tipo==='saida'?'− ':'+ ')+Number(m.quantidade).toLocaleString('pt-BR')+' '+esc(m.unidade)+'</span></td><td class="esconde-m">'+esc(m.motivo||'')+'</td><td class="esconde-m">'+esc(m.criado_por||'')+'</td></tr>').join('') : '<tr><td colspan="5" class="muted">Sem movimentações.</td></tr>')+'</tbody></table></div>';
+}
+async function estNovo(){ try{ await api('/api/gestao/estoque/itens', { nome:$('eiN').value, unidade:$('eiU').value, minimo:$('eiM').value.replace(',','.') }); toast('Item criado ✓'); vEstoque(); }catch(e){ toast(e.message, true); } }
+function estMov(id, tipo){
+  const nome = EST_NOMES[id] || '';
+  abrirModal('<h2 style="margin-top:0">'+(tipo==='entrada'?'Entrada':'Saída')+' · '+esc(nome)+'</h2><div class="g2"><div><label>Quantidade</label><input id="emQ" inputmode="decimal"></div><div><label>Motivo</label><input id="emM" placeholder="'+(tipo==='entrada'?'Ex.: compra com recurso do Instituto':'Ex.: distribuição no sábado')+'"></div></div>'+
+    '<p class="muted">Doações se registram em "Doações" (já entram no estoque). Cestas entregues pelo Social saem sozinhas.</p><div style="margin-top:10px;display:flex;gap:8px"><button class="btn" type="button" id="emOk">Salvar</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button></div><div class="msg" id="emMsg"></div>');
+  $('emOk').onclick = async () => { try{ await api('/api/gestao/estoque/mov', { item_id:id, tipo, quantidade:$('emQ').value.replace(',','.'), motivo:$('emM').value }); fecharModal(); toast('Estoque atualizado ✓'); vEstoque(); }catch(e){ $('emMsg').className = 'msg erro'; $('emMsg').textContent = e.message; } };
+}
+
+// ===================== USUÁRIOS E PERFIS =====================
+let USR = { aba:'usuarios' };
+async function vUsuarios(){
+  const r = await api('/api/gestao/usuarios'); USR.d = r;
+  $('conteudo').innerHTML = '<div class="abas"><button type="button" class="'+(USR.aba==='usuarios'?'on':'')+'" onclick="USR.aba=\'usuarios\';vUsuarios()">👤 Usuários</button><button type="button" class="'+(USR.aba==='perfis'?'on':'')+'" onclick="USR.aba=\'perfis\';vUsuarios()">🔐 Perfis de acesso</button></div><div id="usrBody"></div>';
+  USR.aba === 'perfis' ? usrPerfis() : usrLista();
+}
+function usrLista(){
+  const r = USR.d;
+  $('usrBody').innerHTML = (pode('usuarios','criar')?'<button class="btn" type="button" style="margin-bottom:12px" onclick="usrForm()">+ Novo usuário</button>':'')+
+    '<div class="card" style="padding:4px 8px"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Perfis</th><th class="esconde-m">Último acesso</th><th>Situação</th><th></th></tr></thead><tbody>'+
+    r.usuarios.map(u => '<tr'+(u.ativo?'':' style="opacity:.55"')+'><td><b>'+esc(u.nome)+'</b>'+(u.email?'<div class="muted">'+esc(u.email)+'</div>':'')+'</td><td>'+esc(u.usuario)+'</td><td>'+(u.perfis.map(p => '<span class="chip azul" style="margin:1px">'+esc(p.nome)+'</span>').join(' ')||'<span class="muted">nenhum</span>')+'</td>'+
+      '<td class="esconde-m">'+(u.ultimo_acesso?dataHora(u.ultimo_acesso):'nunca')+(u.trocar_senha?'<div class="muted">ainda não trocou a senha inicial</div>':'')+'</td><td><span class="chip '+(u.ativo?'verde':'vermelho')+'">'+(u.ativo?'ativo':'desativado')+'</span></td>'+
+      '<td>'+(pode('usuarios','editar')?'<button class="btn leve peq" type="button" onclick="usrForm('+u.id+')">Editar</button>':'')+'</td></tr>').join('')+'</tbody></table></div>'+
+    '<p class="muted">Cada pessoa vê só os setores dos perfis que tem. Toda alteração fica registrada na Auditoria.</p>';
+}
+function usrForm(id){
+  const r = USR.d, u = id ? r.usuarios.find(x => x.id === id) : null, meus = u ? u.perfis.map(p => p.id) : [];
+  abrirModal('<h2 style="margin-top:0">'+(u?'Editar '+esc(u.nome):'Novo usuário')+'</h2>'+
+    '<div class="g2"><div><label>Nome completo</label><input id="ufN" value="'+esc(u?u.nome:'')+'"></div><div><label>Usuário (para entrar)</label><input id="ufU" value="'+esc(u?u.usuario:'')+'" '+(u?'disabled':'placeholder="ex.: nina"')+'></div>'+
+    '<div><label>E-mail</label><input id="ufE" type="email" value="'+esc(u&&u.email||'')+'"></div><div><label>Celular</label><input id="ufT" value="'+esc(u&&u.telefone||'')+'"></div>'+
+    '<div><label>'+(u?'Redefinir senha (deixe vazio para manter)':'Senha inicial (mín. 8)')+'</label><input id="ufS" type="text" autocomplete="off"></div>'+(u?'<div><label>Situação</label><select id="ufA"><option value="1">Ativo</option><option value="0">Desativado</option></select></div>':'<div></div>')+'</div>'+
+    '<p class="muted">'+(u?'Com senha redefinida, a pessoa troca por uma só dela no próximo acesso.':'No primeiro acesso, a pessoa troca a senha inicial por uma só dela.')+'</p>'+
+    '<h3 style="font-size:16px;margin-bottom:6px">Perfis de acesso</h3>'+
+    r.perfis.map(p => '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--tinta);background:#fff;border:1px solid var(--linha);border-radius:10px;padding:8px 10px;margin:6px 0"><input type="checkbox" class="ufP" value="'+p.id+'" style="width:auto;margin-top:3px" '+(meus.includes(p.id)?'checked':'')+'><span><b>'+esc(p.nome)+'</b><br><span class="muted">'+esc(p.descricao||'')+'</span></span></label>').join('')+
+    '<div style="margin-top:14px;display:flex;gap:8px"><button class="btn" type="button" id="ufOk">Salvar</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button></div><div class="msg" id="ufMsg"></div>');
+  if(u) $('ufA').value = u.ativo ? '1' : '0';
+  $('ufOk').onclick = async () => {
+    const perfis = [...document.querySelectorAll('.ufP:checked')].map(x => Number(x.value));
+    try{
+      if(u) await api('/api/gestao/usuarios/editar', { id:u.id, nome:$('ufN').value, email:$('ufE').value, telefone:$('ufT').value, ativo:$('ufA').value === '1', perfis, nova_senha:$('ufS').value || undefined });
+      else await api('/api/gestao/usuarios', { nome:$('ufN').value, usuario:$('ufU').value, email:$('ufE').value, telefone:$('ufT').value, senha:$('ufS').value, perfis });
+      fecharModal(); toast('Usuário salvo ✓'); vUsuarios();
+    }catch(e){ $('ufMsg').className = 'msg erro'; $('ufMsg').textContent = e.message; }
+  };
+}
+function usrPerfis(){
+  const r = USR.d;
+  $('usrBody').innerHTML = (pode('usuarios','editar')?'<button class="btn" type="button" style="margin-bottom:12px" onclick="perfilForm()">+ Novo perfil</button>':'')+
+    '<div class="tiles">'+r.perfis.map(p => { const n = Object.values(p.permissoes||{}).reduce((a,x) => a+x.length, 0);
+      return '<div class="card" style="margin:0"><b style="font-size:15px">'+esc(p.nome)+'</b>'+(p.sistema?' <span class="chip azul">padrão</span>':'')+'<p class="muted" style="margin:4px 0">'+esc(p.descricao||'')+'</p>'+
+        '<div class="muted">'+Object.keys(p.permissoes||{}).length+' setores · '+n+' permissões</div>'+
+        (pode('usuarios','editar')&&p.nome!=='Administrador geral'?'<button class="btn leve peq" style="margin-top:8px" type="button" onclick="perfilForm('+p.id+')">Editar permissões</button>':'<div class="muted" style="margin-top:8px">'+(p.nome==='Administrador geral'?'Acesso total, sempre.':'')+'</div>')+'</div>'; }).join('')+'</div>';
+}
+function perfilForm(id){
+  const r = USR.d, p = id ? r.perfis.find(x => x.id === id) : { nome:'', descricao:'', permissoes:{} };
+  let grupo = '';
+  const linhas = r.modulos.map(m => { let h = '';
+    if(m.grupo !== grupo){ grupo = m.grupo; h += '<tr class="gr"><td colspan="'+(1+Object.keys(r.acoes).length)+'">'+esc(grupo)+'</td></tr>'; }
+    return h + '<tr><td>'+esc(m.nome)+'</td>'+Object.keys(r.acoes).map(a => '<td>'+(m.acoes.includes(a)?'<input type="checkbox" class="pfC" data-m="'+m.id+'" data-a="'+a+'" style="width:auto" '+(((p.permissoes||{})[m.id]||[]).includes(a)?'checked':'')+'>':'')+'</td>').join('')+'</tr>'; }).join('');
+  abrirModal('<h2 style="margin-top:0">'+(id?'Perfil: '+esc(p.nome):'Novo perfil')+'</h2><div class="g2"><div><label>Nome do perfil</label><input id="pfN" value="'+esc(p.nome)+'" placeholder="Ex.: Secretaria"></div><div><label>Descrição</label><input id="pfD" value="'+esc(p.descricao||'')+'"></div></div>'+
+    '<p class="muted">Marque o que este perfil pode fazer em cada setor. Marcar qualquer ação já inclui "Ver".</p>'+
+    '<div class="card" style="padding:4px 8px;overflow:auto"><table class="matriz"><thead><tr><th>Setor</th>'+Object.values(r.acoes).map(a => '<th>'+esc(a)+'</th>').join('')+'</tr></thead><tbody>'+linhas+'</tbody></table></div>'+
+    '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="pfOk">Salvar perfil</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button>'+(id&&!p.sistema?'<button class="btn perigo" type="button" id="pfDel" style="margin-left:auto">Excluir perfil</button>':'')+'</div><div class="msg" id="pfMsg"></div>');
+  $('pfOk').onclick = async () => {
+    const perms = {}; document.querySelectorAll('.pfC:checked').forEach(c => { (perms[c.dataset.m] = perms[c.dataset.m] || []).push(c.dataset.a); });
+    try{ await api('/api/gestao/perfis', { id:id||null, nome:$('pfN').value, descricao:$('pfD').value, permissoes:perms }); fecharModal(); toast('Perfil salvo ✓'); USR.aba = 'perfis'; vUsuarios(); }
+    catch(e){ $('pfMsg').className = 'msg erro'; $('pfMsg').textContent = e.message; }
+  };
+  if($('pfDel')) $('pfDel').onclick = async () => { if(!confirm('Excluir o perfil "'+p.nome+'"? Quem tem só este perfil perde esses acessos.')) return; try{ await api('/api/gestao/perfis', { excluir:id }); fecharModal(); USR.aba = 'perfis'; vUsuarios(); }catch(e){ $('pfMsg').className = 'msg erro'; $('pfMsg').textContent = e.message; } };
+}
+
+// ===================== AUDITORIA =====================
+async function vAuditoria(){
+  const r = await api('/api/gestao/auditoria');
+  $('conteudo').innerHTML = '<p class="muted">Registro de tudo o que foi feito no sistema: quem, quando e o quê. Ninguém consegue apagar.</p><div class="card" style="padding:4px 8px"><table><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th class="esconde-m">Setor</th><th class="esconde-m">Detalhes</th></tr></thead><tbody>'+
+    (r.registros.length ? r.registros.map(a => '<tr><td>'+dataHora(a.em)+'</td><td>'+esc(a.usuario_nome||'')+'</td><td>'+esc(String(a.acao||'').replace(/_/g,' '))+(a.entidade_id?' <span class="muted">#'+esc(a.entidade_id)+'</span>':'')+'</td><td class="esconde-m">'+esc(a.setor||'')+'</td><td class="esconde-m muted">'+esc(a.detalhes?Object.entries(a.detalhes).filter(e => e[1]!=null&&e[1]!=='').map(e => e[0]+': '+(typeof e[1]==='object'?JSON.stringify(e[1]):e[1])).join(' · ').slice(0,160):'')+'</td></tr>').join('') : '<tr><td colspan="5" class="muted">Sem registros.</td></tr>')+'</tbody></table></div>';
+}
+
+// ===================== IDENTIDADE VISUAL =====================
+const PILAR_NOME = { instituto:'Instituto Américo (principal)', terapia:'Terapia', social:'Américo Social', futuro:'Américo Futuro', desenvolve:'Américo Desenvolve' };
+async function vIdentidade(){
+  const r = await api('/api/gestao/logos'); const com = r.com_logo.map(x => x.pilar);
+  $('conteudo').innerHTML = '<p class="muted">Envie o logo de cada pilar (PNG com fundo transparente fica melhor, até 3 MB). Eles aparecem no painel, no menu e nas telas de entrada.</p><div class="logos">'+
+    r.pilares.map(p => '<div class="card"><img id="lg_'+p+'" src="/api/gestao/logo/'+p+'?v='+Date.now()+'" alt=""><div style="margin:8px 0 4px"><b>'+esc(PILAR_NOME[p])+'</b></div><div class="muted">'+(com.includes(p)?'logo próprio':'usando o logo do Instituto')+'</div>'+
+      (pode('config','editar')?'<label class="btn leve peq" style="display:inline-block;margin-top:8px;cursor:pointer">Enviar logo<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hide" onchange="enviarLogo(\''+p+'\',this)"></label>':'')+'</div>').join('')+'</div>';
+}
+async function enviarLogo(p, inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  if(f.size > 3*1048576){ toast('O arquivo passa de 3 MB.', true); return; }
+  try{ const r = await fetch('/api/gestao/logo/' + p, { method:'POST', headers:{ Authorization:'Bearer ' + TOKEN, 'Content-Type': f.type }, body:f }); const j = await r.json(); if(!r.ok) throw new Error(j.error || 'erro');
+    toast('Logo atualizado ✓'); vIdentidade(); }catch(e){ toast(e.message, true); }
+}
+
+iniciar();
+setInterval(() => { if(EU && VIEW === 'painel' && document.visibilityState === 'visible' && $('modal').classList.contains('hide')) vPainel().catch(() => {}); }, 60000);
+</script>
+</body>
+</html>

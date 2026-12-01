@@ -95,7 +95,7 @@ export async function initSocial(pool) {
   `);
 }
 
-export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
+export function registrarSocial(app, { pool, sendWhatsApp, adminKey, gestao }) {
   const limiteCadastro = rateLimit({ windowMs: 15 * 60 * 1000, max: 20, standardHeaders: true, legacyHeaders: false,
     message: { error: 'Muitas tentativas. Espere alguns minutos e tente de novo.' } });
   const q = (sql, p = []) => pool.query(sql, p);
@@ -119,8 +119,24 @@ export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
       const r = await q('SELECT id, nome, papel, ativo FROM social_equipe WHERE id=$1', [t.ss]);
       if (!r.rows[0] || !r.rows[0].ativo) throw 0;
       req.eq = r.rows[0]; return next();
-    } catch (_) { return erro(res, 'Entre de novo no painel.', 401); }
+    } catch (_) {}
+    // login do Sistema de Gestão do Instituto: vale com as permissões de Social do usuário
+    if (gestao) {
+      try {
+        const u = await gestao.verificar(req);
+        if (!['social_familias', 'social_pedidos', 'social_avisos'].some(m => gestao.pode(u, m))) return erro(res, 'Você não tem acesso ao Américo Social. Fale com o administrador.', 403);
+        req.eq = { id: null, nome: u.nome, papel: gestao.pode(u, 'social_pedidos', 'aprovar') ? 'coordenador' : 'voluntario', gu: u };
+        return next();
+      } catch (_) {}
+    }
+    return erro(res, 'Entre de novo no painel.', 401);
   }
+  // permissão fina por setor × ação (para quem entra pela Gestão; acessos antigos seguem o papel)
+  const perm = (mod, acao = 'ver') => (req, res, next) => {
+    if (!req.eq || !req.eq.gu || gestao.pode(req.eq.gu, mod, acao)) return next();
+    return erro(res, 'Você não tem permissão para esta ação no Américo Social. Fale com o administrador.', 403);
+  };
+  const auditarG = (req, acao, id, det) => { if (req.eq && req.eq.gu && gestao) gestao.auditar({ gu: req.eq.gu, ip: req.ip }, acao, 'social', id, det); };
   const coordenador = (req, res, next) => req.eq && req.eq.papel === 'coordenador' ? next() : erro(res, 'Só coordenadores podem fazer isso.', 403);
 
   async function avisarFamilia(pedidoId, texto) {
@@ -255,7 +271,7 @@ export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
   });
   app.get('/api/social/equipe/eu', equipe, (req, res) => res.json({ nome: req.eq.nome, papel: req.eq.papel, super: !!req.eq.super }));
 
-  app.get('/api/social/equipe/pedidos', equipe, async (req, res) => {
+  app.get('/api/social/equipe/pedidos', equipe, perm('social_pedidos'), async (req, res) => {
     try {
       const st = so(req.query.status);
       const filtro = st === 'abertos' || !st ? "d.status NOT IN ('entregue','recusado','cancelado')" : st === 'todos' ? 'true' : 'd.status=$1';
@@ -269,11 +285,12 @@ export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
       res.json({ pedidos: lista, tipos: TIPOS, status: STATUS });
     } catch (e) { erro(res, e, 500); }
   });
-  app.post('/api/social/equipe/pedido', equipe, async (req, res) => {
+  app.post('/api/social/equipe/pedido', equipe, perm('social_pedidos', 'editar'), async (req, res) => {
     try {
       const b = req.body || {};
       const st = so(b.status);
       if (!STATUS[st]) throw new Error('Situação inválida.');
+      if (['aprovado', 'recusado'].includes(st) && req.eq.gu && !gestao.pode(req.eq.gu, 'social_pedidos', 'aprovar')) throw new Error('Aprovar ou recusar pedidos é com a coordenação. Você pode agendar e registrar o andamento.');
       const cur = (await q('SELECT * FROM social_pedidos WHERE id=$1', [Number(b.id)])).rows[0];
       if (!cur) throw new Error('Pedido não encontrado.');
       const quando = b.agendado_em ? new Date(b.agendado_em) : null;
@@ -287,11 +304,13 @@ export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
       if (cur.tipo === 'acolhimento' && st === 'entregue') {
         await q(`UPDATE social_familias SET status='conhecida', conhecida_em=now(), conhecida_por=$2 WHERE id=$1 AND status='novo'`, [cur.familia_id, req.eq.nome]);
       }
+      if (cur.tipo === 'cesta_basica' && st === 'entregue' && gestao) gestao.cestaEntregue(cur.id, req.eq.nome);
+      auditarG(req, 'pedido_' + st, cur.id, { tipo: cur.tipo });
       if (b.avisar !== false) avisarFamilia(cur.id, '*' + (TIPOS[cur.tipo] || 'Seu pedido') + '*: ' + msg);
       res.json({ ok: true });
     } catch (e) { erro(res, e); }
   });
-  app.get('/api/social/equipe/familias', equipe, async (req, res) => {
+  app.get('/api/social/equipe/familias', equipe, perm('social_familias'), async (req, res) => {
     try {
       const r = await q(`SELECT f.id, f.bairro, f.cidade, f.status, f.renda_total, f.membros, f.moradia, f.necessidades, f.criado_em, f.conhecida_em,
           p.nome, p.telefone,
@@ -303,7 +322,7 @@ export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
         criado_em: f.criado_em, conhecida_em: f.conhecida_em, ultima_cesta: f.ultima_cesta, abertos: f.abertos }; }) });
     } catch (e) { erro(res, e, 500); }
   });
-  app.get('/api/social/equipe/familia', equipe, async (req, res) => {
+  app.get('/api/social/equipe/familia', equipe, perm('social_familias'), async (req, res) => {
     try {
       const f = (await q(`SELECT f.*, p.nome, p.cpf, p.telefone, p.nascimento, p.email, p.consent_em, p.ultimo_acesso FROM social_familias f
         JOIN social_pessoas p ON p.id=f.responsavel_id WHERE f.id=$1`, [Number(req.query.id)])).rows[0];
@@ -316,9 +335,10 @@ export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
         cesta: regraCesta(f, await ultimaCesta(f.id)) }, pedidos, tipos: TIPOS, status: STATUS });
     } catch (e) { erro(res, e, 500); }
   });
-  app.post('/api/social/equipe/familia', equipe, async (req, res) => {
+  app.post('/api/social/equipe/familia', equipe, perm('social_familias', 'editar'), async (req, res) => {
     try {
       const b = req.body || {};
+      auditarG(req, 'familia_atualizada', b.id, { status: b.status || null });
       const st = so(b.status);
       if (st && !FAMILIA_STATUS[st]) throw new Error('Situação inválida.');
       await q(`UPDATE social_familias SET status=COALESCE($2::text, status), obs_equipe=COALESCE($3::text, obs_equipe),
@@ -347,12 +367,14 @@ export function registrarSocial(app, { pool, sendWhatsApp, adminKey }) {
     } catch (e) { erro(res, e, 500); }
   });
   // avisos para as famílias
-  app.get('/api/social/equipe/avisos', equipe, async (req, res) => {
+  app.get('/api/social/equipe/avisos', equipe, perm('social_avisos'), async (req, res) => {
     try { res.json({ avisos: (await q('SELECT * FROM social_avisos ORDER BY criado_em DESC LIMIT 50')).rows }); } catch (e) { erro(res, e, 500); }
   });
   app.post('/api/social/equipe/avisos', equipe, async (req, res) => {
     try {
       const b = req.body || {};
+      if (req.eq.gu && !gestao.pode(req.eq.gu, 'social_avisos', b.remover ? 'excluir' : 'criar')) return erro(res, 'Você não tem permissão para ' + (b.remover ? 'retirar' : 'publicar') + ' avisos.', 403);
+      auditarG(req, b.remover ? 'retirou_aviso' : 'publicou_aviso', b.remover || null, { titulo: b.titulo || null });
       if (b.remover) { await q('UPDATE social_avisos SET ativo=false WHERE id=$1', [Number(b.remover)]); return res.json({ ok: true }); }
       if (!so(b.titulo)) throw new Error('Escreva o título do aviso.');
       await q('INSERT INTO social_avisos (titulo, texto, criado_por) VALUES ($1,$2,$3)', [so(b.titulo).slice(0, 140), so(b.texto).slice(0, 2000), req.eq.nome]);
