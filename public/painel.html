@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex,nofollow" />
-<title>TriLumen · A Plataforma Inteligente da Jornada Humana</title>
+<title>Terapia · Instituto Américo (TriLumen)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital@0;1&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital@0;1&family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Painel do mentor — tema CLARO, alinhado ao app do paciente (creme + dourado). */
@@ -431,6 +431,49 @@
   .aviso-toast.show{transform:translate(-50%,0)}
   .aviso-toast.ok{background:#41603a}
   .aviso-toast.erro{background:var(--vermelho)}
+
+  /* ===== IDENTIDADE INSTITUTO AMÉRICO · SETOR TERAPIA (azul + dourado) ===== */
+  :root{
+    --azul:#0D3B4E; --azul2:#145066; --ouro:#D4B483;
+    --gold:#145066; --gold2:#B8912F; --gold-2:#0D3B4E;
+    --bg:#F8F6EF; --panel:#FFFFFF; --panel2:#F1EEE6; --line:#E2DED2;
+    --ink:#1E2A2F; --dim:#5E6B6F; --faint:#8C979A;
+    --grad:linear-gradient(135deg,#0D3B4E 0%,#145066 100%);
+  }
+  .gate{background:radial-gradient(circle at 50% -10%,#1B5A70 0%,#0D3B4E 55%,#08293A 100%) !important}
+  .gate h1{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.5px;font-size:28px;color:#fff}
+  .gate .tag{color:var(--ouro)}
+  .gate .gate-logo{width:108px;height:108px;border-radius:50%;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .gate .setor-badge{display:inline-block;margin-top:12px;background:rgba(212,180,131,.16);border:1px solid rgba(212,180,131,.5);color:var(--ouro);
+    border-radius:999px;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+  .gate input{background:#fff;border-color:transparent;margin:10px 0 0}
+  .gate input:focus{border-color:var(--ouro)}
+  #gateMentor:not(.hide),#gateReset:not(.hide),#gateAdmin:not(.hide),#gateChange:not(.hide){display:flex;flex-direction:column;align-items:center;width:100%;max-width:320px}
+  .gate .btn{margin-top:16px}
+  .gate .err{color:#FFD9A0}
+  .gate-link{color:rgba(255,255,255,.65)} .gate-link:hover{color:var(--ouro)}
+  .gate-msg{color:rgba(255,255,255,.85)}
+  .gate .btn{background:var(--ouro);color:var(--azul)}
+  .btn{color:#fff}
+  #gateEmblema,#sideEmblema{display:none}
+  .side{background:var(--azul);border-right:none}
+  .side .brand{border-bottom-color:rgba(255,255,255,.14);flex-wrap:wrap}
+  .side .brand img{width:40px;height:40px;border-radius:50%}
+  .side .brand h1{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;letter-spacing:.3px;color:#fff;line-height:1.2}
+  .side .brand h1 small{display:block;font-family:'Montserrat';font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ouro);font-weight:600;margin-top:2px}
+  .nav-item{color:rgba(255,255,255,.78)}
+  .nav-item:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .nav-item.on{background:rgba(212,180,131,.22);color:var(--ouro);border-color:transparent}
+  .side .foot{color:rgba(255,255,255,.5)}
+  .topline h2,.h2c,.modal-head .mt{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.3px;color:var(--azul)}
+  .stat-card .v,.lic-card .v,.esc-c .ec-score,.ag-range,.ag-dhead .dnum,.ind-v,.torre-kpi .v,.torre-hora{font-family:'Playfair Display',serif}
+  .pbtn.forte{color:#fff}
+  .faixa-setor{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0D3B4E,#145066);color:#fff;border-radius:14px;
+    padding:10px 16px;margin-bottom:18px;font-size:13px}
+  .faixa-setor b{font-family:'Playfair Display',serif;font-size:16px;white-space:nowrap}
+  .faixa-setor .tag-setor{background:rgba(212,180,131,.2);color:var(--ouro);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+  .faixa-setor a{margin-left:auto;color:var(--ouro);text-decoration:none;font-size:12.5px;white-space:nowrap}
+  @media(max-width:840px){ .side .brand h1 small{display:none} .faixa-setor span.desc{display:none} }
 </style>
 </head>
 <body>
@@ -438,8 +481,10 @@
 <!-- ===== PORTA DE ENTRADA ===== -->
 <div class="gate" id="gate">
   <div id="gateEmblema"></div>
-  <h1>TRILUMEN</h1>
-  <div class="tag">A Plataforma Inteligente<br>da Jornada Humana</div>
+  <img class="gate-logo" src="/api/gestao/logo/terapia" alt="Instituto Américo" onerror="this.src='/logo-instituto.png'">
+  <h1>Instituto Américo</h1>
+  <div class="setor-badge">🧠 Setor de Terapia</div>
+  <div class="tag">Acompanhamento terapêutico · TriLumen</div>
 
   <!-- login do MENTOR (padrão) -->
   <div id="gateMentor">
@@ -479,7 +524,7 @@
 <!-- ===== CASCA ===== -->
 <div class="shell" id="shell">
   <aside class="side">
-    <div class="brand"><span id="sideEmblema"></span><h1>TRILUMEN</h1></div>
+    <div class="brand"><span id="sideEmblema"></span><img src="/api/gestao/logo/terapia" alt="" onerror="this.src='/logo-instituto.png'"><h1>Instituto Américo<small>Setor de Terapia</small></h1></div>
     <div class="nav-item on" data-v="prioridades" onclick="nav('prioridades')"><span class="ic">✦</span> Prioridades</div>
     <div class="nav-item" data-v="geral" onclick="nav('geral')"><span class="ic">◈</span> Visão Geral</div>
     <div class="nav-item" data-v="clientes" onclick="nav('clientes')"><span class="ic">☰</span> Pacientes</div>
@@ -490,10 +535,11 @@
     <div class="nav-item hide" id="navLicencas" data-v="licencas" onclick="nav('licencas')"><span class="ic">◆</span> Clientes</div>
     <div class="nav-item" id="navMarca" onclick="abrirMinhaClinica()"><span class="ic">◐</span> Minha clínica</div>
     <div class="nav-item" onclick="sair()" style="margin-top:8px;color:var(--faint)"><span class="ic">⎋</span> Sair</div>
-    <div class="foot"><span id="footWho"></span>TRILUMEN™<br>powered by Método Lúmen<br>a luz só atravessa o que está alinhado</div>
+    <div class="foot"><span id="footWho"></span>Instituto Américo · Terapia<br>plataforma TriLumen™ · Método Lúmen<br>cuidando de pessoas, fortalecendo vidas</div>
   </aside>
 
   <main class="main">
+    <div class="faixa-setor"><span class="tag-setor">Terapia</span><b>Setor de Terapia</b><span class="desc">acompanhamento terapêutico dos pacientes · TriLumen</span><a href="/gestao.html">Gestão do Instituto →</a></div>
 
     <!-- cabeçalho da clínica/profissional (marca própria) -->
     <div class="topbar" id="topbar" style="display:none">
