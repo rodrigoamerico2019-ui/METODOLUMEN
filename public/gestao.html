@@ -282,7 +282,8 @@ async function vPainel(){
   if(d.financeiro) t.push(tile('financeiro','instituto','--c-financeiro','Financeiro','Contas e lançamentos', [[brl(d.financeiro.saldo),'saldo atual'],[d.financeiro.pendentes,'saídas a aprovar',d.financeiro.pendentes>0],[brl(d.financeiro.entradas_mes),'entradas no mês'],[brl(d.financeiro.saidas_mes),'saídas no mês']]));
   if(d.doacoes) t.push(tile('doacoes','instituto','--c-financeiro','Doações','Tesouraria', [[d.doacoes.qtd_mes,'doações no mês'],[d.doacoes.doadores_mes,'doadores no mês'],[brl(d.doacoes.valor_mes),'valor no mês'],[(d.doacoes.por_tipo[0]||{}).tipo ? esc(({ dinheiro:'Dinheiro', cesta:'Cestas', alimento:'Alimentos', equipamento:'Equipamentos', roupa:'Roupas', higiene:'Higiene', outro:'Outros' })[d.doacoes.por_tipo[0].tipo] || d.doacoes.por_tipo[0].tipo) : '—','tipo mais doado']]));
   if(d.estoque) t.push(tile('estoque','social','--c-financeiro','Estoque','Cestas, alimentos e itens', [[d.estoque.cestas,'cestas disponíveis',d.estoque.cestas<1],[d.estoque.itens,'itens cadastrados'],[d.estoque.abaixo_minimo.length,'abaixo do mínimo',d.estoque.abaixo_minimo.length>0],['','']]));
-  if(d.educacao){ t.push(tile('educacao','futuro','--c-futuro','Américo Futuro','Educação e capacitação', [['—','cursos'],['—','alunos']])); t.push(tile('educacao','desenvolve','--c-desenvolve','Américo Desenvolve','Desenvolvimento pessoal', [['—','treinamentos'],['—','alunos']])); }
+  if(d.educacao){ t.push(tile('educacao','futuro','--c-futuro','Américo Futuro','Educação e capacitação', [[d.educacao.futuro_cursos,'cursos publicados'],[d.educacao.futuro_alunos,'alunos'],[d.educacao.pendentes,'matrículas a aprovar',d.educacao.pendentes>0],[d.educacao.concluidos_mes,'conclusões no mês']]));
+    t.push(tile('educacao','desenvolve','--c-desenvolve','Américo Desenvolve','Desenvolvimento pessoal', [[d.educacao.desenvolve_cursos,'cursos publicados'],[d.educacao.desenvolve_alunos,'alunos']])); }
   if(d.usuarios) t.push(tile('usuarios','instituto','--c-admin','Equipe e acessos','Usuários do sistema', [[d.usuarios.ativos,'usuários ativos'],[d.usuarios.total - d.usuarios.ativos,'desativados']]));
   html += t.length ? '<div class="tiles">'+t.join('')+'</div>' : '<div class="card">Você ainda não tem setores liberados. Fale com o administrador.</div>';
   // atenção agora
@@ -290,6 +291,7 @@ async function vPainel(){
   if(d.financeiro && d.financeiro.pendentes) pend.push('💰 '+d.financeiro.pendentes+' saída(s) aguardando aprovação no Financeiro');
   if(d.social && d.social.aguardando) pend.push('🏠 '+d.social.aguardando+' família(s) aguardando o primeiro encontro');
   if(d.social && d.social.abertos) pend.push('📥 '+d.social.abertos+' pedido(s) do Social em aberto');
+  if(d.educacao && d.educacao.pendentes) pend.push('🎓 '+d.educacao.pendentes+' matrícula(s) de curso aguardando aprovação');
   if(d.estoque && d.estoque.cestas < 1) pend.push('🧺 Sem cestas básicas no estoque');
   if(d.estoque && d.estoque.abaixo_minimo.length) pend.push('📦 Abaixo do mínimo: '+esc(d.estoque.abaixo_minimo.join(', ')));
   if(d.terapia && d.terapia.alertas_semana) pend.push('🧠 '+d.terapia.alertas_semana+' alerta(s) de pacientes na semana (cada terapeuta vê os seus no TriLumen)');
@@ -312,10 +314,103 @@ async function vTerapia(){
 }
 
 // ===================== EDUCAÇÃO =====================
+let EDU = { pilar:'', curso:null, aba:'dados' };
+const PIL = { futuro:'Américo Futuro', desenvolve:'Américo Desenvolve' };
 async function vEducacao(){
-  $('conteudo').innerHTML = '<div class="tiles">'+tile('educacao','futuro','--c-futuro','Américo Futuro','Educação e capacitação', [['—','cursos'],['—','alunos']])+tile('educacao','desenvolve','--c-desenvolve','Américo Desenvolve','Desenvolvimento pessoal', [['—','treinamentos'],['—','alunos']])+'</div>'+
-    '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Plataforma de cursos: próxima etapa</h3><p>Aqui vão ficar os cursos do Futuro e do Desenvolve, com tudo dentro do mesmo sistema:</p><ul><li>Cursos, módulos e aulas em vídeo, com apostilas em PDF</li><li>Matrícula de alunos (gratuita ou paga) e certificado de conclusão</li><li>Progresso de cada aluno e relatórios por curso</li><li>Área do aluno no app do Instituto, com o mesmo login</li></ul><p class="muted">As permissões já existem: o perfil "Educação" acessa este setor.</p></div>';
+  if(EDU.curso) return eduCurso(EDU.curso);
+  const [r, s] = await Promise.all([ api('/api/edu/admin/cursos'), api('/api/edu/admin/resumo') ]);
+  const l = r.cursos.filter(c => !EDU.pilar || c.pilar === EDU.pilar);
+  $('conteudo').innerHTML = '<div class="tiles" style="margin-bottom:14px">'+
+    tile('educacao','futuro','--c-futuro','Américo Futuro','Educação e capacitação', [[s.futuro_cursos,'cursos publicados'],[s.futuro_alunos,'alunos']])+
+    tile('educacao','desenvolve','--c-desenvolve','Américo Desenvolve','Desenvolvimento pessoal', [[s.desenvolve_cursos,'cursos publicados'],[s.desenvolve_alunos,'alunos']])+
+    '<div class="card" style="margin:0"><div class="muted">Matrículas aguardando aprovação</div><div style="font:700 26px Playfair Display,serif;color:'+(s.pendentes?'var(--erro)':'var(--azul)')+'">'+s.pendentes+'</div><div class="muted">Conclusões no mês: <b>'+s.concluidos_mes+'</b></div><a class="muted" href="/cursos.html" target="_blank" rel="noopener">ver a área do aluno ↗</a></div></div>'+
+    '<div class="abas"><button type="button" class="'+(!EDU.pilar?'on':'')+'" onclick="EDU.pilar=\'\';vEducacao()">Todos</button><button type="button" class="'+(EDU.pilar==='futuro'?'on':'')+'" onclick="EDU.pilar=\'futuro\';vEducacao()">📘 Futuro</button><button type="button" class="'+(EDU.pilar==='desenvolve'?'on':'')+'" onclick="EDU.pilar=\'desenvolve\';vEducacao()">🌱 Desenvolve</button>'+
+    (pode('educacao','criar')?'<button type="button" class="on" style="margin-left:auto;background:var(--ouro);color:var(--azul);border-color:var(--ouro)" onclick="eduNovo()">+ Novo curso</button>':'')+'</div>'+
+    (l.length ? '<div class="tiles">'+l.map(c => '<div class="tile" style="--cor:var(--c-'+c.pilar+');padding:0;overflow:hidden" onclick="EDU.curso='+c.id+';EDU.aba=\'dados\';vEducacao()">'+
+      '<div style="height:120px;background:#EDE8DB center/cover no-repeat url(\''+(c.capa_id?'/api/edu/capa/'+c.capa_id:'/api/gestao/logo/'+c.pilar)+'\')"></div><div style="padding:12px 14px">'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="chip azul">'+esc(PIL[c.pilar])+'</span><span class="chip '+(c.publicado?'verde':'amarelo')+'">'+(c.publicado?'publicado':'rascunho')+'</span>'+(c.acesso==='aprovacao'?'<span class="chip">com aprovação</span>':'')+'</div>'+
+      '<b style="font:700 16px Playfair Display,serif;color:var(--azul)">'+esc(c.titulo)+'</b><div class="muted">'+c.modulos+' módulos · '+c.aulas+' aulas · '+c.alunos+' alunos'+(c.pendentes?' · <b style="color:var(--erro)">'+c.pendentes+' aguardando</b>':'')+' · '+c.concluidos+' concluíram</div></div></div>').join('')+'</div>'
+      : '<div class="card muted">Nenhum curso ainda. Clique em "+ Novo curso" para começar.</div>');
 }
+function eduNovo(){ EDU.curso = 'novo'; EDU.aba = 'dados'; vEducacao(); }
+async function eduCurso(id){
+  const novo = id === 'novo';
+  const r = novo ? { curso:{ pilar:EDU.pilar || 'futuro', titulo:'', acesso:'livre', publicado:false, certificado:true }, modulos:[], alunos:[] } : await api('/api/edu/admin/curso?id=' + id);
+  const c = r.curso; EDU.dados = r;
+  const abas = novo ? [['dados','Dados do curso']] : [['dados','Dados do curso'],['conteudo','Módulos e aulas'],['alunos','Alunos ('+r.alunos.length+')']];
+  $('conteudo').innerHTML = '<button class="btn leve peq" type="button" onclick="EDU.curso=null;vEducacao()">← Todos os cursos</button>'+
+    '<h2 style="margin:12px 0 6px">'+(novo?'Novo curso':esc(c.titulo))+'</h2><div class="abas">'+abas.map(a => '<button type="button" class="'+(a[0]===EDU.aba?'on':'')+'" onclick="EDU.aba=\''+a[0]+'\';eduCurso('+(novo?'\'novo\'':id)+')">'+a[1]+'</button>').join('')+'</div><div id="eduBody"></div>';
+  if(EDU.aba === 'conteudo') return eduConteudo(c, r.modulos);
+  if(EDU.aba === 'alunos') return eduAlunos(c, r.alunos, r.modulos);
+  const ed = pode('educacao', novo ? 'criar' : 'editar');
+  $('eduBody').innerHTML = '<div class="card"><div class="g2">'+
+    '<div><label>Pilar</label><select id="ecP"><option value="futuro">Américo Futuro</option><option value="desenvolve">Américo Desenvolve</option></select></div><div><label>Título do curso</label><input id="ecT" value="'+esc(c.titulo)+'"></div>'+
+    '<div><label>Instrutor(a)</label><input id="ecI" value="'+esc(c.instrutor||'')+'"></div><div class="g2"><div><label>Carga horária (h)</label><input id="ecH" inputmode="decimal" value="'+esc(c.carga_horas||'')+'"></div><div><label>Nível</label><input id="ecN" value="'+esc(c.nivel||'')+'" placeholder="Iniciante…"></div></div></div>'+
+    '<label>Resumo (aparece no catálogo)</label><input id="ecR" value="'+esc(c.resumo||'')+'" maxlength="220"><label>Descrição completa</label><textarea id="ecD" style="min-height:110px">'+esc(c.descricao||'')+'</textarea>'+
+    '<div class="g3"><div><label>Acesso</label><select id="ecA"><option value="livre">Livre: o aluno entra na hora</option><option value="aprovacao">Com aprovação da equipe</option></select></div>'+
+    '<div><label>Certificado</label><select id="ecC"><option value="1">Emite certificado ao concluir</option><option value="0">Sem certificado</option></select></div>'+
+    '<div><label>Situação</label><select id="ecPub"><option value="0">Rascunho (só a equipe vê)</option><option value="1">Publicado no catálogo</option></select></div></div>'+
+    (novo ? '' : '<label>Capa do curso (imagem horizontal, ex.: 1280×720)</label><div style="display:flex;gap:12px;align-items:center"><img src="'+(c.capa_id?'/api/edu/capa/'+c.capa_id:'/api/gestao/logo/'+c.pilar)+'" style="width:160px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--linha)">'+(ed?'<label class="btn leve peq" style="cursor:pointer">Enviar capa<input type="file" accept="image/png,image/jpeg,image/webp" class="hide" onchange="eduArquivo(this,{capa_de:'+c.id+'},()=>eduCurso('+c.id+'))"></label>':'')+'</div>')+
+    (ed ? '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="ecOk">'+(novo?'Criar curso':'Salvar')+'</button>'+(!novo&&pode('educacao','excluir')?'<button class="btn perigo" type="button" id="ecDel" style="margin-left:auto">Excluir curso</button>':'')+'</div>' : '')+'<div class="msg" id="ecMsg"></div></div>';
+  $('ecP').value = c.pilar; $('ecA').value = c.acesso; $('ecC').value = c.certificado ? '1' : '0'; $('ecPub').value = c.publicado ? '1' : '0';
+  if($('ecOk')) $('ecOk').onclick = async () => {
+    try{ const x = await api('/api/edu/admin/curso', { id: novo ? null : c.id, pilar:$('ecP').value, titulo:$('ecT').value, instrutor:$('ecI').value, carga_horas:$('ecH').value, nivel:$('ecN').value, resumo:$('ecR').value, descricao:$('ecD').value, acesso:$('ecA').value, certificado:$('ecC').value === '1', publicado:$('ecPub').value === '1' });
+      toast(novo ? 'Curso criado ✓ Agora monte os módulos e aulas.' : 'Curso salvo ✓'); EDU.curso = x.id; EDU.aba = novo ? 'conteudo' : 'dados'; eduCurso(x.id); }
+    catch(e){ $('ecMsg').className = 'msg erro'; $('ecMsg').textContent = e.message; }
+  };
+  if($('ecDel')) $('ecDel').onclick = async () => { if(!confirm('Excluir o curso "'+c.titulo+'" com todas as aulas, matrículas e progresso dos alunos? Não dá para desfazer.')) return;
+    try{ await api('/api/edu/admin/curso/excluir', { id:c.id }); EDU.curso = null; vEducacao(); }catch(e){ toast(e.message, true); } };
+}
+async function eduArquivo(inp, params, depois){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  if(f.size > 12*1048576){ toast('O arquivo passa de 12 MB.', true); return; }
+  try{ const qs = new URLSearchParams(Object.assign({ nome:f.name }, params || {})).toString();
+    const r = await fetch('/api/edu/admin/arquivo?' + qs, { method:'POST', headers:{ Authorization:'Bearer ' + TOKEN, 'Content-Type': f.type || 'application/pdf' }, body:f });
+    const j = await r.json(); if(!r.ok) throw new Error(j.error || 'erro'); toast('Arquivo enviado ✓'); if(depois) depois(j.id); return j.id; }
+  catch(e){ toast(e.message, true); }
+}
+function eduConteudo(c, mods){
+  const ed = pode('educacao','editar');
+  $('eduBody').innerHTML = (ed ? '<div class="card"><div class="g2"><input id="nmT" placeholder="Título do novo módulo (ex.: Módulo 1: Começando)"><button class="btn" type="button" onclick="eduModulo({curso_id:'+c.id+',titulo:$(\'nmT\').value})">+ Adicionar módulo</button></div></div>' : '')+
+    (mods.length ? mods.map((m, i) => '<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font:700 16px Playfair Display,serif;color:var(--azul)">'+(i+1)+'. '+esc(m.titulo)+'</b>'+
+      (ed ? '<span style="margin-left:auto;display:flex;gap:4px"><button class="btn leve peq" type="button" title="Subir" onclick="eduModulo({mover:'+m.id+',dir:\'cima\'})">↑</button><button class="btn leve peq" type="button" title="Descer" onclick="eduModulo({mover:'+m.id+',dir:\'baixo\'})">↓</button>'+
+        '<button class="btn leve peq" type="button" onclick="eduRenomear('+m.id+')">Renomear</button><button class="btn perigo peq" type="button" onclick="if(confirm(\'Excluir o módulo e as aulas dele?\'))eduModulo({excluir:'+m.id+'})">Excluir</button></span>' : '')+'</div>'+
+      '<table style="margin-top:8px"><tbody>'+(m.aulas.length ? m.aulas.map((a, k) => '<tr><td style="width:28px" class="muted">'+(k+1)+'</td><td><b>'+esc(a.titulo)+'</b><div class="muted">'+[a.video_url?'🎬 vídeo':'', a.texto?'📝 texto':'', a.material_id?'📄 '+esc(a.material_nome||'apostila'):'', a.duracao_min?a.duracao_min+' min':'', a.previa?'👁 prévia aberta':''].filter(Boolean).join(' · ')+'</div></td>'+
+        (ed ? '<td style="white-space:nowrap;text-align:right"><button class="btn leve peq" type="button" onclick="eduAula({mover:'+a.id+',dir:\'cima\'})">↑</button> <button class="btn leve peq" type="button" onclick="eduAula({mover:'+a.id+',dir:\'baixo\'})">↓</button> <button class="btn leve peq" type="button" onclick="eduAulaForm('+m.id+','+a.id+')">Editar</button> <button class="btn perigo peq" type="button" onclick="if(confirm(\'Excluir esta aula?\'))eduAula({excluir:'+a.id+'})">×</button></td>' : '')+'</tr>').join('') : '<tr><td class="muted">Nenhuma aula neste módulo.</td></tr>')+'</tbody></table>'+
+      (ed ? '<button class="btn ouro peq" style="margin-top:8px" type="button" onclick="eduAulaForm('+m.id+')">+ Nova aula</button>' : '')+'</div>').join('') : '<div class="card muted">Comece criando o primeiro módulo.</div>');
+}
+async function eduModulo(b){ try{ await api('/api/edu/admin/modulo', b); eduCurso(EDU.curso); }catch(e){ toast(e.message, true); } }
+async function eduAula(b){ try{ await api('/api/edu/admin/aula', b); eduCurso(EDU.curso); }catch(e){ toast(e.message, true); } }
+function eduRenomear(id){ const m = EDU.dados.modulos.find(x => x.id === id); const t = prompt('Novo título do módulo:', m ? m.titulo : ''); if(t) eduModulo({ id, titulo:t }); }
+function eduAulaForm(moduloId, aulaId){
+  const a = aulaId ? EDU.dados.modulos.flatMap(m => m.aulas).find(x => x.id === aulaId) : {};
+  let materialId = null;
+  abrirModal('<h2 style="margin-top:0">'+(aulaId?'Editar aula':'Nova aula')+'</h2><label>Título da aula</label><input id="naT" value="'+esc(a.titulo||'')+'">'+
+    '<div class="g2"><div><label>Link do vídeo (YouTube ou Vimeo)</label><input id="naV" value="'+esc(a.video_url||'')+'" placeholder="https://youtu.be/..."></div><div><label>Duração (minutos)</label><input id="naD" inputmode="numeric" value="'+esc(a.duracao_min||'')+'"></div></div>'+
+    '<p class="muted" style="margin:4px 0 0">Dica: no YouTube, envie o vídeo como <b>"Não listado"</b>. Só quem está no curso encontra.</p>'+
+    '<label>Texto da aula (opcional)</label><textarea id="naX" style="min-height:120px">'+esc(a.texto||'')+'</textarea>'+
+    '<label>Apostila / material em PDF (opcional, até 12 MB)</label><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted" id="naMat">'+(a.material_id?'📄 '+esc(a.material_nome||'material atual'):'nenhum')+'</span><label class="btn leve peq" style="cursor:pointer">Enviar PDF<input type="file" accept="application/pdf" class="hide" id="naF"></label>'+(a.material_id?'<label style="display:flex;gap:4px;align-items:center;margin:0;font-weight:500"><input type="checkbox" id="naRem" style="width:auto"> remover material</label>':'')+'</div>'+
+    '<label style="display:flex;gap:6px;align-items:center;font-weight:500;margin-top:12px"><input type="checkbox" id="naP" style="width:auto" '+(a.previa?'checked':'')+'> aula de prévia (qualquer pessoa assiste, mesmo sem matrícula)</label>'+
+    '<div style="margin-top:14px;display:flex;gap:8px"><button class="btn" type="button" id="naOk">Salvar aula</button><button class="btn leve" type="button" onclick="fecharModal()">Cancelar</button></div><div class="msg" id="naMsg"></div>');
+  $('naF').onchange = async () => { const id = await eduArquivo($('naF'), {}); if(id){ materialId = id; $('naMat').textContent = '📄 ' + $('naF').files[0].name + ' (novo)'; } };
+  $('naOk').onclick = async () => {
+    try{ await api('/api/edu/admin/aula', { id:aulaId||null, modulo_id:moduloId, titulo:$('naT').value, video_url:$('naV').value, duracao_min:$('naD').value, texto:$('naX').value, material_id:materialId, previa:$('naP').checked, remover_material: $('naRem') ? $('naRem').checked : false });
+      fecharModal(); toast('Aula salva ✓'); eduCurso(EDU.curso); }
+    catch(e){ $('naMsg').className = 'msg erro'; $('naMsg').textContent = e.message; }
+  };
+}
+function eduAlunos(c, alunos, mods){
+  const total = mods.reduce((a, m) => a + m.aulas.length, 0), ed = pode('educacao','editar');
+  const ST = { ativa:['azul','cursando'], pendente:['amarelo','aguardando aprovação'], concluida:['verde','concluiu'], cancelada:['vermelho','cancelada'] };
+  $('eduBody').innerHTML = '<div class="card" style="padding:4px 8px"><table><thead><tr><th>Aluno</th><th>Situação</th><th>Progresso</th><th class="esconde-m">Matrícula</th><th></th></tr></thead><tbody>'+
+    (alunos.length ? alunos.map(a => { const pct = total ? Math.round(a.feitas / total * 100) : 0;
+      return '<tr><td><b>'+esc(a.nome)+'</b><div class="muted">'+esc([a.telefone, a.email].filter(Boolean).join(' · '))+'</div></td><td><span class="chip '+ST[a.status][0]+'">'+ST[a.status][1]+'</span>'+(a.certificado_codigo?'<div class="muted">cert. '+esc(a.certificado_codigo)+'</div>':'')+'</td>'+
+        '<td><div style="background:var(--linha);border-radius:99px;height:8px;width:120px;overflow:hidden"><div style="height:8px;width:'+pct+'%;background:var(--c-'+c.pilar+')"></div></div><span class="muted">'+a.feitas+'/'+total+' aulas · '+pct+'%</span></td>'+
+        '<td class="esconde-m">'+dataBR(a.criado_em)+'</td><td style="white-space:nowrap">'+(ed&&a.status==='pendente'?'<button class="btn ouro peq" type="button" onclick="eduMat('+a.id+',\'ativa\')">Aprovar</button> ':'')+
+        (ed&&['ativa','pendente'].includes(a.status)?'<button class="btn perigo peq" type="button" onclick="eduMat('+a.id+',\'cancelada\')">Cancelar</button>':'')+(ed&&a.status==='cancelada'?'<button class="btn leve peq" type="button" onclick="eduMat('+a.id+',\'ativa\')">Reativar</button>':'')+'</td></tr>'; }).join('')
+      : '<tr><td colspan="5" class="muted">Nenhum aluno ainda. Publique o curso e divulgue o link trilumen.com.br/cursos.</td></tr>')+'</tbody></table></div>';
+}
+async function eduMat(id, status){ try{ await api('/api/edu/admin/matricula', { id, status }); toast('Matrícula atualizada ✓'); eduCurso(EDU.curso); }catch(e){ toast(e.message, true); } }
 
 // ===================== SOCIAL =====================
 let SOC = { aba:'pedidos', tipos:{}, status:{}, fams:[] };

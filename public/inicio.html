@@ -47,10 +47,10 @@
   <footer>Cuidando de pessoas. Fortalecendo vidas.</footer>
 </main>
 <script>
-  // Futuro e Desenvolve ficam no portal de membros do Instituto
-  const PORTAL = 'https://institutoamerico.com.br';
-  document.getElementById('pFuturo').href = PORTAL;
-  document.getElementById('pDesenvolve').href = PORTAL;
+  // Futuro e Desenvolve: plataforma de cursos do próprio Instituto
+  const f = document.getElementById('pFuturo'), d = document.getElementById('pDesenvolve');
+  f.href = '/cursos.html?pilar=futuro'; d.href = '/cursos.html?pilar=desenvolve';
+  f.removeAttribute('target'); d.removeAttribute('target');
 </script>
 </body>
 </html>

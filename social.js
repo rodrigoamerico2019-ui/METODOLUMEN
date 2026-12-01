@@ -10,6 +10,15 @@ import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 
 const SEGREDO = (process.env.JWT_SECRET || 'defina-JWT_SECRET-no-env') + ':americo-social';
+// conta única da pessoa no Instituto (CPF + senha): serve ao Social e aos cursos (Futuro e Desenvolve)
+export const tokenDaPessoa = id => jwt.sign({ sp: id }, SEGREDO, { expiresIn: '60d' });
+export function pessoaDoPedido(req) {
+  const h = req.headers.authorization || '';
+  const t = jwt.verify(h.startsWith('Bearer ') ? h.slice(7) : '', SEGREDO);
+  if (!t.sp) throw new Error('token');
+  return t.sp;
+}
+export function cpfValidoBR(c) { return cpfValido(c); }
 const CESTA_INTERVALO_DIAS = Number(process.env.SOCIAL_CESTA_DIAS || 30);   // 1 cesta por família a cada 30 dias
 const SALARIO_MINIMO = Number(process.env.SALARIO_MINIMO || 1518);
 export const TERMO_SOCIAL_VERSAO = '1.0';

@@ -358,7 +358,15 @@ export function registrarGestao(app, { pool, adminKey }) {
         const itens = await saldoEstoque();
         out.estoque = { cestas: Number((itens.find(i => i.nome === 'Cesta básica') || {}).saldo || 0), abaixo_minimo: itens.filter(i => Number(i.minimo) > 0 && Number(i.saldo) < Number(i.minimo)).map(i => i.nome), itens: itens.length };
       }
-      if (pode(u, 'educacao')) out.educacao = { cursos: 0, alunos: 0, em_construcao: true };
+      if (pode(u, 'educacao')) {
+        out.educacao = await um(`SELECT
+          (SELECT count(*)::int FROM edu_cursos WHERE publicado AND pilar='futuro') futuro_cursos,
+          (SELECT count(*)::int FROM edu_cursos WHERE publicado AND pilar='desenvolve') desenvolve_cursos,
+          (SELECT count(DISTINCT x.pessoa_id)::int FROM edu_matriculas x JOIN edu_cursos c ON c.id=x.curso_id WHERE c.pilar='futuro' AND x.status IN ('ativa','concluida')) futuro_alunos,
+          (SELECT count(DISTINCT x.pessoa_id)::int FROM edu_matriculas x JOIN edu_cursos c ON c.id=x.curso_id WHERE c.pilar='desenvolve' AND x.status IN ('ativa','concluida')) desenvolve_alunos,
+          (SELECT count(*)::int FROM edu_matriculas WHERE status='pendente') pendentes,
+          (SELECT count(*)::int FROM edu_matriculas WHERE status='concluida' AND concluido_em >= date_trunc('month', now())) concluidos_mes`).catch(() => null);
+      }
       if (pode(u, 'usuarios')) out.usuarios = await um('SELECT count(*) FILTER (WHERE ativo)::int ativos, count(*)::int total FROM ia_usuarios');
       res.json(out);
     } catch (e) { erro(res, e, 500); }
