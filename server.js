@@ -67,6 +67,7 @@ import { buildLeituraPdf } from './leitura-pdf.js';
 import { initSocial, registrarSocial } from './social.js';
 import { initGestao, registrarGestao } from './gestao.js';
 import { initEdu, registrarEdu } from './edu.js';
+import { initDescida, registrarDescida } from './descida.js';
 import { dbPool } from './db.js';
 import { blocoAbertura } from './abertura.js';
 import { ESCALAS, catalogoEscalas, escalaByKey, pontuar, faixaPorChave } from './escalas.js';
@@ -2044,6 +2045,8 @@ const gestaoApi = registrarGestao(app, { pool: dbPool, adminKey: String(process.
 registrarSocial(app, { pool: dbPool, sendWhatsApp, adminKey: String(process.env.ADMIN_KEY || '').trim(), gestao: gestaoApi });
 // Américo Futuro e Desenvolve: plataforma de cursos
 registrarEdu(app, { pool: dbPool, gestao: gestaoApi });
+// DESCIDA: teste gratuito de mecanismos de defesa (captação para o mapa do inconsciente)
+registrarDescida(app, { pool: dbPool, adminKey: String(process.env.ADMIN_KEY || '').trim() });
 
 app.use(express.static('public'));
 
@@ -3074,7 +3077,7 @@ async function updateColetivo() {
 setInterval(updateColetivo, 6 * 3600 * 1000);   // reavalia a cada 6h (só regenera se >20h)
 setTimeout(updateColetivo, 35 * 1000);          // e uma vez após subir
 
-initDb().then(() => initSocial(dbPool)).then(() => initGestao(dbPool)).then(() => initEdu(dbPool)).catch(e => console.error('  Banco: falha ao iniciar —', e.message));
+initDb().then(() => initSocial(dbPool)).then(() => initGestao(dbPool)).then(() => initEdu(dbPool)).then(() => initDescida(dbPool)).catch(e => console.error('  Banco: falha ao iniciar —', e.message));
 
 app.listen(PORT, () => {
   console.log(`\n  LÚMEN no ar em http://localhost:${PORT}`);

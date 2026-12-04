@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>DESCIDA · Qual mecanismo de defesa comanda a sua vida?</title>
+<meta name="description" content="Teste gratuito baseado na psicanálise de Freud: descubra qual mecanismo de defesa sua mente mais usa para te proteger, e o que ele esconde." />
+<meta property="og:title" content="Qual mecanismo de defesa comanda a sua vida?" />
+<meta property="og:description" content="12 perguntas. 3 minutos. Uma descida para dentro de você." />
+<meta name="theme-color" content="#07090c" />
+<link rel="icon" href="/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C9A227;--gold2:#E4C878;--gold-d:#9c7d22;--ink:#efe6d0;--dim:#a99f88;--faint:#6f6857;
+    --line:rgba(228,200,120,.16);--card:rgba(255,255,255,.035);--depth:0;
+    --grad:linear-gradient(135deg,#C9A227 0%,#E4C878 55%,#C9A227 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Montserrat',sans-serif;color:var(--ink);background:#07090c;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  /* fundo que escurece conforme a pessoa desce */
+  .abismo{position:fixed;inset:0;z-index:-2;transition:background 1.2s ease;
+    background:
+      radial-gradient(900px 520px at 50% calc(-10% - var(--depth)*30%), rgba(201,162,39,calc(.20 - var(--depth)*.16)), transparent 65%),
+      linear-gradient(180deg, hsl(200,45%,calc(16% - var(--depth)*12%)) 0%, hsl(210,40%,calc(8% - var(--depth)*6%)) 55%, #040506 100%);}
+  .particulas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+  .marca{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+  .marca span{font-family:'Cinzel';letter-spacing:6px;font-size:13px;color:var(--gold2)}
+  .marca small{font-size:9px;letter-spacing:2px;color:var(--faint);text-transform:uppercase}
+  .tela{display:none;flex:1;flex-direction:column;animation:surge .7s ease both}
+  .tela.on{display:flex}
+  @keyframes surge{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  h1{font-family:'Cinzel';font-weight:600;font-size:clamp(26px,7vw,36px);line-height:1.18;text-align:center;letter-spacing:1px;margin:26px 0 14px}
+  h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-family:'Cormorant Garamond';font-size:20px;line-height:1.45;text-align:center;color:#d9cfb6;font-style:italic}
+  .camadas{margin:30px auto 8px;width:100%;max-width:360px}
+  .camada{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;background:var(--card)}
+  .camada b{font-family:'Cinzel';font-size:13px;letter-spacing:2px;color:var(--gold2);min-width:22px}
+  .camada div{font-size:13px;color:var(--dim);line-height:1.4}
+  .camada div strong{display:block;color:var(--ink);font-weight:500;font-size:14px}
+  .camada:nth-child(2){margin-left:14px;opacity:.85}.camada:nth-child(3){margin-left:28px;opacity:.7}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:17px;font:600 15px 'Montserrat';letter-spacing:.6px;cursor:pointer;
+    background:var(--grad);color:#2a2208;box-shadow:0 6px 26px rgba(201,162,39,.28);transition:transform .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(201,162,39,.38)}
+  .btn:disabled{opacity:.55;cursor:wait;transform:none}
+  .btn.fantasma{background:transparent;color:var(--dim);border:1px solid var(--line);box-shadow:none;font-weight:500}
+  .nota{font-size:11.5px;color:var(--faint);text-align:center;margin-top:14px;line-height:1.5}
+  .rodape{margin-top:auto;padding-top:34px;font-size:10.5px;color:var(--faint);text-align:center;line-height:1.6}
+  .rodape a{color:var(--dim)}
+  /* medidor de profundidade */
+  .medidor{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--faint)}
+  .medidor .nivel{color:var(--gold2);font-family:'Cinzel';letter-spacing:3px;font-size:11px;transition:color .6s}
+  .trilho{height:3px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+  .trilho i{display:block;height:100%;width:0;background:var(--grad);transition:width .6s ease}
+  .pergunta{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(23px,6vw,28px);line-height:1.3;margin:30px 0 22px;text-align:center}
+  .ops{display:flex;flex-direction:column;gap:11px}
+  .op{text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px;
+    font:400 15px/1.45 'Montserrat';cursor:pointer;transition:border-color .2s,background .2s,transform .15s;display:flex;gap:13px;align-items:flex-start}
+  .op:hover{border-color:rgba(228,200,120,.5);background:rgba(228,200,120,.06)}
+  .op.sel{border-color:var(--gold);background:rgba(201,162,39,.14);transform:scale(.99)}
+  .op i{font-style:normal;font-family:'Cinzel';color:var(--gold-d);font-size:13px;margin-top:2px}
+  .voltar{background:none;border:none;color:var(--faint);font:500 12px 'Montserrat';cursor:pointer;margin-top:18px;align-self:center;letter-spacing:1px}
+  /* formulário */
+  .card{border:1px solid var(--line);background:rgba(10,12,15,.6);backdrop-filter:blur(6px);border-radius:18px;padding:22px;margin-top:8px}
+  label{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);margin:14px 2px 6px}
+  input[type=text],input[type=email],input[type=tel]{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px 15px;
+    font:400 15px 'Montserrat';color:var(--ink)}
+  input:focus{outline:none;border-color:var(--gold)}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:16px 2px 4px;font-size:12px;color:var(--dim);line-height:1.5;cursor:pointer;text-transform:none;letter-spacing:0}
+  .check input{margin-top:3px;accent-color:var(--gold)}
+  .erro{color:#e7a08a;font-size:13px;margin-top:12px;min-height:18px;text-align:center}
+  /* resultado */
+  .tag{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--faint);text-align:center;margin-top:20px}
+  .nome-mec{font-family:'Cinzel';font-weight:700;font-size:clamp(32px,9vw,46px);text-align:center;letter-spacing:2px;margin:6px 0 4px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pct{text-align:center;font-size:12px;color:var(--dim);letter-spacing:1px}
+  .frase{font-family:'Cormorant Garamond';font-style:italic;font-size:23px;line-height:1.4;text-align:center;margin:20px 6px 6px;color:#f1e6c8}
+  .bloco{border-top:1px solid var(--line);padding:20px 2px 4px;margin-top:18px}
+  .bloco h3{font-family:'Cinzel';font-size:12.5px;letter-spacing:3px;color:var(--gold2);margin-bottom:10px;font-weight:600}
+  .bloco p{font-size:14.5px;line-height:1.7;color:#d6ccb4}
+  .bloco ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .bloco li{font-size:14.5px;line-height:1.6;color:#d6ccb4;padding-left:20px;position:relative}
+  .bloco li::before{content:'';position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:50%;border:1px solid var(--gold)}
+  .pergunta-final{margin-top:22px;padding:20px;border-radius:16px;border:1px solid rgba(228,200,120,.35);background:rgba(201,162,39,.07);text-align:center}
+  .pergunta-final small{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2)}
+  .pergunta-final p{font-family:'Cormorant Garamond';font-size:21px;font-style:italic;margin-top:8px;line-height:1.4}
+  .mapa{margin-top:30px}
+  .mapa h2{font-family:'Cinzel';font-size:17px;letter-spacing:2px;text-align:center;margin-bottom:6px}
+  .mapa .sub{font-size:13px;color:var(--dim);text-align:center;margin-bottom:18px;line-height:1.5}
+  .barra{margin-bottom:13px}
+  .barra .rot{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+  .barra .rot b{font-weight:500}
+  .barra .rot .oculto{filter:blur(6px);user-select:none;color:var(--dim)}
+  .barra .tr{height:8px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}
+  .barra .tr i{display:block;height:100%;width:0;border-radius:8px;background:var(--grad);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .barra.trava .tr i{background:linear-gradient(90deg,#5b5340,#8d7c4e)}
+  .trancado{position:relative;margin-top:24px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .trancado .borrado{padding:20px;filter:blur(5px);opacity:.6;user-select:none;pointer-events:none}
+  .trancado .borrado p{font-size:14px;line-height:1.7;margin-bottom:10px}
+  .trancado .borrado{max-height:150px;overflow:hidden}
+  .trancado .sobre{position:relative;margin-top:-110px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 22px 24px;
+    background:linear-gradient(180deg,rgba(7,9,12,0),rgba(7,9,12,.92) 32%)}
+  .cadeado{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin-bottom:12px;color:var(--gold2)}
+  .sobre h4{font-family:'Cinzel';font-size:16px;letter-spacing:1px;margin-bottom:8px}
+  .sobre p{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:16px;max-width:380px}
+  .sobre ul{list-style:none;font-size:13px;color:#d6ccb4;margin-bottom:18px;line-height:1.9;text-align:left}
+  .sobre ul li::before{content:'✦ ';color:var(--gold)}
+  .ok-lista{display:none;margin-top:16px;padding:18px;border-radius:14px;border:1px solid rgba(228,200,120,.4);background:rgba(201,162,39,.08);text-align:center;font-size:14px;line-height:1.6}
+  .ok-lista b{color:var(--gold2)}
+  .compartilhar{display:flex;gap:10px;margin-top:14px}
+  .compartilhar .btn{font-size:13px;padding:14px}
+  .aviso{margin-top:26px;padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12px;color:var(--dim);line-height:1.6}
+  .aviso b{color:var(--ink);font-weight:500}
+  /* abertura pela dor */
+  h1.dor{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(30px,8.4vw,42px);line-height:1.15;letter-spacing:0;margin:30px 0 14px}
+  h1.dor em{font-style:italic;font-weight:500}
+  .portal{position:relative;width:190px;height:190px;margin:26px auto 10px;border:none;background:none;cursor:pointer;display:block;border-radius:50%}
+  .portal .anel{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(228,200,120,.55);animation:sugar 3.2s cubic-bezier(.55,0,.8,.4) infinite}
+  .portal .a2{animation-delay:.8s}.portal .a3{animation-delay:1.6s}.portal .a4{animation-delay:2.4s}
+  @keyframes sugar{0%{transform:scale(1);opacity:0}15%{opacity:.9}100%{transform:scale(.06);opacity:0}}
+  .portal .olho{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;
+    background:radial-gradient(circle,#000 35%,rgba(201,162,39,.9) 60%,transparent 72%);box-shadow:0 0 40px 12px rgba(201,162,39,.25);animation:pulsa 3.2s ease-in-out infinite}
+  @keyframes pulsa{50%{transform:scale(1.25);box-shadow:0 0 60px 20px rgba(201,162,39,.35)}}
+  .virada{font-family:'Cormorant Garamond';font-size:20px;line-height:1.4;text-align:center;color:#cfc4aa;margin:8px 0 22px}
+  .virada b{font-weight:500;color:var(--gold2);font-style:italic}
+  /* a queda */
+  .queda{position:fixed;inset:0;z-index:50;background:#020304;display:none;opacity:0;transition:opacity .6s ease;cursor:pointer}
+  .queda.on{display:block}.queda.vis{opacity:1}
+  .queda canvas{position:absolute;inset:0;width:100%;height:100%}
+  .queda-txt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:40px 28px;pointer-events:none;background:radial-gradient(closest-side,rgba(2,3,4,.82),rgba(2,3,4,0))}
+  .queda-txt small{display:block;font-family:'Cinzel';letter-spacing:6px;font-size:12px;color:var(--gold-d);margin-bottom:10px;opacity:0;transition:opacity .8s}
+  .queda-txt h2{font-family:'Cinzel';font-weight:600;font-size:clamp(24px,7vw,38px);letter-spacing:4px;color:#f3e7c4;opacity:0;transform:scale(.92);transition:opacity .9s,transform 1.6s ease-out;text-shadow:0 0 30px rgba(0,0,0,.9)}
+  .queda-txt p{font-family:'Cormorant Garamond';font-style:italic;font-size:21px;color:#d9cfb6;margin-top:12px;opacity:0;transition:opacity .9s .3s;text-shadow:0 0 20px #000}
+  .queda.texto small,.queda.texto p{opacity:1}.queda.texto h2{opacity:1;transform:none}
+  .queda-pular{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="abismo"></div>
+<canvas class="particulas" id="particulas"></canvas>
+<!-- a queda para dentro da mente -->
+<div class="queda" id="queda" onclick="pularQueda()">
+  <canvas id="tunel"></canvas>
+  <div class="queda-txt">
+    <small id="queda-num"></small>
+    <h2 id="queda-titulo"></h2>
+    <p id="queda-sub"></p>
+  </div>
+  <span class="queda-pular">toque para continuar</span>
+</div>
+<main class="wrap">
+  <div class="marca"><span>DESCIDA</span></div>
+  <div class="marca" style="margin-top:-4px"><small>um mapa do seu inconsciente · TriLumen</small></div>
+
+  <!-- 1. abertura -->
+  <section class="tela on" id="t-inicio">
+    <h1 class="dor" id="dor-titulo"></h1>
+    <p class="lead" id="dor-texto"></p>
+    <button class="portal" onclick="entrar()" aria-label="Entrar na minha mente">
+      <span class="anel a1"></span><span class="anel a2"></span><span class="anel a3"></span><span class="anel a4"></span>
+      <span class="olho"></span>
+    </button>
+    <p class="virada">A resposta não está no que você pensa.<br><b>Está no que você nunca viu.</b></p>
+    <button class="btn" onclick="entrar()">Entrar na minha mente</button>
+    <p class="nota">12 perguntas · 3 minutos · baseado na psicanálise de Sigmund Freud<br>Responda com o que você <i>faz</i>, não com o que gostaria de fazer.</p>
+  </section>
+
+  <!-- 2. perguntas -->
+  <section class="tela" id="t-perguntas">
+    <div class="medidor"><span class="nivel" id="nivel">Consciente</span><span id="contador">1 / 12</span></div>
+    <div class="trilho"><i id="progresso"></i></div>
+    <p class="pergunta" id="pergunta"></p>
+    <div class="ops" id="ops"></div>
+    <button class="voltar" id="voltar" onclick="voltar()">← voltar</button>
+  </section>
+
+
+  <!-- 3. contato -->
+  <section class="tela" id="t-contato">
+    <h1 style="font-size:clamp(22px,6vw,28px);margin-top:30px">Seu mapa está pronto.</h1>
+    <p class="lead" style="font-size:18px">Encontramos o mecanismo que mais age em você,<br>e outras defesas que trabalham em silêncio.</p>
+    <form class="card" id="form" onsubmit="enviar(event)">
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" autocomplete="name" maxlength="80" required placeholder="Nome e sobrenome">
+      <label for="whatsapp">WhatsApp com DDD</label>
+      <input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" maxlength="16" required placeholder="(11) 99999-9999">
+      <label for="email">Seu melhor e-mail</label>
+      <input type="email" id="email" autocomplete="email" maxlength="120" required placeholder="voce@email.com">
+      <label class="check"><input type="checkbox" id="consent"> Autorizo receber meu resultado e conteúdos da DESCIDA / TriLumen. Posso sair quando quiser.</label>
+      <button class="btn" id="btn-enviar" style="margin-top:16px">Ver meu resultado</button>
+      <div class="erro" id="erro"></div>
+    </form>
+    <p class="nota">Seus dados ficam protegidos e não são vendidos a ninguém.</p>
+  </section>
+
+  <!-- 4. resultado -->
+  <section class="tela" id="t-resultado">
+    <div id="resultado"></div>
+  </section>
+
+  <footer class="rodape">
+    Este teste é uma ferramenta de autoconhecimento inspirada na teoria psicanalítica.<br>
+    Não é diagnóstico e não substitui terapia ou acompanhamento profissional.<br>
+    Se você está em sofrimento intenso, ligue <b>188</b> (CVV, 24h, gratuito) ou procure ajuda.<br>
+    <span style="opacity:.7">© TriLumen · Instituto Américo</span>
+  </footer>
+</main>
+
+<script>
+// ---------- os seis mecanismos ----------
+const MEC = {
+  recalque: {
+    nome: 'Recalque',
+    frase: '"O que você empurrou para o porão não morreu. Só aprendeu a falar mais baixo."',
+    oque: 'Para Freud, o recalque é a pedra angular de todas as defesas: a mente afasta da consciência aquilo que seria doloroso demais sentir ou lembrar. Não é esquecer de propósito. É um esquecimento que acontece sozinho, para te poupar. Só que o conteúdo recalcado continua vivo, e volta disfarçado: no corpo, nos sonhos, nos lapsos e na ansiedade sem motivo aparente.',
+    vida: ['Você lembra pouco de certas fases da vida, sobretudo da infância.', 'Diz "estou bem" com sinceridade, e mesmo assim o corpo cansa, aperta, adoece.', 'Certos assuntos te dão um branco, ou você muda de assunto sem perceber.'],
+    protege: 'Te protege de sentir de uma vez algo que, na época, você não tinha recursos para suportar.',
+    custo: 'O que não é lembrado tende a ser repetido. A energia que você gasta mantendo a porta fechada é a energia que falta para viver.',
+    pergunta: 'Qual lembrança da sua vida você sempre conta rápido demais?'
+  },
+  projecao: {
+    nome: 'Projeção',
+    frase: '"Aquilo que mais te incomoda nos outros pode ser o endereço de algo que mora em você."',
+    oque: 'Na projeção, a mente pega um sentimento, desejo ou traço que é seu e que você não suporta reconhecer, e o coloca do lado de fora, numa outra pessoa. Assim o perigo deixa de estar dentro e passa a estar "lá fora", onde parece mais fácil de combater. Freud a via nos ciúmes, na desconfiança e em muitas das nossas antipatias.',
+    vida: ['Você sente com frequência que estão te julgando, te passando para trás ou contra você.', 'Certas pessoas te irritam de um jeito desproporcional, sem que você saiba explicar por quê.', 'É mais fácil enxergar a raiva, a inveja ou o egoísmo dos outros do que os seus.'],
+    protege: 'Te protege da culpa e da vergonha de reconhecer em si algo que você aprendeu que era errado ou feio.',
+    custo: 'Os relacionamentos viram campo de batalha, e você luta contra pedaços de você mesmo, só que no rosto dos outros.',
+    pergunta: 'O que exatamente você não suporta naquela pessoa e já se pegou fazendo?'
+  },
+  racionalizacao: {
+    nome: 'Racionalização',
+    frase: '"Você tem uma explicação para tudo. Menos para o vazio que fica depois dela."',
+    oque: 'A racionalização é a defesa dos inteligentes: diante de uma frustração, de um desejo ou de uma dor, a mente constrói rapidamente uma explicação lógica, aceitável e quase sempre convincente. Ela não é mentira. É uma verdade parcial que serve para não sentir a verdade inteira. Ernest Jones, discípulo de Freud, deu nome a esse mecanismo.',
+    vida: ['Quando perde algo, logo conclui que "no fundo, nem queria tanto".', 'Fala das próprias feridas com clareza, mas sem emoção, como se fosse a história de outra pessoa.', 'Pessoas próximas dizem que você "pensa demais" e "sente de menos".'],
+    protege: 'Te protege da impotência: se tudo tem explicação, nada te pega desprevenido.',
+    custo: 'Entender não é o mesmo que elaborar. A dor explicada, mas não sentida, continua mandando nas suas escolhas.',
+    pergunta: 'Se você não pudesse explicar, apenas sentir: o que você sentiria agora?'
+  },
+  formacao: {
+    nome: 'Formação Reativa',
+    frase: '"Às vezes a gentileza excessiva é uma muralha construída sobre uma raiva que não teve permissão de existir."',
+    oque: 'Na formação reativa, a mente transforma um impulso inaceitável no seu oposto exato, e o exagera. A hostilidade vira doçura extrema; o desejo vira moralismo; a dependência vira autossuficiência rígida. Freud percebeu que o exagero é a pista: um sentimento verdadeiro é flexível; o reativo é rígido e cansativo.',
+    vida: ['Você é "a pessoa boa" de todos os lugares, e se sente esgotado por isso.', 'Critica com força justamente aquilo que, em segredo, te atrai.', 'Ajuda todo mundo, mas não consegue pedir nada, nem quando precisa.'],
+    protege: 'Te protege do medo de ser rejeitado, punido ou de perder o amor se mostrar o que sente de verdade.',
+    custo: 'Viver o oposto do que se sente exige vigilância 24 horas. O resultado costuma ser exaustão, ressentimento silencioso e explosões raras e intensas.',
+    pergunta: 'O que aconteceria se as pessoas soubessem o que você realmente sente por elas?'
+  },
+  deslocamento: {
+    nome: 'Deslocamento',
+    frase: '"Você não está brigando pelo que parece. Está brigando com quem não pôde enfrentar."',
+    oque: 'No deslocamento, a emoção é verdadeira, mas o alvo é trocado. A raiva do chefe, do pai ou da vida cai sobre alguém mais seguro: o parceiro, os filhos, o pet, o motorista do lado. Freud mostrou esse mecanismo nos sonhos e nas fobias: a energia sai do lugar perigoso e se fixa num lugar substituto.',
+    vida: ['Pequenas coisas te tiram do sério, enquanto as grandes você "engole".', 'Depois de explodir com alguém, percebe que o problema não era com aquela pessoa.', 'As discussões em casa raramente são sobre o assunto que realmente te dói.'],
+    protege: 'Te protege do risco de enfrentar quem tem poder sobre você, ou de quem você tem medo de perder.',
+    custo: 'Você fere quem está perto e segura, e o conflito verdadeiro nunca é resolvido, então a raiva sempre volta.',
+    pergunta: 'Com quem é, de verdade, a briga que você vive repetindo?'
+  },
+  cisao: {
+    nome: 'Cisão',
+    frase: '"Ninguém é só bom ou só mau. Mas para uma parte sua, esse meio-termo ainda dá medo."',
+    oque: 'Na cisão, a mente divide o mundo, e a si mesma, em polos que não se tocam: tudo bom ou tudo mau, herói ou vilão, incrível ou fracasso. Freud descreveu essa divisão do ego, e Melanie Klein a aprofundou: é uma defesa precoce, de quando ainda não suportávamos que a mesma pessoa que cuida também frustra.',
+    vida: ['Você idealiza pessoas e, depois de uma decepção, passa a vê-las como totalmente más.', 'Oscila entre se achar incrível e se sentir um lixo, sem estação intermediária.', 'Os seus relacionamentos costumam ter começos intensos e finais abruptos.'],
+    protege: 'Te protege da ambivalência, a dor de amar e odiar a mesma pessoa, ou de ser bom e falho ao mesmo tempo.',
+    custo: 'Sem tons de cinza, cada frustração vira catástrofe e cada vínculo fica por um fio.',
+    pergunta: 'Quem na sua vida você só consegue ver como herói ou como vilão?'
+  }
+};
+const ORDEM = ['recalque','projecao','racionalizacao','formacao','deslocamento','cisao'];
+
+// ---------- as 12 perguntas (cada opção soma em um mecanismo) ----------
+const P = [
+  { t: 'Quando alguém te magoa de verdade, o que costuma acontecer depois?', o: [
+    ['Eu "esqueço" rápido, como se não tivesse acontecido.', 'recalque'],
+    ['Passo a ver essa pessoa como alguém totalmente ruim.', 'cisao'],
+    ['Fico ainda mais gentil com ela, quase servil.', 'formacao'],
+    ['Acabo descontando em alguém que não tem nada a ver.', 'deslocamento']]},
+  { t: 'Você não conseguiu algo que queria muito. O que passa por dentro?', o: [
+    ['"No fundo, eu nem queria tanto assim."', 'racionalizacao'],
+    ['"Alguém me atrapalhou. Não foi justo."', 'projecao'],
+    ['Nada. Não penso nisso e sigo em frente.', 'recalque'],
+    ['Fico irritado com coisas pequenas o resto do dia.', 'deslocamento']]},
+  { t: 'Sobre as pessoas da sua vida, o que é mais verdadeiro?', o: [
+    ['Ou admiro muito, ou me decepciono por completo.', 'cisao'],
+    ['Muitas vezes sinto que estão me julgando ou contra mim.', 'projecao'],
+    ['Faço questão de agradar até quem me incomoda.', 'formacao'],
+    ['Tenho bons argumentos para me afastar delas.', 'racionalizacao']]},
+  { t: 'Uma lembrança difícil da infância vem à tona. Você:', o: [
+    ['Percebe que lembra de muito pouco daquela época.', 'recalque'],
+    ['Analisa friamente: "foi o que foi, já entendi tudo".', 'racionalizacao'],
+    ['Vê seus pais como quase perfeitos, ou como culpados de tudo.', 'cisao'],
+    ['Fica de mau humor sem saber direito por quê.', 'deslocamento']]},
+  { t: 'Alguém próximo conquista exatamente aquilo que você queria.', o: [
+    ['Faço questão de elogiar mais do que todo mundo.', 'formacao'],
+    ['Acho que essa pessoa ficou arrogante, se achando.', 'projecao'],
+    ['Fico estranhamente impaciente com coisas que nada têm a ver.', 'deslocamento'],
+    ['Sinto um vazio e sigo como se nada fosse.', 'recalque']]},
+  { t: 'Depois de uma discussão no trabalho, quando você chega em casa:', o: [
+    ['Estou mais impaciente com a família, ou até com o pet.', 'deslocamento'],
+    ['Fico remoendo como os outros são injustos comigo.', 'projecao'],
+    ['Aquela pessoa entra na minha lista de "gente que não presta".', 'cisao'],
+    ['Estou calmo demais: "está tudo ótimo".', 'formacao']]},
+  { t: 'Um desejo que você considera errado aparece na sua mente.', o: [
+    ['Critico com força quem faz exatamente aquilo.', 'formacao'],
+    ['Percebo esse desejo nos outros, não em mim.', 'projecao'],
+    ['Afasto o pensamento na hora, como uma porta batendo.', 'recalque'],
+    ['Encontro uma boa justificativa para ele.', 'racionalizacao']]},
+  { t: 'Quando um relacionamento entra em crise:', o: [
+    ['Vou do "é a pessoa da minha vida" ao "nunca prestou".', 'cisao'],
+    ['Explico tudo com argumentos, mas não choro.', 'racionalizacao'],
+    ['Brigamos por coisas bobas, nunca pelo assunto real.', 'deslocamento'],
+    ['Fico ainda mais dedicado e amoroso do que antes.', 'formacao']]},
+  { t: 'Quando você erra, o que mais te descreve?', o: [
+    ['Sempre encontro um motivo razoável que explica o erro.', 'racionalizacao'],
+    ['Sinto que a culpa foi das circunstâncias ou dos outros.', 'projecao'],
+    ['Ou me sinto um fracasso total, ou finjo que não foi nada.', 'cisao'],
+    ['O corpo sente: dor de cabeça, cansaço, um aperto.', 'recalque']]},
+  { t: 'Raiva. Como ela aparece em você?', o: [
+    ['Quase não sinto raiva. Quase nunca.', 'recalque'],
+    ['Aparece nos lugares e nas pessoas erradas.', 'deslocamento'],
+    ['Vejo raiva nos outros o tempo todo.', 'projecao'],
+    ['Viro o contrário: a pessoa mais doce da sala.', 'formacao']]},
+  { t: 'Sobre você mesmo, lá no fundo:', o: [
+    ['Tem dias que me acho incrível, e dias que me acho um lixo.', 'cisao'],
+    ['Tenho uma explicação pronta para quase tudo o que sinto.', 'racionalizacao'],
+    ['Ajudo todo mundo e não peço nada, nem quando preciso.', 'formacao'],
+    ['Me irrito com quem é parecido demais comigo.', 'projecao']]},
+  { t: 'Se o seu inconsciente repetisse uma frase, qual seria?', o: [
+    ['"Não olhe para isso."', 'recalque'],
+    ['"Se eu entender, não vou precisar sentir."', 'racionalizacao'],
+    ['"É tudo ou nada."', 'cisao'],
+    ['"Descarregue em outro lugar."', 'deslocamento']]}
+];
+
+// ---------- a dor que abre a página (uma por Reels: /descida?dor=sabotagem) ----------
+const DORES = {
+  padrao:        ['Por que você sempre volta <em>para o mesmo lugar?</em>', 'Mesmo tipo de relação. Mesma briga. Mesma culpa.<br>Isso não é azar. É a sua mente te protegendo<br>de algo que você ainda não viu.'],
+  sabotagem:     ['Você sabe o que precisa fazer. <em>Então por que não faz?</em>', 'Não é preguiça. Não é falta de força de vontade.<br>Uma parte de você trava de propósito,<br>e ela tem um motivo.'],
+  relacionamento:['Por que você sempre escolhe <em>quem te machuca?</em>', 'Pessoas diferentes, a mesma história.<br>Freud chamou isso de repetição:<br>a mente volta onde a ferida começou.'],
+  raiva:         ['Por que você explode <em>com quem mais ama?</em>', 'A raiva não é com eles.<br>Ela só encontrou o lugar mais seguro<br>para sair.'],
+  culpa:         ['Por que você se sente culpado <em>sem ter feito nada?</em>', 'Existe uma voz dentro de você que cobra, julga e condena.<br>Ela não nasceu com você.<br>Alguém a colocou aí.'],
+  vazio:         ['Você tem motivos para estar bem. <em>Então por que esse vazio?</em>', 'O vazio não é falta de coisas.<br>É a presença de algo que foi guardado<br>longe demais de você.'],
+  ansiedade:     ['Por que o peito aperta <em>sem motivo nenhum?</em>', 'Para Freud, a angústia é um sinal:<br>algo que você afastou da consciência<br>está tentando voltar.']
+};
+const CAMADAS = [
+  { num: 'I', nome: 'CONSCIENTE', sub: 'o que você sabe sobre você' },
+  { num: 'II', nome: 'PRÉ-CONSCIENTE', sub: 'o que você sente, mas evita olhar' },
+  { num: 'III', nome: 'INCONSCIENTE', sub: 'o que te move sem você saber' }
+];
+const PALAVRAS = ['medo','culpa','mãe','pai','desejo','vergonha','infância','raiva','saudade','o que eu nunca disse','perda','abandono','sonhos','silêncio','segredo','amor','rejeição','lembranças','ciúme','solidão'];
+let atual = 0, respostas = [], resultado = null, leadId = null;
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const origem = ['utm_source','utm_medium','utm_campaign','utm_content'].map(k => params.get(k)).filter(Boolean).join(' / ') || document.referrer.split('/')[2] || 'direto';
+
+function mostrar(id){ document.querySelectorAll('.tela').forEach(t => t.classList.remove('on')); $(id).classList.add('on'); window.scrollTo({top:0,behavior:'smooth'}); }
+function profundidade(v){ document.documentElement.style.setProperty('--depth', v); }
+
+(function(){
+  const d = DORES[(params.get('dor') || '').toLowerCase()] || DORES.padrao;
+  $('dor-titulo').innerHTML = d[0]; $('dor-texto').innerHTML = d[1];
+})();
+
+// entrada: a pessoa cai para dentro da mente e chega na primeira camada
+async function entrar(){
+  atual = 0; respostas = [];
+  await queda({ dur: 6200, intro: true, camada: CAMADAS[0] });
+  mostrar('t-perguntas'); renderPergunta();
+}
+function comecar(){ entrar(); }
+function renderPergunta(){
+  const q = P[atual];
+  $('contador').textContent = (atual+1) + ' / ' + P.length;
+  $('progresso').style.width = (atual / P.length * 100) + '%';
+  $('nivel').textContent = atual < 4 ? 'Consciente' : atual < 8 ? 'Pré-consciente' : 'Inconsciente';
+  profundidade((atual / P.length).toFixed(2));
+  $('pergunta').textContent = q.t;
+  $('ops').innerHTML = '';
+  q.o.forEach((op, i) => {
+    const b = document.createElement('button');
+    b.className = 'op' + (respostas[atual] === i ? ' sel' : '');
+    b.innerHTML = '<i>' + 'ABCD'[i] + '</i><span></span>';
+    b.querySelector('span').textContent = op[0];
+    b.onclick = () => escolher(i, b);
+    $('ops').appendChild(b);
+  });
+  $('voltar').style.visibility = atual ? 'visible' : 'hidden';
+  // reanima
+  const t = $('t-perguntas'); t.style.animation = 'none'; t.offsetHeight; t.style.animation = '';
+}
+function escolher(i, b){
+  respostas[atual] = i;
+  b.classList.add('sel');
+  setTimeout(async () => {
+    if (++atual >= P.length) return calcular();
+    // atravessa para a próxima camada da mente
+    if (atual === 4 || atual === 8) { profundidade((atual / P.length).toFixed(2)); await queda({ dur: 3600, camada: CAMADAS[atual / 4] }); }
+    renderPergunta();
+  }, 320);
+}
+function voltar(){ if (atual > 0){ atual--; renderPergunta(); } }
+
+function calcular(){
+  const pts = Object.fromEntries(ORDEM.map(k => [k, 0]));
+  respostas.forEach((r, i) => { pts[P[i].o[r][1]] += 1; });
+  // cada mecanismo aparece em 8 das 48 opções: 8 escolhas = 96%, nenhuma = 8%
+  const pct = Object.fromEntries(ORDEM.map(k => [k, Math.round(Math.min(1, pts[k] / 8) * 88 + 8)]));
+  const rank = ORDEM.slice().sort((a, b) => pts[b] - pts[a] || ORDEM.indexOf(a) - ORDEM.indexOf(b));
+  resultado = { pts, pct, rank, principal: rank[0] };
+  try { localStorage.setItem('descida_resultado', JSON.stringify(resultado)); } catch(e){}
+  $('progresso').style.width = '100%';
+  profundidade(1);
+  queda({ dur: 4200, camada: { num: '✦', nome: 'SEU MAPA', sub: 'tudo o que encontramos lá embaixo' } }).then(() => {
+    mostrar('t-contato'); setTimeout(() => $('nome').focus(), 400);
+  });
+}
+
+// ---------- a queda: túnel em perspectiva com palavras do inconsciente passando ----------
+let fimQueda = null;
+function pularQueda(){ if (fimQueda) fimQueda(); }
+function queda({ dur, camada, intro }){
+  return new Promise(resolve => {
+    const ov = $('queda'), cv = $('tunel'), x = cv.getContext('2d');
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    let W, H; const tam = () => { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
+    tam();
+    $('queda-num').textContent = camada.num; $('queda-titulo').textContent = camada.nome; $('queda-sub').textContent = camada.sub;
+    ov.classList.remove('texto'); ov.classList.add('on'); requestAnimationFrame(() => ov.classList.add('vis'));
+    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const aneis = Array.from({ length: 26 }, (_, i) => ({ z: 0.15 + i * 0.12, giro: Math.random() * 6.28 }));
+    const pals = Array.from({ length: intro ? 14 : 8 }, (_, i) => ({ z: 0.6 + i * (intro ? 0.22 : 0.35), a: Math.random() * 6.28, d: 0.35 + Math.random() * 0.5, t: PALAVRAS[(Math.random() * PALAVRAS.length) | 0] }));
+    const t0 = performance.now(); let ult = t0, acabou = false, raf;
+    const textoEm = intro ? dur * 0.55 : dur * 0.3;
+    if (intro) { $('queda-num').textContent = ''; $('queda-titulo').textContent = ''; $('queda-sub').textContent = 'Respire. Você está deixando a superfície…'; ov.classList.add('texto');
+      setTimeout(() => { if (acabou) return; ov.classList.remove('texto');
+        setTimeout(() => { if (acabou) return; $('queda-num').textContent = camada.num; $('queda-titulo').textContent = camada.nome; $('queda-sub').textContent = camada.sub; ov.classList.add('texto'); }, 500);
+      }, textoEm - 500);
+    } else setTimeout(() => { if (!acabou) ov.classList.add('texto'); }, textoEm);
+    function fim(){
+      if (acabou) return; acabou = true; fimQueda = null; cancelAnimationFrame(raf);
+      ov.classList.remove('vis'); setTimeout(() => { ov.classList.remove('on', 'texto'); resolve(); }, 550);
+    }
+    fimQueda = fim;
+    function quadro(agora){
+      const t = Math.min(1, (agora - t0) / dur), dt = Math.min(50, agora - ult) / 1000; ult = agora;
+      // acelera, cai, e freia ao chegar na camada
+      const vel = reduzir ? 0 : (0.25 + 2.6 * Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 2);
+      const cx = W / 2 + Math.sin(agora / 1400) * W * 0.03, cy = H / 2 + Math.cos(agora / 1700) * H * 0.02;
+      const F = Math.min(W, H) * 0.42;
+      x.fillStyle = 'rgba(2,3,4,.42)'; x.fillRect(0, 0, W, H);
+      for (const a of aneis){
+        a.z -= vel * dt; if (a.z < 0.08) { a.z += 26 * 0.12; a.giro = Math.random() * 6.28; }
+        const r = F / a.z, al = Math.max(0, Math.min(1, (3 - a.z) / 2.2)) * Math.min(1, a.z * 3);
+        x.beginPath(); x.ellipse(cx, cy, r, r * 0.92, a.giro + agora / 4000, 0, 6.283);
+        x.strokeStyle = `rgba(228,200,120,${al * 0.5})`; x.lineWidth = Math.max(0.6, dpr * 2.4 / a.z); x.stroke();
+      }
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      for (const p of pals){
+        p.z -= vel * dt * 0.9; if (p.z < 0.12) { p.z += pals.length * (intro ? 0.22 : 0.35); p.a = Math.random() * 6.28; p.t = PALAVRAS[(Math.random() * PALAVRAS.length) | 0]; }
+        const esc = 1 / p.z, px = cx + Math.cos(p.a) * p.d * F * esc, py = cy + Math.sin(p.a) * p.d * F * esc * 0.9;
+        const al = Math.max(0, Math.min(1, (2.6 - p.z) / 1.6)) * Math.max(0, Math.min(1, (p.z - 0.3) * 3));
+        x.font = `italic ${Math.round(15 * dpr * Math.min(esc, 3.2))}px 'Cormorant Garamond', serif`;
+        x.fillStyle = `rgba(239,230,208,${al * 0.75})`; x.fillText(p.t, px, py);
+      }
+      // brilho no fundo do poço
+      const g = x.createRadialGradient(cx, cy, 0, cx, cy, F * 0.7);
+      g.addColorStop(0, `rgba(201,162,39,${0.10 + 0.12 * Math.sin(Math.PI * t)})`); g.addColorStop(1, 'rgba(201,162,39,0)');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      if (t >= 1) return fim();
+      raf = requestAnimationFrame(quadro);
+    }
+    x.fillStyle = '#020304'; x.fillRect(0, 0, W, H);
+    raf = requestAnimationFrame(quadro);
+  });
+}
+
+// máscara do telefone: (11) 99999-9999
+document.addEventListener('input', e => {
+  if (e.target.id !== 'whatsapp') return;
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
+});
+
+async function enviar(e){
+  e.preventDefault();
+  const nome = $('nome').value.trim(), email = $('email').value.trim(), whatsapp = $('whatsapp').value.trim();
+  $('erro').textContent = '';
+  if (nome.split(/\s+/).filter(p => p.length > 1).length < 2){ $('erro').textContent = 'Escreva seu nome completo (nome e sobrenome).'; $('nome').focus(); return; }
+  const tel = whatsapp.replace(/\D/g, '');
+  if (tel.length < 10 || tel.length > 11){ $('erro').textContent = 'Confira seu WhatsApp com DDD.'; $('whatsapp').focus(); return; }
+  if (!$('consent').checked){ $('erro').textContent = 'Marque a autorização para receber seu resultado.'; return; }
+  $('btn-enviar').disabled = true; $('btn-enviar').textContent = 'Abrindo seu mapa…';
+  try {
+    const r = await fetch('/api/descida/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome, email, whatsapp, consentimento: true, principal: resultado.principal, pontos: resultado.pct, respostas, origem }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Não consegui salvar agora.');
+    leadId = j.id;
+    renderResultado(nome.split(' ')[0]);
+  } catch (err) {
+    $('erro').textContent = err.message; $('btn-enviar').disabled = false; $('btn-enviar').textContent = 'Ver meu resultado';
+  }
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function renderResultado(nome){
+  const m = MEC[resultado.principal];
+  const outros = resultado.rank.slice(1);
+  $('resultado').innerHTML = `
+    <p class="tag">${esc(nome)}, o mecanismo que mais age em você é</p>
+    <h2 class="nome-mec">${m.nome}</h2>
+    <p class="pct">presente em ${resultado.pct[resultado.principal]}% das suas respostas</p>
+    <p class="frase">${m.frase}</p>
+    <div class="bloco"><h3>O QUE É</h3><p>${m.oque}</p></div>
+    <div class="bloco"><h3>COMO APARECE NA SUA VIDA</h3><ul>${m.vida.map(v => '<li>' + v + '</li>').join('')}</ul></div>
+    <div class="bloco"><h3>DO QUE ELE TE PROTEGE</h3><p>${m.protege}</p></div>
+    <div class="bloco"><h3>O PREÇO QUE VOCÊ PAGA</h3><p>${m.custo}</p></div>
+    <div class="pergunta-final"><small>Leve esta pergunta com você</small><p>${m.pergunta}</p></div>
+
+    <div class="mapa">
+      <h2>Seu mapa de defesas</h2>
+      <p class="sub">Toda mente usa mais de uma defesa. Estas são as outras<br>que trabalham em silêncio dentro de você.</p>
+      <div class="barra"><div class="rot"><b>${m.nome}</b><span>${resultado.pct[resultado.principal]}%</span></div><div class="tr"><i data-w="${resultado.pct[resultado.principal]}"></i></div></div>
+      ${outros.map((k, i) => `<div class="barra trava"><div class="rot"><b class="oculto">${i < 2 ? 'Mecanismo oculto' : 'Defesa silenciosa'}</b><span>${resultado.pct[k]}%</span></div><div class="tr"><i data-w="${resultado.pct[k]}"></i></div></div>`).join('')}
+    </div>
+
+    <div class="trancado">
+      <div class="borrado">
+        <p>Sua segunda defesa mais ativa trabalha em parceria com o ${m.nome.toLowerCase()}. Quando uma falha, a outra assume o lugar, e é por isso que você sente que muda, mas volta sempre ao mesmo ponto…</p>
+        <p>A origem desse padrão costuma estar ligada à forma como, na infância, o afeto e a frustração chegavam até você pela mesma pessoa…</p>
+        <p>O caminho de elaboração começa quando você nota o momento exato em que a defesa liga. Há três sinais no corpo que…</p>
+      </div>
+      <div class="sobre">
+        <div class="cadeado">🔒</div>
+        <h4>Seu mapa completo tem mais ${outros.length} defesas ativas</h4>
+        <p>A DESCIDA continua: cinco andares do consciente ao inconsciente, os 47 mecanismos de defesa explicados com a sua vida, e o seu mapa pessoal completo.</p>
+        <ul>
+          <li>As ${outros.length} defesas ocultas reveladas e como elas se combinam</li>
+          <li>De onde vem o seu padrão: a origem na sua história</li>
+          <li>A repetição: por que você volta sempre ao mesmo lugar</li>
+          <li>Exercícios de elaboração para cada mecanismo</li>
+        </ul>
+        <button class="btn" id="btn-quero" onclick="quero()">Desbloquear meu mapa completo</button>
+      </div>
+    </div>
+    <div class="ok-lista" id="ok-lista">
+      <b>Você está na lista de fundadores.</b><br>
+      O mapa completo está sendo aberto para poucas pessoas primeiro, com condição especial de lançamento.
+      Você recebe o aviso por e-mail antes de todo mundo.
+    </div>
+    <div class="compartilhar">
+      <button class="btn fantasma" onclick="compartilhar()">Compartilhar o teste</button>
+      <button class="btn fantasma" onclick="comecar()">Refazer</button>
+    </div>
+    <div class="aviso"><b>Importante:</b> este resultado é um convite à reflexão, não um diagnóstico. Mecanismos de defesa fazem parte de toda mente saudável. O problema não é tê-los, é viver comandado por eles sem saber. Se algo aqui doeu muito, converse com um profissional.</div>
+  `;
+  mostrar('t-resultado');
+  setTimeout(() => document.querySelectorAll('.barra .tr i').forEach(i => i.style.width = i.dataset.w + '%'), 350);
+}
+
+async function quero(){
+  const b = $('btn-quero'); b.disabled = true; b.textContent = 'Registrando…';
+  try { await fetch('/api/descida/quero', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: leadId }) }); } catch(e){}
+  b.textContent = 'Você está na lista ✓';
+  $('ok-lista').style.display = 'block';
+  $('ok-lista').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function compartilhar(){
+  const url = location.origin + '/descida';
+  const texto = 'Fiz este teste e ele me descreveu de um jeito assustador. Qual mecanismo de defesa comanda a sua vida?';
+  if (navigator.share) navigator.share({ title: 'DESCIDA', text: texto, url }).catch(() => {});
+  else { navigator.clipboard && navigator.clipboard.writeText(texto + ' ' + url); alert('Link copiado!'); }
+}
+
+// ---------- partículas que sobem (sensação de descer) ----------
+(function(){
+  const c = $('particulas'), x = c.getContext('2d'); let W, H, ps;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function tam(){ W = c.width = innerWidth; H = c.height = innerHeight; ps = Array.from({length: Math.min(70, W/12|0)}, () => ({x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.4+.3, v: Math.random()*.35+.08, a: Math.random()*.5+.15})); }
+  tam(); addEventListener('resize', tam);
+  (function loop(){
+    x.clearRect(0,0,W,H);
+    const d = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--depth')) || 0;
+    for (const p of ps){ p.y -= p.v * (1 + d*2.5); if (p.y < -5){ p.y = H + 5; p.x = Math.random()*W; }
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fillStyle = `rgba(228,200,120,${p.a*(1-d*.4)})`; x.fill(); }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
