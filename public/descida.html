@@ -97,19 +97,78 @@
   .barra .tr{height:8px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}
   .barra .tr i{display:block;height:100%;width:0;border-radius:8px;background:var(--grad);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
   .barra.trava .tr i{background:linear-gradient(90deg,#5b5340,#8d7c4e)}
-  .trancado{position:relative;margin-top:24px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-  .trancado .borrado{padding:20px;filter:blur(5px);opacity:.6;user-select:none;pointer-events:none}
-  .trancado .borrado p{font-size:14px;line-height:1.7;margin-bottom:10px}
-  .trancado .borrado{max-height:150px;overflow:hidden}
-  .trancado .sobre{position:relative;margin-top:-110px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 22px 24px;
-    background:linear-gradient(180deg,rgba(7,9,12,0),rgba(7,9,12,.92) 32%)}
-  .cadeado{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin-bottom:12px;color:var(--gold2)}
-  .sobre h4{font-family:'Cinzel';font-size:16px;letter-spacing:1px;margin-bottom:8px}
-  .sobre p{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:16px;max-width:380px}
-  .sobre ul{list-style:none;font-size:13px;color:#d6ccb4;margin-bottom:18px;line-height:1.9;text-align:left}
-  .sobre ul li::before{content:'✦ ';color:var(--gold)}
-  .ok-lista{display:none;margin-top:16px;padding:18px;border-radius:14px;border:1px solid rgba(228,200,120,.4);background:rgba(201,162,39,.08);text-align:center;font-size:14px;line-height:1.6}
-  .ok-lista b{color:var(--gold2)}
+  /* venda: medo → esperança → solução */
+  .enviado{text-align:center;font-size:12.5px;color:var(--gold2);background:rgba(201,162,39,.08);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:14px}
+  .venda{margin-top:34px}
+  .venda small{display:block;font-size:10.5px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+  .venda h3{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(24px,6.4vw,30px);line-height:1.2;margin-bottom:14px}
+  .venda p{font-size:15px;line-height:1.75;color:#d6ccb4;margin-bottom:12px}
+  .venda p b{color:#fff;font-weight:600}
+  .medo{padding:26px 22px;border-radius:18px;background:linear-gradient(180deg,rgba(120,20,20,.16),rgba(0,0,0,.35));border:1px solid rgba(200,80,60,.28)}
+  .medo small{color:#e59a85}
+  .cit{font-family:'Cormorant Garamond';font-style:italic;font-size:20px!important;line-height:1.4!important;color:#f1e6c8!important;border-left:2px solid var(--gold);padding-left:14px;margin:16px 0!important}
+  .cit span{display:block;font-family:'Montserrat';font-style:normal;font-size:11px;letter-spacing:2px;color:var(--faint);margin-top:6px;text-transform:uppercase}
+  .esperanca{margin-top:16px;padding:26px 22px;border-radius:18px;background:linear-gradient(180deg,rgba(201,162,39,.10),rgba(0,0,0,.25));border:1px solid var(--line)}
+  .esperanca small{color:var(--gold2)}
+  .oferta{margin-top:16px;padding:30px 22px 24px;border-radius:20px;text-align:center;background:radial-gradient(400px 220px at 50% 0%,rgba(201,162,39,.22),transparent 70%),#0b0d10;border:1px solid rgba(228,200,120,.5);box-shadow:0 0 60px rgba(201,162,39,.12)}
+  .chaves-ico{font-size:34px;margin-bottom:8px}
+  .oferta h3 em{font-style:italic;color:var(--gold2)}
+  .oferta ul{list-style:none;text-align:left;margin:20px 0 10px;display:flex;flex-direction:column;gap:11px}
+  .oferta li{font-size:14px;line-height:1.55;color:#d6ccb4;padding-left:26px;position:relative}
+  .oferta li::before{content:'🔓';position:absolute;left:0;top:0;font-size:13px}
+  .oferta li b{color:#fff;font-weight:600}
+  .preco{white-space:nowrap;font-family:'Cinzel';font-weight:700;font-size:64px;line-height:1;margin-top:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .preco span{font-size:22px;vertical-align:top;margin-right:4px}.preco small{font-size:30px}
+  .preco-sub{font-size:12px!important;color:var(--dim)!important;margin:8px 0 18px!important}
+  .garantia{font-size:12.5px!important;color:#cfc4aa!important;margin:14px 0 4px!important}
+  .aguardando{display:none;margin-top:16px;padding:22px;border-radius:16px;border:1px solid rgba(228,200,120,.45);background:rgba(201,162,39,.08);text-align:center}
+  .aguardando p{font-size:14px}
+  .giro{width:34px;height:34px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(228,200,120,.2);border-top-color:var(--gold2);animation:gira 1s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .modal{position:fixed;inset:0;z-index:40;background:rgba(2,3,4,.82);display:none;align-items:center;justify-content:center;padding:18px}
+  .modal.on{display:flex}
+  .modal-card{width:100%;max-width:400px;position:relative;background:#0d1015}
+  .modal-card h3{font-family:'Cinzel';font-size:19px;text-align:center;letter-spacing:1px}
+  .preco-mini{text-align:center;color:var(--gold2);font-size:13px;margin-top:4px}
+  .fechar{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--dim);font-size:26px;cursor:pointer}
+  /* mapa completo */
+  .liberado{margin:18px auto 0;width:max-content;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#2a2208;background:var(--grad);border-radius:20px;padding:7px 14px;font-weight:600}
+  .titulo-completo{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(26px,7vw,34px);text-align:center;margin:16px 0 8px;line-height:1.2}
+  .defesas{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  .defesa{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+  .defesa[open]{border-color:rgba(228,200,120,.45)}
+  .defesa summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer}
+  .defesa summary::-webkit-details-marker{display:none}
+  .defesa .pos{font-family:'Cinzel';color:var(--gold-d);font-size:14px;width:18px}
+  .defesa .dn{flex:1;font-family:'Cinzel';font-size:16px;letter-spacing:1px}
+  .defesa .dp{color:var(--gold2);font-size:13px}
+  .defesa .dc{padding:0 18px 20px}
+  .defesa .tr{height:6px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+  .defesa .tr i{display:block;height:100%;background:var(--grad)}
+  .defesa .frase{font-size:20px}
+  .chaves{margin-top:20px;padding:18px;border-radius:14px;background:rgba(201,162,39,.08);border:1px solid rgba(228,200,120,.35)}
+  .chaves h3{font-family:'Cinzel';font-size:12.5px;letter-spacing:2px;color:var(--gold2);margin-bottom:12px}
+  .chave{display:flex;gap:12px;margin-bottom:12px}
+  .chave b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:'Cinzel';font-size:12px;color:var(--gold2)}
+  .chave p{font-size:14px;line-height:1.65;color:#e6dcc3}
+  .mestra{margin-top:26px;padding:24px 22px;border-radius:18px;border:1px solid rgba(228,200,120,.5);background:radial-gradient(400px 200px at 50% 0%,rgba(201,162,39,.16),transparent 70%)}
+  .mestra small{font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2)}
+  .mestra h3{font-family:'Cormorant Garamond';font-size:24px;font-weight:500;margin:6px 0 12px}
+  .mestra p,.mestra li{font-size:14.5px;line-height:1.7;color:#d6ccb4}
+  .mestra ol{padding-left:20px;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .biblioteca{margin-top:34px}
+  .biblioteca h2{font-family:'Cinzel';font-size:20px;letter-spacing:2px;text-align:center}
+  .biblioteca .sub{font-size:13px;color:var(--dim);text-align:center;margin:6px 0 16px;line-height:1.5}
+  .biblioteca input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font:400 14px 'Montserrat';color:var(--ink);margin-bottom:8px}
+  .nivel-grupo h4{font-family:'Cinzel';font-size:13px;letter-spacing:2px;color:var(--gold2);margin:22px 0 10px}
+  .nivel-grupo h4 small{display:block;font-family:'Montserrat';letter-spacing:0;font-size:11.5px;color:var(--faint);margin-top:3px;text-transform:none}
+  .ferr{border-bottom:1px solid var(--line);padding:2px 0}
+  .ferr summary{list-style:none;cursor:pointer;padding:12px 2px;font-size:15px;display:flex;gap:12px;align-items:center}
+  .ferr summary::-webkit-details-marker{display:none}
+  .ferr .fn{font-family:'Cinzel';font-size:11px;color:var(--gold-d);width:22px}
+  .ferr p{font-size:13.5px;line-height:1.65;color:#cfc4aa;margin:0 0 9px 34px}
+  .ferr p b{color:var(--ink);font-weight:500}
+  .ferr .fer{background:rgba(201,162,39,.07);border-radius:10px;padding:10px 12px}
   .compartilhar{display:flex;gap:10px;margin-top:14px}
   .compartilhar .btn{font-size:13px;padding:14px}
   .aviso{margin-top:26px;padding:16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12px;color:var(--dim);line-height:1.6}
@@ -202,6 +261,21 @@
     <div id="resultado"></div>
   </section>
 
+  <div class="modal" id="modal" onclick="if(event.target===this)fecharCompra()">
+    <form class="card modal-card" onsubmit="pagar(event)">
+      <button type="button" class="fechar" onclick="fecharCompra()" aria-label="Fechar">×</button>
+      <p class="tag" style="margin-top:0">Último passo</p>
+      <h3>Destravar minhas chaves</h3>
+      <p class="preco-mini">R$ 14,90 · pagamento único</p>
+      <label for="cpf">Seu CPF</label>
+      <input type="text" id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off">
+      <p class="nota" style="text-align:left;margin-top:8px">O CPF é exigido pelo sistema de pagamento para emitir a cobrança. Na próxima tela você escolhe Pix ou cartão.</p>
+      <button class="btn" id="btn-pagar" style="margin-top:16px">Ir para o pagamento</button>
+      <div class="erro" id="erro-cpf"></div>
+      <p class="nota">🔒 Pagamento processado pelo Asaas, com segurança.</p>
+    </form>
+  </div>
+
   <footer class="rodape">
     Este teste é uma ferramenta de autoconhecimento inspirada na teoria psicanalítica.<br>
     Não é diagnóstico e não substitui terapia ou acompanhamento profissional.<br>
@@ -212,62 +286,6 @@
 
 <script>
 // ---------- os seis mecanismos ----------
-const MEC = {
-  recalque: {
-    nome: 'Recalque',
-    frase: '"O que você empurrou para o porão não morreu. Só aprendeu a falar mais baixo."',
-    oque: 'Para Freud, o recalque é a pedra angular de todas as defesas: a mente afasta da consciência aquilo que seria doloroso demais sentir ou lembrar. Não é esquecer de propósito. É um esquecimento que acontece sozinho, para te poupar. Só que o conteúdo recalcado continua vivo, e volta disfarçado: no corpo, nos sonhos, nos lapsos e na ansiedade sem motivo aparente.',
-    vida: ['Você lembra pouco de certas fases da vida, sobretudo da infância.', 'Diz "estou bem" com sinceridade, e mesmo assim o corpo cansa, aperta, adoece.', 'Certos assuntos te dão um branco, ou você muda de assunto sem perceber.'],
-    protege: 'Te protege de sentir de uma vez algo que, na época, você não tinha recursos para suportar.',
-    custo: 'O que não é lembrado tende a ser repetido. A energia que você gasta mantendo a porta fechada é a energia que falta para viver.',
-    pergunta: 'Qual lembrança da sua vida você sempre conta rápido demais?'
-  },
-  projecao: {
-    nome: 'Projeção',
-    frase: '"Aquilo que mais te incomoda nos outros pode ser o endereço de algo que mora em você."',
-    oque: 'Na projeção, a mente pega um sentimento, desejo ou traço que é seu e que você não suporta reconhecer, e o coloca do lado de fora, numa outra pessoa. Assim o perigo deixa de estar dentro e passa a estar "lá fora", onde parece mais fácil de combater. Freud a via nos ciúmes, na desconfiança e em muitas das nossas antipatias.',
-    vida: ['Você sente com frequência que estão te julgando, te passando para trás ou contra você.', 'Certas pessoas te irritam de um jeito desproporcional, sem que você saiba explicar por quê.', 'É mais fácil enxergar a raiva, a inveja ou o egoísmo dos outros do que os seus.'],
-    protege: 'Te protege da culpa e da vergonha de reconhecer em si algo que você aprendeu que era errado ou feio.',
-    custo: 'Os relacionamentos viram campo de batalha, e você luta contra pedaços de você mesmo, só que no rosto dos outros.',
-    pergunta: 'O que exatamente você não suporta naquela pessoa e já se pegou fazendo?'
-  },
-  racionalizacao: {
-    nome: 'Racionalização',
-    frase: '"Você tem uma explicação para tudo. Menos para o vazio que fica depois dela."',
-    oque: 'A racionalização é a defesa dos inteligentes: diante de uma frustração, de um desejo ou de uma dor, a mente constrói rapidamente uma explicação lógica, aceitável e quase sempre convincente. Ela não é mentira. É uma verdade parcial que serve para não sentir a verdade inteira. Ernest Jones, discípulo de Freud, deu nome a esse mecanismo.',
-    vida: ['Quando perde algo, logo conclui que "no fundo, nem queria tanto".', 'Fala das próprias feridas com clareza, mas sem emoção, como se fosse a história de outra pessoa.', 'Pessoas próximas dizem que você "pensa demais" e "sente de menos".'],
-    protege: 'Te protege da impotência: se tudo tem explicação, nada te pega desprevenido.',
-    custo: 'Entender não é o mesmo que elaborar. A dor explicada, mas não sentida, continua mandando nas suas escolhas.',
-    pergunta: 'Se você não pudesse explicar, apenas sentir: o que você sentiria agora?'
-  },
-  formacao: {
-    nome: 'Formação Reativa',
-    frase: '"Às vezes a gentileza excessiva é uma muralha construída sobre uma raiva que não teve permissão de existir."',
-    oque: 'Na formação reativa, a mente transforma um impulso inaceitável no seu oposto exato, e o exagera. A hostilidade vira doçura extrema; o desejo vira moralismo; a dependência vira autossuficiência rígida. Freud percebeu que o exagero é a pista: um sentimento verdadeiro é flexível; o reativo é rígido e cansativo.',
-    vida: ['Você é "a pessoa boa" de todos os lugares, e se sente esgotado por isso.', 'Critica com força justamente aquilo que, em segredo, te atrai.', 'Ajuda todo mundo, mas não consegue pedir nada, nem quando precisa.'],
-    protege: 'Te protege do medo de ser rejeitado, punido ou de perder o amor se mostrar o que sente de verdade.',
-    custo: 'Viver o oposto do que se sente exige vigilância 24 horas. O resultado costuma ser exaustão, ressentimento silencioso e explosões raras e intensas.',
-    pergunta: 'O que aconteceria se as pessoas soubessem o que você realmente sente por elas?'
-  },
-  deslocamento: {
-    nome: 'Deslocamento',
-    frase: '"Você não está brigando pelo que parece. Está brigando com quem não pôde enfrentar."',
-    oque: 'No deslocamento, a emoção é verdadeira, mas o alvo é trocado. A raiva do chefe, do pai ou da vida cai sobre alguém mais seguro: o parceiro, os filhos, o pet, o motorista do lado. Freud mostrou esse mecanismo nos sonhos e nas fobias: a energia sai do lugar perigoso e se fixa num lugar substituto.',
-    vida: ['Pequenas coisas te tiram do sério, enquanto as grandes você "engole".', 'Depois de explodir com alguém, percebe que o problema não era com aquela pessoa.', 'As discussões em casa raramente são sobre o assunto que realmente te dói.'],
-    protege: 'Te protege do risco de enfrentar quem tem poder sobre você, ou de quem você tem medo de perder.',
-    custo: 'Você fere quem está perto e segura, e o conflito verdadeiro nunca é resolvido, então a raiva sempre volta.',
-    pergunta: 'Com quem é, de verdade, a briga que você vive repetindo?'
-  },
-  cisao: {
-    nome: 'Cisão',
-    frase: '"Ninguém é só bom ou só mau. Mas para uma parte sua, esse meio-termo ainda dá medo."',
-    oque: 'Na cisão, a mente divide o mundo, e a si mesma, em polos que não se tocam: tudo bom ou tudo mau, herói ou vilão, incrível ou fracasso. Freud descreveu essa divisão do ego, e Melanie Klein a aprofundou: é uma defesa precoce, de quando ainda não suportávamos que a mesma pessoa que cuida também frustra.',
-    vida: ['Você idealiza pessoas e, depois de uma decepção, passa a vê-las como totalmente más.', 'Oscila entre se achar incrível e se sentir um lixo, sem estação intermediária.', 'Os seus relacionamentos costumam ter começos intensos e finais abruptos.'],
-    protege: 'Te protege da ambivalência, a dor de amar e odiar a mesma pessoa, ou de ser bom e falho ao mesmo tempo.',
-    custo: 'Sem tons de cinza, cada frustração vira catástrofe e cada vínculo fica por um fio.',
-    pergunta: 'Quem na sua vida você só consegue ver como herói ou como vilão?'
-  }
-};
 const ORDEM = ['recalque','projecao','racionalizacao','formacao','deslocamento','cisao'];
 
 // ---------- as 12 perguntas (cada opção soma em um mecanismo) ----------
@@ -350,7 +368,7 @@ const CAMADAS = [
   { num: 'III', nome: 'INCONSCIENTE', sub: 'o que te move sem você saber' }
 ];
 const PALAVRAS = ['medo','culpa','mãe','pai','desejo','vergonha','infância','raiva','saudade','o que eu nunca disse','perda','abandono','sonhos','silêncio','segredo','amor','rejeição','lembranças','ciúme','solidão'];
-let atual = 0, respostas = [], resultado = null, leadId = null;
+let atual = 0, respostas = [], resultado = null;
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const origem = ['utm_source','utm_medium','utm_campaign','utm_content'].map(k => params.get(k)).filter(Boolean).join(' / ') || document.referrer.split('/')[2] || 'direto';
@@ -478,6 +496,7 @@ function queda({ dur, camada, intro }){
 
 // máscara do telefone: (11) 99999-9999
 document.addEventListener('input', e => {
+  if (e.target.id === 'cpf'){ const c = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = c.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); return; }
   if (e.target.id !== 'whatsapp') return;
   const d = e.target.value.replace(/\D/g, '').slice(0, 11);
   e.target.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
@@ -494,65 +513,94 @@ async function enviar(e){
   $('btn-enviar').disabled = true; $('btn-enviar').textContent = 'Abrindo seu mapa…';
   try {
     const r = await fetch('/api/descida/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nome, email, whatsapp, consentimento: true, principal: resultado.principal, pontos: resultado.pct, respostas, origem }) });
+      body: JSON.stringify({ nome, email, whatsapp, consentimento: true, pontos: resultado.pct, respostas, origem }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'Não consegui salvar agora.');
-    leadId = j.id;
-    renderResultado(nome.split(' ')[0]);
+    token = j.token;
+    history.replaceState(null, '', '/descida.html?r=' + token);
+    renderResultado(j.resultado, true);
   } catch (err) {
     $('erro').textContent = err.message; $('btn-enviar').disabled = false; $('btn-enviar').textContent = 'Ver meu resultado';
   }
 }
 
-function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function renderResultado(nome){
-  const m = MEC[resultado.principal];
-  const outros = resultado.rank.slice(1);
+let token = params.get('r'), dados = null, espera = null;
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const lista = a => '<ul>' + a.map(v => '<li>' + esc(v) + '</li>').join('') + '</ul>';
+
+// abriu pelo link do e-mail: vai direto ao resultado
+if (token) {
+  fetch('/api/descida/r/' + encodeURIComponent(token)).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) { history.replaceState(null, '', '/descida.html'); return; }
+    profundidade(1); renderResultado(d, false);
+    if (d.aguardando) aguardarPagamento();
+  }).catch(() => {});
+}
+
+function renderResultado(d, novo){
+  dados = d;
+  if (d.pago) return renderCompleto(d);
+  const m = d.mec, outros = d.rank.slice(1);
   $('resultado').innerHTML = `
-    <p class="tag">${esc(nome)}, o mecanismo que mais age em você é</p>
-    <h2 class="nome-mec">${m.nome}</h2>
-    <p class="pct">presente em ${resultado.pct[resultado.principal]}% das suas respostas</p>
-    <p class="frase">${m.frase}</p>
-    <div class="bloco"><h3>O QUE É</h3><p>${m.oque}</p></div>
-    <div class="bloco"><h3>COMO APARECE NA SUA VIDA</h3><ul>${m.vida.map(v => '<li>' + v + '</li>').join('')}</ul></div>
-    <div class="bloco"><h3>DO QUE ELE TE PROTEGE</h3><p>${m.protege}</p></div>
-    <div class="bloco"><h3>O PREÇO QUE VOCÊ PAGA</h3><p>${m.custo}</p></div>
-    <div class="pergunta-final"><small>Leve esta pergunta com você</small><p>${m.pergunta}</p></div>
+    ${novo ? '<p class="enviado">✉️ Enviamos uma cópia deste relatório para o seu e-mail.</p>' : ''}
+    <p class="tag">${esc(d.nome)}, o mecanismo que mais age em você é</p>
+    <h2 class="nome-mec">${esc(m.nome)}</h2>
+    <p class="pct">presente em ${d.rank[0].pct}% das suas respostas</p>
+    <p class="frase">${esc(m.frase)}</p>
+    <div class="bloco"><h3>O QUE É</h3><p>${esc(m.oque)}</p></div>
+    <div class="bloco"><h3>COMO APARECE NA SUA VIDA</h3>${lista(m.vida)}</div>
+    <div class="bloco"><h3>DO QUE ELE TE PROTEGE</h3><p>${esc(m.protege)}</p></div>
+    <div class="bloco"><h3>O PREÇO QUE VOCÊ PAGA</h3><p>${esc(m.custo)}</p></div>
+    <div class="pergunta-final"><small>Leve esta pergunta com você</small><p>${esc(m.pergunta)}</p></div>
 
     <div class="mapa">
       <h2>Seu mapa de defesas</h2>
       <p class="sub">Toda mente usa mais de uma defesa. Estas são as outras<br>que trabalham em silêncio dentro de você.</p>
-      <div class="barra"><div class="rot"><b>${m.nome}</b><span>${resultado.pct[resultado.principal]}%</span></div><div class="tr"><i data-w="${resultado.pct[resultado.principal]}"></i></div></div>
-      ${outros.map((k, i) => `<div class="barra trava"><div class="rot"><b class="oculto">${i < 2 ? 'Mecanismo oculto' : 'Defesa silenciosa'}</b><span>${resultado.pct[k]}%</span></div><div class="tr"><i data-w="${resultado.pct[k]}"></i></div></div>`).join('')}
+      <div class="barra"><div class="rot"><b>${esc(m.nome)}</b><span>${d.rank[0].pct}%</span></div><div class="tr"><i data-w="${d.rank[0].pct}"></i></div></div>
+      ${outros.map((o, i) => `<div class="barra trava"><div class="rot"><b class="oculto">${i < 2 ? 'Mecanismo oculto' : 'Defesa silenciosa'}</b><span>🔒 ${o.pct}%</span></div><div class="tr"><i data-w="${o.pct}"></i></div></div>`).join('')}
     </div>
 
-    <div class="trancado">
-      <div class="borrado">
-        <p>Sua segunda defesa mais ativa trabalha em parceria com o ${m.nome.toLowerCase()}. Quando uma falha, a outra assume o lugar, e é por isso que você sente que muda, mas volta sempre ao mesmo ponto…</p>
-        <p>A origem desse padrão costuma estar ligada à forma como, na infância, o afeto e a frustração chegavam até você pela mesma pessoa…</p>
-        <p>O caminho de elaboração começa quando você nota o momento exato em que a defesa liga. Há três sinais no corpo que…</p>
+    <section class="venda">
+      <div class="medo">
+        <small>A parte que ninguém te conta</small>
+        <h3>${esc(d.nome)}, o ${esc(m.nome.toLowerCase())} não vai embora sozinho.</h3>
+        <p>Ele foi construído para te proteger, e continua trabalhando todos os dias, sem pedir licença, mesmo quando o perigo já passou há muito tempo.</p>
+        <p>E ele não trabalha sozinho: <b>existem mais ${outros.length} defesas ativas no seu mapa</b>, e você ainda não sabe quais são. São elas que fazem você jurar que dessa vez vai ser diferente… e voltar ao mesmo ponto.</p>
+        <p class="cit">Freud mostrou em 1914: aquilo que não conseguimos lembrar, nós repetimos.</p>
+        <p>Pense na última vez em que você se perguntou "por que eu sou assim?". Sem enxergar o que age em você, a tendência é que daqui a um ano seja a mesma relação, a mesma briga, o mesmo cansaço. Só que com um ano a menos.</p>
       </div>
-      <div class="sobre">
-        <div class="cadeado">🔒</div>
-        <h4>Seu mapa completo tem mais ${outros.length} defesas ativas</h4>
-        <p>A DESCIDA continua: cinco andares do consciente ao inconsciente, os 47 mecanismos de defesa explicados com a sua vida, e o seu mapa pessoal completo.</p>
+      <div class="esperanca">
+        <small>Mas existe uma boa notícia</small>
+        <h3>Uma defesa que é vista perde força.</h3>
+        <p>Você não precisa destruir nada em você, nem virar outra pessoa. Precisa enxergar o que está trancado e ter a chave certa para cada porta. A partir do momento em que você reconhece uma defesa agindo, ela deixa de mandar sozinha.</p>
+        <p class="cit">"Onde estava o isso, ali deverá advir o eu."<span>Sigmund Freud</span></p>
+      </div>
+      <div class="oferta">
+        <div class="chaves-ico">🗝️</div>
+        <h3>Seu Mapa Completo<br><em>+ as Chaves + as 47 Ferramentas</em></h3>
         <ul>
-          <li>As ${outros.length} defesas ocultas reveladas e como elas se combinam</li>
-          <li>De onde vem o seu padrão: a origem na sua história</li>
-          <li>A repetição: por que você volta sempre ao mesmo lugar</li>
-          <li>Exercícios de elaboração para cada mecanismo</li>
+          <li><b>As ${outros.length} defesas ocultas reveladas</b>, em ordem de força, com o quanto cada uma age em você</li>
+          <li><b>A chave para romper cada uma:</b> 3 passos práticos por defesa</li>
+          <li><b>De onde vem cada defesa</b> na sua história, e como o seu corpo avisa quando ela liga</li>
+          <li><b>As 47 ferramentas:</b> os mecanismos de defesa descritos pela psicanálise, cada um com um exercício</li>
+          <li><b>A chave mestra:</b> o caminho de Freud para parar de repetir</li>
         </ul>
-        <button class="btn" id="btn-quero" onclick="quero()">Desbloquear meu mapa completo</button>
+        <div class="preco"><span>R$</span>14<small>,90</small></div>
+        <p class="preco-sub">pagamento único · Pix ou cartão · acesso na hora</p>
+        <button class="btn" id="btn-comprar" onclick="abrirCompra()">Destravar minhas chaves</button>
+        <p class="garantia">🛡️ Garantia de 7 dias: se não fizer sentido para você, devolvemos o valor.</p>
+        <p class="preco-sub">Menos do que um lanche, para entender o que te move há anos.</p>
       </div>
-    </div>
-    <div class="ok-lista" id="ok-lista">
-      <b>Você está na lista de fundadores.</b><br>
-      O mapa completo está sendo aberto para poucas pessoas primeiro, com condição especial de lançamento.
-      Você recebe o aviso por e-mail antes de todo mundo.
-    </div>
+      <div class="aguardando" id="aguardando">
+        <div class="giro"></div>
+        <p><b>Aguardando a confirmação do pagamento…</b><br>Assim que o Pix ou o cartão for aprovado, suas chaves abrem aqui sozinhas e o acesso chega no seu e-mail.</p>
+        <button class="btn fantasma" onclick="abrirFatura()">Abrir a página de pagamento de novo</button>
+      </div>
+    </section>
+
     <div class="compartilhar">
       <button class="btn fantasma" onclick="compartilhar()">Compartilhar o teste</button>
-      <button class="btn fantasma" onclick="comecar()">Refazer</button>
+      <button class="btn fantasma" onclick="refazer()">Refazer</button>
     </div>
     <div class="aviso"><b>Importante:</b> este resultado é um convite à reflexão, não um diagnóstico. Mecanismos de defesa fazem parte de toda mente saudável. O problema não é tê-los, é viver comandado por eles sem saber. Se algo aqui doeu muito, converse com um profissional.</div>
   `;
@@ -560,13 +608,102 @@ function renderResultado(nome){
   setTimeout(() => document.querySelectorAll('.barra .tr i').forEach(i => i.style.width = i.dataset.w + '%'), 350);
 }
 
-async function quero(){
-  const b = $('btn-quero'); b.disabled = true; b.textContent = 'Registrando…';
-  try { await fetch('/api/descida/quero', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: leadId }) }); } catch(e){}
-  b.textContent = 'Você está na lista ✓';
-  $('ok-lista').style.display = 'block';
-  $('ok-lista').scrollIntoView({ behavior: 'smooth', block: 'center' });
+// ---------- compra ----------
+let faturaUrl = null;
+function abrirCompra(){
+  $('cpf').value = ''; $('erro-cpf').textContent = '';
+  $('modal').classList.add('on'); setTimeout(() => $('cpf').focus(), 200);
 }
+function fecharCompra(){ $('modal').classList.remove('on'); }
+async function pagar(e){
+  e.preventDefault();
+  const cpf = $('cpf').value.replace(/\D/g, '');
+  if (cpf.length !== 11){ $('erro-cpf').textContent = 'Confira o seu CPF (11 números).'; return; }
+  const b = $('btn-pagar'); b.disabled = true; b.textContent = 'Gerando seu pagamento…';
+  const janela = window.open('', '_blank'); // abre já, para o celular não bloquear
+  try {
+    const r = await fetch('/api/descida/comprar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, cpf }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Não consegui gerar o pagamento.');
+    if (j.pago){ if (janela) janela.close(); fecharCompra(); return recarregar(); }
+    faturaUrl = j.url;
+    if (janela) janela.location = faturaUrl; else location.href = faturaUrl;
+    fecharCompra(); aguardarPagamento();
+  } catch (err) {
+    if (janela) janela.close();
+    $('erro-cpf').textContent = err.message;
+  } finally { b.disabled = false; b.textContent = 'Ir para o pagamento'; }
+}
+function abrirFatura(){ if (faturaUrl) window.open(faturaUrl, '_blank'); else abrirCompra(); }
+function aguardarPagamento(){
+  const a = $('aguardando'); if (a){ a.style.display = 'block'; a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  clearInterval(espera);
+  espera = setInterval(async () => {
+    const d = await fetch('/api/descida/r/' + token).then(r => r.json()).catch(() => null);
+    if (d && d.pago){ clearInterval(espera); renderResultado(d, false); }
+  }, 4000);
+}
+async function recarregar(){ const d = await fetch('/api/descida/r/' + token).then(r => r.json()); renderResultado(d, false); }
+
+// ---------- mapa completo (depois do pagamento) ----------
+const NIVEIS = { arcaica: ['Defesas arcaicas', 'as mais primitivas, nascidas nos primeiros anos de vida'], imatura: ['Defesas imaturas', 'aliviam na hora, cobram caro depois'], neurotica: ['Defesas neuróticas', 'as clássicas descritas por Freud'], madura: ['Defesas maduras', 'o destino: formas saudáveis de lidar com a dor'] };
+function renderCompleto(d){
+  const c = d.completo;
+  $('resultado').innerHTML = `
+    <div class="liberado"><span>🔓</span> Mapa completo liberado</div>
+    <h2 class="titulo-completo">${esc(d.nome)}, este é o seu mapa completo.</h2>
+    <p class="lead" style="font-size:18px">Suas 6 defesas, da mais forte para a mais silenciosa.<br>Abra cada uma e use as chaves com calma, uma por semana.</p>
+    <div class="defesas">
+      ${c.defesas.map((m, i) => `
+        <details class="defesa" ${i === 0 ? 'open' : ''}>
+          <summary><span class="pos">${m.posicao}</span><span class="dn">${esc(m.nome)}</span><span class="dp">${m.pct}%</span></summary>
+          <div class="dc">
+            <div class="tr"><i style="width:${m.pct}%"></i></div>
+            <p class="frase">${esc(m.frase)}</p>
+            <div class="bloco"><h3>O QUE É</h3><p>${esc(m.oque)}</p></div>
+            <div class="bloco"><h3>COMO APARECE NA SUA VIDA</h3>${lista(m.vida)}</div>
+            <div class="bloco"><h3>DE ONDE VEM</h3><p>${esc(m.origem)}</p></div>
+            <div class="bloco"><h3>COMO O SEU CORPO AVISA</h3><p>${esc(m.corpo)}</p></div>
+            <div class="bloco"><h3>DO QUE TE PROTEGE · O PREÇO</h3><p>${esc(m.protege)} ${esc(m.custo)}</p></div>
+            <div class="chaves"><h3>🗝️ AS CHAVES PARA ROMPER</h3>
+              ${m.chave.map((k, j) => `<div class="chave"><b>${j + 1}</b><p>${esc(k)}</p></div>`).join('')}
+            </div>
+            <div class="pergunta-final"><small>Leve esta pergunta com você</small><p>${esc(m.pergunta)}</p></div>
+          </div>
+        </details>`).join('')}
+    </div>
+    <div class="mestra">
+      <small>A chave mestra</small>
+      <h3>${esc(c.mestra.titulo)}</h3>
+      <p>${esc(c.mestra.texto)}</p>
+      <ol>${c.mestra.passos.map(p => '<li>' + esc(p) + '</li>').join('')}</ol>
+    </div>
+    <div class="biblioteca">
+      <h2>As 47 ferramentas</h2>
+      <p class="sub">Todos os mecanismos de defesa, do mais primitivo ao mais maduro.<br>Cada um com uma ferramenta para usar na vida real.</p>
+      <input type="search" id="busca" placeholder="Procurar um mecanismo…" oninput="filtrar(this.value)">
+      ${Object.keys(NIVEIS).map(n => `
+        <div class="nivel-grupo" data-nivel="${n}">
+          <h4>${NIVEIS[n][0]} <small>${NIVEIS[n][1]}</small></h4>
+          ${c.ferramentas.map((f, i) => [f, i]).filter(([f]) => f.nivel === n).map(([f, i]) => `
+            <details class="ferr" data-busca="${esc((f.nome + ' ' + f.oque).toLowerCase())}">
+              <summary><span class="fn">${i + 1}</span>${esc(f.nome)}</summary>
+              <p><b>O que é:</b> ${esc(f.oque)}</p>
+              <p><b>Como aparece:</b> ${esc(f.sinal)}</p>
+              <p class="fer"><b>🛠️ Ferramenta:</b> ${esc(f.ferramenta)}</p>
+            </details>`).join('')}
+        </div>`).join('')}
+    </div>
+    <div class="aviso"><b>Guarde este link:</b> ele é o seu acesso pessoal e também está no seu e-mail. As ferramentas são de autoconhecimento e não substituem terapia. Se algo pesar demais, procure um profissional ou ligue 188 (CVV).</div>
+  `;
+  mostrar('t-resultado');
+}
+function filtrar(v){
+  v = v.toLowerCase().trim();
+  document.querySelectorAll('.ferr').forEach(d => { d.style.display = !v || d.dataset.busca.includes(v) ? '' : 'none'; if (v && d.style.display === '') d.open = true; });
+  document.querySelectorAll('.nivel-grupo').forEach(g => { g.style.display = [...g.querySelectorAll('.ferr')].some(d => d.style.display !== 'none') ? '' : 'none'; });
+}
+function refazer(){ clearInterval(espera); token = null; history.replaceState(null, '', '/descida.html' + (params.get('dor') ? '?dor=' + params.get('dor') : '')); entrar(); }
 function compartilhar(){
   const url = location.origin + '/descida';
   const texto = 'Fiz este teste e ele me descreveu de um jeito assustador. Qual mecanismo de defesa comanda a sua vida?';

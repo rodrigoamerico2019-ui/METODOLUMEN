@@ -1551,6 +1551,11 @@ app.post('/api/webhook/asaas', async (req, res) => {
     if (process.env.ASAAS_WEBHOOK_TOKEN && req.headers['asaas-access-token'] !== process.env.ASAAS_WEBHOOK_TOKEN) return;
     const ev = req.body || {};
     const pay = ev.payment || {};
+    if (['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'].includes(ev.event) && String(pay.externalReference || '').startsWith('descida:')) {
+      // DESCIDA: compra avulsa do mapa completo (R$ 14,90) → libera na hora
+      await descidaApi.aoPagamento(pay);
+      return;
+    }
     if (['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'].includes(ev.event)) {
       // ref = assinatura (mensal) OU parcelamento/pagamento (anual)
       const ref = pay.subscription || pay.installment || pay.id;
@@ -2046,7 +2051,7 @@ registrarSocial(app, { pool: dbPool, sendWhatsApp, adminKey: String(process.env.
 // Américo Futuro e Desenvolve: plataforma de cursos
 registrarEdu(app, { pool: dbPool, gestao: gestaoApi });
 // DESCIDA: teste gratuito de mecanismos de defesa (captação para o mapa do inconsciente)
-registrarDescida(app, { pool: dbPool, adminKey: String(process.env.ADMIN_KEY || '').trim() });
+const descidaApi = registrarDescida(app, { pool: dbPool, adminKey: String(process.env.ADMIN_KEY || '').trim(), asaas, asaasOn: ASAAS_ON, mailer });
 
 app.use(express.static('public'));
 
