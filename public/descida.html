@@ -134,6 +134,14 @@
   /* mapa completo */
   .liberado{margin:18px auto 0;width:max-content;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#2a2208;background:var(--grad);border-radius:20px;padding:7px 14px;font-weight:600}
   .titulo-completo{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(26px,7vw,34px);text-align:center;margin:16px 0 8px;line-height:1.2}
+  .pdf-card{margin:22px 0 26px;padding:26px 22px;border-radius:20px;text-align:center;border:1px solid rgba(228,200,120,.55);background:radial-gradient(380px 200px at 50% 0%,rgba(201,162,39,.22),transparent 70%),#0b0d10;box-shadow:0 0 50px rgba(201,162,39,.12)}
+  .pdf-card h3{font-family:'Cinzel';font-size:20px;letter-spacing:1px;margin:14px 0 10px}
+  .pdf-card p{font-size:13.5px;line-height:1.65;color:#d6ccb4;margin-bottom:18px}
+  .pdf-card .btn{text-decoration:none}
+  .ver-pdf{display:inline-block;margin-top:12px;font-size:12px;color:var(--gold2)}
+  .pdf-ico{position:relative;width:70px;height:70px;margin:0 auto}
+  .pdf-ico span{position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold);animation:sugar 3.2s cubic-bezier(.55,0,.8,.4) infinite}
+  .pdf-ico span:nth-child(2){animation-delay:1s}.pdf-ico span:nth-child(3){animation-delay:2s}
   .defesas{margin-top:24px;display:flex;flex-direction:column;gap:12px}
   .defesa{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
   .defesa[open]{border-color:rgba(228,200,120,.45)}
@@ -577,9 +585,11 @@ function renderResultado(d, novo){
       </div>
       <div class="oferta">
         <div class="chaves-ico">🗝️</div>
-        <h3>Seu Mapa Completo<br><em>+ as Chaves + as 47 Ferramentas</em></h3>
+        <h3>Seu Mapa da Psique<br><em>+ as Chaves + as 47 Ferramentas</em></h3>
         <ul>
+          <li><b>O seu Mapa da Psique em PDF:</b> o desenho navegável da sua mente, do consciente ao inconsciente, feito só para você</li>
           <li><b>As ${outros.length} defesas ocultas reveladas</b>, em ordem de força, com o quanto cada uma age em você</li>
+          <li><b>As áreas da sua vida em que você paga o preço</b> e as 10 armadilhas da sua mente, cruzadas com as 47</li>
           <li><b>A chave para romper cada uma:</b> 3 passos práticos por defesa</li>
           <li><b>De onde vem cada defesa</b> na sua história, e como o seu corpo avisa quando ela liga</li>
           <li><b>As 47 ferramentas:</b> os mecanismos de defesa descritos pela psicanálise, cada um com um exercício</li>
@@ -652,7 +662,14 @@ function renderCompleto(d){
   $('resultado').innerHTML = `
     <div class="liberado"><span>🔓</span> Mapa completo liberado</div>
     <h2 class="titulo-completo">${esc(d.nome)}, este é o seu mapa completo.</h2>
-    <p class="lead" style="font-size:18px">Suas 6 defesas, da mais forte para a mais silenciosa.<br>Abra cada uma e use as chaves com calma, uma por semana.</p>
+    <div class="pdf-card">
+      <div class="pdf-ico"><span></span><span></span><span></span></div>
+      <h3>Seu Mapa da Psique</h3>
+      <p>O seu PDF pessoal e navegável: o desenho da sua mente, as áreas da vida em que você paga o preço, as 10 armadilhas das 47, um plano de 4 semanas e todas as chaves. Toque nos círculos do mapa para descer.</p>
+      <a class="btn" href="/api/descida/pdf/${encodeURIComponent(token)}" download>Baixar meu Mapa da Psique (PDF)</a>
+      <a class="ver-pdf" href="/api/descida/pdf/${encodeURIComponent(token)}?ver=1" target="_blank" rel="noopener">abrir no navegador</a>
+    </div>
+    <p class="lead" style="font-size:18px">Abaixo, a versão online: suas 6 defesas, da mais forte para a mais silenciosa.</p>
     <div class="defesas">
       ${c.defesas.map((m, i) => `
         <details class="defesa" ${i === 0 ? 'open' : ''}>

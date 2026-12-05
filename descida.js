@@ -10,6 +10,7 @@
 import rateLimit from 'express-rate-limit';
 import crypto from 'node:crypto';
 import { ORDEM, MEC, CHAVE_MESTRA, FERRAMENTAS } from './descida-conteudo.js';
+import { gerarMapaPdf } from './descida-pdf.js';
 
 export const DESCIDA_PRECO = 14.90;
 const so = (v, max = 200) => String(v == null ? '' : v).trim().slice(0, max);
@@ -105,11 +106,11 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     }
   };
 
-  async function enviarEmail(para, assunto, html, texto) {
+  async function enviarEmail(para, assunto, html, texto, anexos) {
     const t = mailer && mailer();
-    if (!t) { console.log(`  [descida] e-mail não configurado — "${assunto}" para ${para}`); return false; }
+    if (!t) { console.log(`  [descida] e-mail não configurado — "${assunto}" para ${para}${anexos ? ' (com PDF)' : ''}`); return false; }
     try {
-      await t.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: para, subject: assunto, html, text: texto });
+      await t.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: para, subject: assunto, html, text: texto, attachments: anexos });
       return true;
     } catch (e) { console.error('  [descida] e-mail:', e.message); return false; }
   }
@@ -157,12 +158,17 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     const link = `${BASE()}/descida.html?r=${lead.token}`;
     const html = moldura(`
       <p style="font-size:22px;text-align:center;font-family:Georgia,serif;color:#E4C878;margin:6px 0 14px">Suas chaves estão liberadas.</p>
-      <p style="font-size:15px;line-height:1.7">${nome}, o pagamento foi confirmado. O seu mapa completo já está aberto: as suas 6 defesas em ordem,
-        de onde cada uma vem, como o seu corpo avisa, as chaves para romper cada uma e as 47 ferramentas.</p>
-      ${botao(link, 'Abrir meu mapa completo')}
+      <p style="font-size:15px;line-height:1.7">${nome}, o pagamento foi confirmado. Em anexo está o seu <b>Mapa da Psique</b>:
+        um PDF pessoal e navegável, feito a partir das suas respostas e cruzado com os 47 mecanismos de defesa.</p>
+      <p style="font-size:14px;line-height:1.7;color:#d6ccb4">Toque nos círculos do mapa para descer até cada defesa. Lá estão a origem, os sinais do corpo,
+        as chaves para romper, as armadilhas da sua mente, as áreas da vida em que você paga o preço e um plano de 4 semanas.</p>
+      ${botao(link, 'Abrir meu mapa completo online')}
       <p style="font-size:12px;color:#7a725f;text-align:center;line-height:1.6">Guarde este e-mail: este link é o seu acesso pessoal. Não compartilhe.</p>`);
-    await enviarEmail(lead.email, 'Suas chaves da DESCIDA estão liberadas 🔓', html,
-      `${so(lead.nome).split(/\s+/)[0]}, pagamento confirmado. Seu mapa completo: ${link}\nGuarde este link: ele é o seu acesso pessoal.`);
+    let anexos;
+    try { anexos = [{ filename: nomeArquivo(lead), content: await gerarMapaPdf({ nome: lead.nome, pontos: lead.pontos || {} }), contentType: 'application/pdf' }]; }
+    catch (e) { console.error('  [descida] pdf:', e.message); }
+    await enviarEmail(lead.email, 'Seu Mapa da Psique chegou 🔓', html,
+      `${so(lead.nome).split(/\s+/)[0]}, pagamento confirmado. Seu Mapa da Psique está em anexo. Versão online: ${link}\nGuarde este link: ele é o seu acesso pessoal.`, anexos);
   }
 
   async function liberar(lead, valor) {
@@ -171,6 +177,22 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     console.log(`  [descida] pagamento confirmado: lead ${lead.id}`);
     await emailAcesso(lead);
   }
+
+  const nomeArquivo = lead => 'Mapa-da-Psique-' + (so(lead.nome).split(/\s+/)[0] || 'DESCIDA').normalize('NFD').replace(/[^\w-]/g, '') + '.pdf';
+
+  // o PDF navegável (só para quem pagou)
+  app.get('/api/descida/pdf/:token', async (req, res) => {
+    try {
+      const lead = await db.porToken(req.params.token);
+      if (!lead) return res.status(404).send('Mapa não encontrado.');
+      if (!lead.pago) return res.status(402).send('Destrave as chaves para baixar o seu Mapa da Psique.');
+      const pdf = await gerarMapaPdf({ nome: lead.nome, pontos: lead.pontos || {}, data: lead.pago_em ? new Date(lead.pago_em) : new Date() });
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `${req.query.ver ? 'inline' : 'attachment'}; filename="${nomeArquivo(lead)}"`);
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.send(pdf);
+    } catch (e) { console.error('  [descida] pdf:', e.message); res.status(500).send('Não consegui gerar o PDF agora.'); }
+  });
 
   app.get(['/descida', '/teste'], (req, res) => {
     const qs = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';

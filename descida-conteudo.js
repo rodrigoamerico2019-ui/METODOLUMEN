@@ -189,3 +189,89 @@ export const FERRAMENTAS = [
   { nome: 'Autoafirmação', nivel: 'madura', oque: 'Expressar sentimentos e opiniões de forma direta, sem agredir e sem manipular.', sinal: 'Dizer "não", "eu quero" e "isso me feriu" com respeito.', ferramenta: 'Use a fórmula: "Quando ___, eu senti ___, e eu preciso de ___".' },
   { nome: 'Auto-observação', nivel: 'madura', oque: 'Olhar para os próprios pensamentos, emoções e comportamentos com curiosidade.', sinal: 'Perceber "lá vou eu de novo" no meio da repetição.', ferramenta: 'Diário de 5 minutos por noite: o que senti hoje, quando senti, o que fiz com isso.' }
 ];
+
+// =========================================================
+//  MAPA DA PSIQUE (PDF): cruzamento do resultado com as 47
+// =========================================================
+
+// em que camada da mente cada defesa age (para o desenho do mapa)
+export const CAMADA = { racionalizacao: 0, formacao: 1, deslocamento: 1, recalque: 2, projecao: 2, cisao: 2 };
+export const NOMES_CAMADA = ['Consciente', 'Pré-consciente', 'Inconsciente'];
+
+// o "jeito" de cada defesa, para escrever o retrato da pessoa
+export const VERBO = {
+  recalque: 'guardar no porão aquilo que dói',
+  projecao: 'colocar do lado de fora o que é seu',
+  racionalizacao: 'explicar para não precisar sentir',
+  formacao: 'mostrar o oposto do que sente',
+  deslocamento: 'descarregar a emoção no alvo errado',
+  cisao: 'dividir tudo entre bom e mau'
+};
+
+// quais das 47 costumam andar junto com cada defesa (peso 0 a 1)
+export const CONSTELACAO = {
+  recalque: { 'Negação': .8, 'Supressão': .6, 'Somatização': .8, 'Conversão': .6, 'Isolamento do afeto': .5, 'Bloqueio': .7, 'Dissociação': .5, 'Compulsão à repetição': .7, 'Evitação': .5 },
+  projecao: { 'Identificação projetiva': .8, 'Externalização': .8, 'Desvalorização': .5, 'Moralização': .5, 'Controle': .5, 'Agressão passiva': .4, 'Distorção': .5 },
+  racionalizacao: { 'Intelectualização': .9, 'Isolamento do afeto': .8, 'Anulação': .4, 'Recusa (desmentido)': .6, 'Controle': .6, 'Evitação': .5, 'Supressão': .4 },
+  formacao: { 'Reversão': .7, 'Ascetismo': .6, 'Moralização': .7, 'Compensação': .6, 'Anulação': .5, 'Voltar-se contra si': .7, 'Introjeção': .6, 'Controle': .4 },
+  deslocamento: { 'Atuação (acting out)': .8, 'Agressão passiva': .7, 'Voltar-se contra si': .5, 'Somatização': .5, 'Regressão': .6, 'Sexualização': .4, 'Identificação com o agressor': .5 },
+  cisao: { 'Idealização': .9, 'Desvalorização': .9, 'Onipotência': .5, 'Identificação projetiva': .6, 'Atuação (acting out)': .5, 'Compulsão à repetição': .6, 'Distorção': .5, 'Retraimento': .4, 'Fantasia (devaneio)': .4 }
+};
+
+// para onde ir: as defesas maduras que substituem cada uma
+export const SAIDA = {
+  recalque: ['Supressão', 'Antecipação', 'Sublimação'],
+  projecao: ['Auto-observação', 'Autoafirmação', 'Humor'],
+  racionalizacao: ['Auto-observação', 'Humor', 'Afiliação'],
+  formacao: ['Autoafirmação', 'Altruísmo', 'Sublimação'],
+  deslocamento: ['Sublimação', 'Autoafirmação', 'Antecipação'],
+  cisao: ['Afiliação', 'Humor', 'Auto-observação']
+};
+
+// áreas da vida: onde as defesas da pessoa podem estar cobrando o preço
+export const AREAS = [
+  { id: 'amor', nome: 'Relacionamentos e amor', peso: { cisao: .35, projecao: .3, deslocamento: .2, formacao: .15 },
+    txt: ['Seus vínculos tendem a suportar bem as frustrações. Ainda assim, observe se nas relações mais próximas algum padrão antigo se repete.',
+          'Nos relacionamentos, suas defesas aparecem com alguma frequência: desconfianças, decepções rápidas ou brigas que não são sobre o assunto real. Vale olhar com atenção para o tipo de pessoa que você escolhe e para o momento em que as coisas costumam se romper.',
+          'Esta é provavelmente a área em que você mais paga o preço. Começos intensos, decepções profundas, a sensação de que as pessoas acabam te ferindo ou te abandonando. Não é falta de sorte: é a sua mente repetindo, no amor, uma cena que ainda não foi elaborada.'] },
+  { id: 'raiva', nome: 'Raiva e conflitos', peso: { deslocamento: .4, projecao: .25, formacao: .2, cisao: .15 },
+    txt: ['Você tende a lidar com os conflitos sem grandes explosões. Observe apenas se a raiva não está sendo guardada em silêncio.',
+          'A raiva aparece de forma indireta: em quem não tem culpa, no momento errado ou disfarçada de outra coisa. O conflito verdadeiro fica sem ser resolvido, e por isso volta.',
+          'A raiva é um ponto sensível no seu mapa. Ela tende a sair no alvo errado, a ser vista nos outros ou a ser trancada até explodir. Quem paga costuma ser quem está mais perto de você, e depois vem a culpa.'] },
+  { id: 'corpo', nome: 'Corpo e ansiedade', peso: { recalque: .45, formacao: .2, racionalizacao: .15, deslocamento: .2 },
+    txt: ['Seu corpo não parece ser o principal canal das suas emoções. Mesmo assim, preste atenção nos sinais de cansaço e tensão.',
+          'Parte do que você não sente com a mente pode estar sendo sentida pelo corpo: tensão, cansaço, dor de cabeça, estômago, sono desregulado. Vale sempre investigar com um médico e, em paralelo, perguntar o que o corpo está tentando dizer.',
+          'O corpo é um dos grandes mensageiros do seu inconsciente. Ansiedade sem motivo, aperto no peito, sintomas que pioram em fases de conflito: é comum quando muito é guardado e pouco é dito. Cuide da saúde com um médico e leve a sério este sinal.'] },
+  { id: 'estima', nome: 'Autoestima e culpa', peso: { cisao: .3, formacao: .3, recalque: .2, projecao: .2 },
+    txt: ['Sua imagem de si mesmo parece relativamente estável. Observe os momentos em que a autocrítica fica mais dura do que o necessário.',
+          'Você oscila entre se cobrar demais e se esconder atrás de uma imagem que agrada. A culpa aparece com facilidade, muitas vezes sem que você tenha feito algo de errado.',
+          'A forma como você se enxerga é um campo de batalha: dias em que se sente forte, dias em que se sente sem valor, e uma voz interna que cobra, julga e condena. Essa voz não nasceu com você; ela foi aprendida, e pode ser questionada.'] },
+  { id: 'realizacao', nome: 'Decisões e autossabotagem', peso: { racionalizacao: .35, recalque: .25, formacao: .2, cisao: .2 },
+    txt: ['Você costuma conseguir agir quando decide. Observe apenas se não existem desejos que você deixou de lado com uma boa explicação.',
+          'Existem desejos que você adia ou abandona com boas justificativas. Quando chega perto de algo importante, algo trava, e a explicação aparece logo em seguida.',
+          'A autossabotagem tem peso no seu mapa. Você sabe o que precisa fazer e, mesmo assim, algo em você trava, adia ou desiste, e encontra uma razão convincente para isso. Essa trava tem uma função: proteger você de algo que ainda não foi visto.'] },
+  { id: 'emocao', nome: 'Contato com as emoções', peso: { racionalizacao: .4, recalque: .35, formacao: .25 },
+    txt: ['Você tem um acesso razoável ao que sente. Continue nomeando as emoções em vez de apenas explicá-las.',
+          'Às vezes você entende o que está acontecendo, mas não sente. Ou sente, mas não sabe de onde vem. A ponte entre a cabeça e o coração ainda tem trechos interrompidos.',
+          'Sentir é, provavelmente, o seu maior desafio. Você explica, guarda, mostra outra coisa, mas a emoção em si fica do lado de fora. Muitas pessoas com esse perfil dizem "eu estou bem" e, por dentro, carregam um vazio que não sabem nomear.'] }
+];
+
+// cruza os 6 resultados com as 47: intensidade estimada de cada mecanismo
+export function cruzar(pontos) {
+  const idxNome = {}; FERRAMENTAS.forEach((f, i) => { idxNome[f.nome] = i; });
+  const nucleo = { recalque: 'Recalque', projecao: 'Projeção', racionalizacao: 'Racionalização', formacao: 'Formação reativa', deslocamento: 'Deslocamento', cisao: 'Cisão' };
+  const int = FERRAMENTAS.map(() => 0);
+  for (const k of ORDEM) {
+    const p = (Number(pontos[k]) || 0) / 100;
+    int[idxNome[nucleo[k]]] = Math.max(int[idxNome[nucleo[k]]], p);
+    for (const [nome, w] of Object.entries(CONSTELACAO[k])) if (idxNome[nome] != null) int[idxNome[nome]] = Math.max(int[idxNome[nome]], p * w);
+  }
+  const lista = FERRAMENTAS.map((f, i) => ({ ...f, i, int: f.nivel === 'madura' ? null : Math.round(Math.max(.06, int[i]) * 100), nucleo: Object.values(nucleo).includes(f.nome) }));
+  const armadilhas = lista.filter(f => f.int != null && !f.nucleo).sort((a, b) => b.int - a.int).slice(0, 10);
+  const areas = AREAS.map(a => {
+    let s = 0, t = 0; for (const [k, w] of Object.entries(a.peso)) { s += (Number(pontos[k]) || 0) * w; t += w; }
+    const v = Math.round(s / t); const nivel = v < 35 ? 0 : v < 60 ? 1 : 2;
+    return { ...a, valor: v, nivel, texto: a.txt[nivel] };
+  }).sort((a, b) => b.valor - a.valor);
+  return { lista, armadilhas, areas, idxNome };
+}
