@@ -1548,7 +1548,7 @@ app.post('/api/checkout', async (req, res) => {
 app.post('/api/webhook/asaas', async (req, res) => {
   res.json({ received: true }); // responde rápido para o Asaas
   try {
-    if (process.env.ASAAS_WEBHOOK_TOKEN && req.headers['asaas-access-token'] !== process.env.ASAAS_WEBHOOK_TOKEN) return;
+    if (process.env.ASAAS_WEBHOOK_TOKEN && req.headers['asaas-access-token'] !== process.env.ASAAS_WEBHOOK_TOKEN) { console.warn('  webhook Asaas recusado: token diferente do ASAAS_WEBHOOK_TOKEN'); return; }
     const ev = req.body || {};
     const pay = ev.payment || {};
     if (['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'].includes(ev.event) && String(pay.externalReference || '').startsWith('descida:')) {

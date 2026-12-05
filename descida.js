@@ -171,9 +171,14 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
       `${so(lead.nome).split(/\s+/)[0]}, pagamento confirmado. Seu Mapa da Psique está em anexo. Versão online: ${link}\nGuarde este link: ele é o seu acesso pessoal.`, anexos);
   }
 
+  const liberando = new Set(); // evita liberar duas vezes (webhook e conferência ao mesmo tempo)
   async function liberar(lead, valor) {
-    if (!lead || lead.pago) return;
+    if (!lead || lead.pago || liberando.has(lead.id)) return;
+    liberando.add(lead.id);
+    const atual = await db.porId(lead.id).catch(() => null);
+    if (atual && atual.pago) { liberando.delete(lead.id); return; }
     await db.atualizar(lead.id, { pago: true, pago_em: new Date(), valor: valor || DESCIDA_PRECO });
+    liberando.delete(lead.id);
     console.log(`  [descida] pagamento confirmado: lead ${lead.id}`);
     await emailAcesso(lead);
   }
@@ -185,7 +190,9 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     try {
       const lead = await db.porToken(req.params.token);
       if (!lead) return res.status(404).send('Mapa não encontrado.');
-      if (!lead.pago) return res.status(402).send('Destrave as chaves para baixar o seu Mapa da Psique.');
+      const conferido = await conferirPagamento(lead);
+      if (!conferido.pago) return res.status(402).send('Destrave as chaves para baixar o seu Mapa da Psique.');
+      Object.assign(lead, conferido);
       const pdf = await gerarMapaPdf({ nome: lead.nome, pontos: lead.pontos || {}, data: lead.pago_em ? new Date(lead.pago_em) : new Date() });
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `${req.query.ver ? 'inline' : 'attachment'}; filename="${nomeArquivo(lead)}"`);
@@ -223,11 +230,30 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     } catch (e) { console.error('  [descida] lead:', e.message); res.status(500).json({ error: 'Não consegui salvar agora. Tente de novo.' }); }
   });
 
+  // confere direto no Asaas se a cobrança já foi paga (não depende só do webhook)
+  const ultimaConsulta = new Map();
+  async function conferirPagamento(lead) {
+    if (!lead || lead.pago || !lead.asaas_payment || !asaasOn) return lead;
+    const agora = Date.now();
+    if (agora - (ultimaConsulta.get(lead.id) || 0) < 8000) return lead;
+    ultimaConsulta.set(lead.id, agora);
+    try {
+      const pg = await asaas('/payments/' + lead.asaas_payment);
+      if (['CONFIRMED', 'RECEIVED', 'RECEIVED_IN_CASH'].includes(pg.status)) {
+        console.log(`  [descida] pagamento conferido no Asaas (${pg.status}): lead ${lead.id}`);
+        await liberar(lead, Number(pg.value) || DESCIDA_PRECO);
+        return await db.porId(lead.id);
+      }
+    } catch (e) { console.error('  [descida] conferir pagamento:', e.message); }
+    return lead;
+  }
+
   // abre o resultado pelo link secreto (o mesmo do e-mail)
   app.get('/api/descida/r/:token', async (req, res) => {
     try {
-      const lead = await db.porToken(req.params.token);
+      let lead = await db.porToken(req.params.token);
       if (!lead) return res.status(404).json({ error: 'Resultado não encontrado.' });
+      lead = await conferirPagamento(lead);
       res.json(montarResultado(lead));
     } catch (e) { res.status(500).json({ error: 'Falha ao abrir o resultado.' }); }
   });
@@ -296,6 +322,7 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
   return {
     async aoPagamento(pay) {
       const id = Number(String(pay.externalReference || '').split(':')[1]) || 0;
+      console.log(`  [descida] webhook do Asaas: pagamento ${pay.id} (lead ${id})`);
       if (!id) return;
       await liberar(await db.porId(id), Number(pay.value) || DESCIDA_PRECO);
     }
