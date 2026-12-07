@@ -11,7 +11,7 @@ import { ORDEM, MEC, CHAVE_MESTRA, CAMADA, NOMES_CAMADA, VERBO, CONSTELACAO, SAI
 const FUNDO = '#0A1117', FUNDO2 = '#101A22', OURO = '#D8B45A', OURO2 = '#F0D78C', OURO_E = '#8A7136',
   TINTA = '#ECE3CC', SUAVE = '#B9AF98', FRACO = '#7D7563', LINHA = '#2C3A44', VERMELHO = '#D98B78', VERDE = '#9DB89A';
 const NIVEL_NOME = { arcaica: 'Defesas arcaicas', imatura: 'Defesas imaturas', neurotica: 'Defesas neuróticas', madura: 'Defesas maduras' };
-const NIVEL_SUB = { arcaica: 'as mais primitivas, nascidas nos primeiros anos de vida', imatura: 'aliviam na hora, cobram caro depois', neurotica: 'as clássicas descritas por Freud', madura: 'o destino: formas saudáveis de lidar com a dor' };
+const NIVEL_SUB = { arcaica: 'as mais primitivas, nascidas nos primeiros anos de vida', imatura: 'aliviam na hora, cobram caro depois', neurotica: 'as clássicas do dia a dia adulto', madura: 'o destino: formas saudáveis de lidar com a dor' };
 const INTENS = ['leve', 'moderada', 'alta'];
 const limpa = s => String(s == null ? '' : s).replace(/[✦🔒🔓🗝️🛠️]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -290,8 +290,7 @@ export function gerarMapaPdf({ nome, pontos, data = new Date() }) {
     doc.y = 150;
     titulo('Uma última palavra', { align: 'center' });
     par(`${primeiro}, as suas defesas não são defeitos. Cada uma delas foi, um dia, a melhor forma que você encontrou para sobreviver ao que sentia. O que este mapa propõe não é destruí-las, mas conhecê-las tão bem que elas deixem de decidir por você.`, { align: 'center' });
-    citacao('"Onde estava o isso, ali deverá advir o eu."');
-    doc.font('Helvetica').fontSize(8).fillColor(FRACO).text('Sigmund Freud', { width: L, align: 'center' });
+    citacao('"Aquilo que é visto deixa de mandar em você."');
     doc.moveDown(2);
     doc.font('Helvetica').fontSize(8.6).fillColor(OURO).text('Voltar ao mapa', { width: L, align: 'center', goTo: 'mapa' });
 

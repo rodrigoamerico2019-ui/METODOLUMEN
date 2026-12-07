@@ -177,9 +177,9 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     liberando.add(lead.id);
     const atual = await db.porId(lead.id).catch(() => null);
     if (atual && atual.pago) { liberando.delete(lead.id); return; }
-    await db.atualizar(lead.id, { pago: true, pago_em: new Date(), valor: valor || DESCIDA_PRECO });
+    await db.atualizar(lead.id, { pago: true, pago_em: new Date(), valor: valor ?? DESCIDA_PRECO });
     liberando.delete(lead.id);
-    console.log(`  [descida] pagamento confirmado: lead ${lead.id}`);
+    console.log(`  [descida] ${valor === 0 ? 'cortesia liberada' : 'pagamento confirmado'}: lead ${lead.id}`);
     await emailAcesso(lead);
   }
 
@@ -225,6 +225,14 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
         origem: so(b.origem, 120) || null, token: crypto.randomBytes(20).toString('hex'),
         consentimento: 'Autorizou receber o resultado e conteúdos da DESCIDA/TRILUMEN em ' + new Date().toISOString()
       });
+      // cortesia: e-mails em DESCIDA_CORTESIA (separados por vírgula) recebem o mapa completo sem pagar
+      const cortesia = String(process.env.DESCIDA_CORTESIA || '').toLowerCase().split(/[,;\s]+/).filter(Boolean);
+      if (cortesia.includes(email)) {
+        await emailRelatorio(lead).catch(() => {});
+        await liberar(lead, 0);
+        const atual = await db.porId(lead.id);
+        return res.json({ ok: true, token: lead.token, resultado: montarResultado(atual) });
+      }
       emailRelatorio(lead).catch(() => {});
       res.json({ ok: true, token: lead.token, resultado: montarResultado(lead) });
     } catch (e) { console.error('  [descida] lead:', e.message); res.status(500).json({ error: 'Não consegui salvar agora. Tente de novo.' }); }

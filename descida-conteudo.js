@@ -11,7 +11,7 @@ export const MEC = {
   recalque: {
     nome: 'Recalque',
     frase: '"O que você empurrou para o porão não morreu. Só aprendeu a falar mais baixo."',
-    oque: 'Para Freud, o recalque é a pedra angular de todas as defesas: a mente afasta da consciência aquilo que seria doloroso demais sentir ou lembrar. Não é esquecer de propósito. É um esquecimento que acontece sozinho, para te poupar. Só que o conteúdo recalcado continua vivo, e volta disfarçado: no corpo, nos sonhos, nos lapsos e na ansiedade sem motivo aparente.',
+    oque: 'O recalque é a base de todas as defesas: a mente afasta da consciência aquilo que seria doloroso demais sentir ou lembrar. Não é esquecer de propósito. É um esquecimento que acontece sozinho, para te poupar. Só que o conteúdo recalcado continua vivo, e volta disfarçado: no corpo, nos sonhos, nos lapsos e na ansiedade sem motivo aparente.',
     vida: ['Você lembra pouco de certas fases da vida, sobretudo da infância.', 'Diz "estou bem" com sinceridade, e mesmo assim o corpo cansa, aperta, adoece.', 'Certos assuntos te dão um branco, ou você muda de assunto sem perceber.'],
     protege: 'Te protege de sentir de uma vez algo que, na época, você não tinha recursos para suportar.',
     custo: 'O que não é lembrado tende a ser repetido. A energia que você gasta mantendo a porta fechada é a energia que falta para viver.',
@@ -20,7 +20,7 @@ export const MEC = {
   projecao: {
     nome: 'Projeção',
     frase: '"Aquilo que mais te incomoda nos outros pode ser o endereço de algo que mora em você."',
-    oque: 'Na projeção, a mente pega um sentimento, desejo ou traço que é seu e que você não suporta reconhecer, e o coloca do lado de fora, numa outra pessoa. Assim o perigo deixa de estar dentro e passa a estar "lá fora", onde parece mais fácil de combater. Freud a via nos ciúmes, na desconfiança e em muitas das nossas antipatias.',
+    oque: 'Na projeção, a mente pega um sentimento, desejo ou traço que é seu e que você não suporta reconhecer, e o coloca do lado de fora, numa outra pessoa. Assim o perigo deixa de estar dentro e passa a estar "lá fora", onde parece mais fácil de combater. Ela aparece nos ciúmes, na desconfiança e em muitas das nossas antipatias.',
     vida: ['Você sente com frequência que estão te julgando, te passando para trás ou contra você.', 'Certas pessoas te irritam de um jeito desproporcional, sem que você saiba explicar por quê.', 'É mais fácil enxergar a raiva, a inveja ou o egoísmo dos outros do que os seus.'],
     protege: 'Te protege da culpa e da vergonha de reconhecer em si algo que você aprendeu que era errado ou feio.',
     custo: 'Os relacionamentos viram campo de batalha, e você luta contra pedaços de você mesmo, só que no rosto dos outros.',
@@ -29,7 +29,7 @@ export const MEC = {
   racionalizacao: {
     nome: 'Racionalização',
     frase: '"Você tem uma explicação para tudo. Menos para o vazio que fica depois dela."',
-    oque: 'A racionalização é a defesa dos inteligentes: diante de uma frustração, de um desejo ou de uma dor, a mente constrói rapidamente uma explicação lógica, aceitável e quase sempre convincente. Ela não é mentira. É uma verdade parcial que serve para não sentir a verdade inteira. Ernest Jones, discípulo de Freud, deu nome a esse mecanismo.',
+    oque: 'A racionalização é a defesa dos inteligentes: diante de uma frustração, de um desejo ou de uma dor, a mente constrói rapidamente uma explicação lógica, aceitável e quase sempre convincente. Ela não é mentira. É uma verdade parcial que serve para não sentir a verdade inteira.',
     vida: ['Quando perde algo, logo conclui que "no fundo, nem queria tanto".', 'Fala das próprias feridas com clareza, mas sem emoção, como se fosse a história de outra pessoa.', 'Pessoas próximas dizem que você "pensa demais" e "sente de menos".'],
     protege: 'Te protege da impotência: se tudo tem explicação, nada te pega desprevenido.',
     custo: 'Entender não é o mesmo que elaborar. A dor explicada, mas não sentida, continua mandando nas suas escolhas.',
@@ -38,7 +38,7 @@ export const MEC = {
   formacao: {
     nome: 'Formação Reativa',
     frase: '"Às vezes a gentileza excessiva é uma muralha construída sobre uma raiva que não teve permissão de existir."',
-    oque: 'Na formação reativa, a mente transforma um impulso inaceitável no seu oposto exato, e o exagera. A hostilidade vira doçura extrema; o desejo vira moralismo; a dependência vira autossuficiência rígida. Freud percebeu que o exagero é a pista: um sentimento verdadeiro é flexível; o reativo é rígido e cansativo.',
+    oque: 'Na formação reativa, a mente transforma um impulso inaceitável no seu oposto exato, e o exagera. A hostilidade vira doçura extrema; o desejo vira moralismo; a dependência vira autossuficiência rígida. O exagero é a pista: um sentimento verdadeiro é flexível; o reativo é rígido e cansativo.',
     vida: ['Você é "a pessoa boa" de todos os lugares, e se sente esgotado por isso.', 'Critica com força justamente aquilo que, em segredo, te atrai.', 'Ajuda todo mundo, mas não consegue pedir nada, nem quando precisa.'],
     protege: 'Te protege do medo de ser rejeitado, punido ou de perder o amor se mostrar o que sente de verdade.',
     custo: 'Viver o oposto do que se sente exige vigilância 24 horas. O resultado costuma ser exaustão, ressentimento silencioso e explosões raras e intensas.',
@@ -47,7 +47,7 @@ export const MEC = {
   deslocamento: {
     nome: 'Deslocamento',
     frase: '"Você não está brigando pelo que parece. Está brigando com quem não pôde enfrentar."',
-    oque: 'No deslocamento, a emoção é verdadeira, mas o alvo é trocado. A raiva do chefe, do pai ou da vida cai sobre alguém mais seguro: o parceiro, os filhos, o pet, o motorista do lado. Freud mostrou esse mecanismo nos sonhos e nas fobias: a energia sai do lugar perigoso e se fixa num lugar substituto.',
+    oque: 'No deslocamento, a emoção é verdadeira, mas o alvo é trocado. A raiva do chefe, do pai ou da vida cai sobre alguém mais seguro: o parceiro, os filhos, o pet, o motorista do lado. Ele aparece até nos sonhos e nos medos: a energia sai do lugar perigoso e se fixa num lugar substituto.',
     vida: ['Pequenas coisas te tiram do sério, enquanto as grandes você "engole".', 'Depois de explodir com alguém, percebe que o problema não era com aquela pessoa.', 'As discussões em casa raramente são sobre o assunto que realmente te dói.'],
     protege: 'Te protege do risco de enfrentar quem tem poder sobre você, ou de quem você tem medo de perder.',
     custo: 'Você fere quem está perto e segura, e o conflito verdadeiro nunca é resolvido, então a raiva sempre volta.',
@@ -56,7 +56,7 @@ export const MEC = {
   cisao: {
     nome: 'Cisão',
     frase: '"Ninguém é só bom ou só mau. Mas para uma parte sua, esse meio-termo ainda dá medo."',
-    oque: 'Na cisão, a mente divide o mundo, e a si mesma, em polos que não se tocam: tudo bom ou tudo mau, herói ou vilão, incrível ou fracasso. Freud descreveu essa divisão do ego, e Melanie Klein a aprofundou: é uma defesa precoce, de quando ainda não suportávamos que a mesma pessoa que cuida também frustra.',
+    oque: 'Na cisão, a mente divide o mundo, e a si mesma, em polos que não se tocam: tudo bom ou tudo mau, herói ou vilão, incrível ou fracasso. É uma defesa precoce, de quando ainda não suportávamos que a mesma pessoa que cuida também frustra.',
     vida: ['Você idealiza pessoas e, depois de uma decepção, passa a vê-las como totalmente más.', 'Oscila entre se achar incrível e se sentir um lixo, sem estação intermediária.', 'Os seus relacionamentos costumam ter começos intensos e finais abruptos.'],
     protege: 'Te protege da ambivalência, a dor de amar e odiar a mesma pessoa, ou de ser bom e falho ao mesmo tempo.',
     custo: 'Sem tons de cinza, cada frustração vira catástrofe e cada vínculo fica por um fio.',
@@ -71,7 +71,7 @@ const CHAVES = {
     corpo: 'Cansaço sem causa, tensão na nuca e no estômago, brancos de memória, sono pesado demais ou insônia, ansiedade que chega "do nada".',
     chave: [
       'Escreva por 10 minutos sem parar e sem reler, começando com: "O que eu não quero lembrar é…". Não corrija nada. O recalcado não aparece quando você procura; aparece quando você deixa de vigiar.',
-      'Durante 7 dias, anote ao acordar qualquer fragmento de sonho e, ao longo do dia, os seus lapsos (a palavra trocada, o nome esquecido). Freud chamou os sonhos de "estrada real para o inconsciente".',
+      'Durante 7 dias, anote ao acordar qualquer fragmento de sonho e, ao longo do dia, os seus lapsos (a palavra trocada, o nome esquecido). Os sonhos são um dos caminhos mais diretos para o inconsciente.',
       'Quando o corpo reagir sem motivo, pare e pergunte: "Se esse aperto tivesse uma lembrança, qual seria?". Espere a primeira imagem que vier, sem julgar.'
     ]
   },
@@ -125,7 +125,7 @@ for (const k of ORDEM) Object.assign(MEC[k], CHAVES[k]);
 
 export const CHAVE_MESTRA = {
   titulo: 'A chave mestra: recordar, repetir, elaborar',
-  texto: 'Em 1914 Freud escreveu que aquilo que não conseguimos recordar, nós repetimos, não como lembrança, mas como ação. Por isso você sente que muda e volta sempre ao mesmo ponto. A saída não é lutar contra as suas defesas: é vê-las agindo, nomeá-las e, aos poucos, dar palavras ao que elas guardam. Cada vez que você percebe uma defesa no momento em que ela liga, ela perde um pouco de força. É isso que a psicanálise chama de elaboração.',
+  texto: 'Aquilo que não conseguimos recordar, nós repetimos, não como lembrança, mas como ação. Por isso você sente que muda e volta sempre ao mesmo ponto. A saída não é lutar contra as suas defesas: é vê-las agindo, nomeá-las e, aos poucos, dar palavras ao que elas guardam. Cada vez que você percebe uma defesa no momento em que ela liga, ela perde um pouco de força. É isso que a psicanálise chama de elaboração.',
   passos: [
     'Perceber: notar o sinal no corpo ou o comportamento automático no instante em que acontece.',
     'Nomear: dizer para si mesmo qual mecanismo está agindo ("isso é deslocamento").',
@@ -172,16 +172,16 @@ export const FERRAMENTAS = [
   { nome: 'Intelectualização', nivel: 'neurotica', oque: 'Pensar e falar sobre as emoções de forma teórica, sem senti-las.', sinal: 'Saber explicar o próprio trauma com termos técnicos, sem nenhuma emoção.', ferramenta: 'Conte um episódio difícil usando só palavras simples, como se falasse com uma criança.' },
   { nome: 'Isolamento do afeto', nivel: 'neurotica', oque: 'Separar a lembrança da emoção que ela carrega: o fato fica, o sentimento some.', sinal: 'Contar algo terrível com voz neutra, "como se fosse com outra pessoa".', ferramenta: 'Ao contar uma lembrança difícil, pare no meio e pergunte: "O que meu corpo sente agora?".' },
   { nome: 'Anulação', nivel: 'neurotica', oque: 'Tentar "desfazer" um pensamento ou ato com outro ato, quase mágico.', sinal: 'Rituais depois de pensamentos ruins, presentes depois de brigas no lugar de conversar.', ferramenta: 'Troque o ritual de compensação por uma frase sincera: "Eu me arrependi de ___".' },
-  { nome: 'Conversão', nivel: 'neurotica', oque: 'Um conflito psíquico se transforma em sintoma físico, como Freud descreveu na histeria.', sinal: 'Sintomas no corpo que surgem em momentos de conflito e que exames não explicam.', ferramenta: 'Investigue sempre com um médico. Em paralelo, anote em que situações o sintoma aparece e o que você sentia.' },
+  { nome: 'Conversão', nivel: 'neurotica', oque: 'Um conflito psíquico se transforma em sintoma físico, sem que exista uma causa física que o explique.', sinal: 'Sintomas no corpo que surgem em momentos de conflito e que exames não explicam.', ferramenta: 'Investigue sempre com um médico. Em paralelo, anote em que situações o sintoma aparece e o que você sentia.' },
   { nome: 'Reversão', nivel: 'neurotica', oque: 'Transformar um sentimento no seu contrário, ou trocar o papel passivo pelo ativo.', sinal: 'Medo que vira coragem forçada; quem foi abandonado passa a abandonar primeiro.', ferramenta: 'Pergunte: "Qual era o sentimento original, antes de eu virá-lo do avesso?".' },
   { nome: 'Identificação', nivel: 'neurotica', oque: 'Assimilar traços de alguém importante para se sentir próximo ou seguro.', sinal: 'Gestos, frases e escolhas de vida que são cópia de pais ou figuras admiradas.', ferramenta: 'Liste três traços seus que vieram de alguém. Escolha conscientemente quais você quer manter.' },
   { nome: 'Moralização', nivel: 'neurotica', oque: 'Transformar conflitos emocionais em questões de certo e errado.', sinal: 'Julgamentos duros sobre o comportamento dos outros, dificuldade de sentir compaixão.', ferramenta: 'Quando julgar alguém, pergunte: "Se eu estivesse na história dele, o que eu sentiria?".' },
   { nome: 'Bloqueio', nivel: 'neurotica', oque: 'Interrupção súbita do pensamento ou da fala diante de algo carregado de emoção.', sinal: 'Branco em provas, entrevistas ou conversas importantes.', ferramenta: 'Quando der o branco, respire e diga: "Me deu um branco". Nomear alivia a pressão e o pensamento volta.' },
   { nome: 'Compensação', nivel: 'neurotica', oque: 'Exagerar em uma área para esconder um sentimento de inferioridade em outra.', sinal: 'Trabalhar, comprar ou se exibir em excesso para não sentir que não é suficiente.', ferramenta: 'Pergunte: "Do que eu estou tentando provar que não sou?". A resposta aponta a ferida.' },
-  { nome: 'Ascetismo', nivel: 'neurotica', oque: 'Negar a si mesmo prazeres e necessidades, como descreveu Anna Freud na adolescência.', sinal: 'Culpa ao descansar, ao comer bem, ao sentir prazer.', ferramenta: 'Permita-se um prazer pequeno por dia sem justificativa e observe a culpa que aparece, sem obedecer a ela.' },
+  { nome: 'Ascetismo', nivel: 'neurotica', oque: 'Negar a si mesmo prazeres e necessidades, como se o prazer fosse perigoso.', sinal: 'Culpa ao descansar, ao comer bem, ao sentir prazer.', ferramenta: 'Permita-se um prazer pequeno por dia sem justificativa e observe a culpa que aparece, sem obedecer a ela.' },
   { nome: 'Externalização', nivel: 'neurotica', oque: 'Atribuir aos outros e às circunstâncias a responsabilidade pelo que acontece com você.', sinal: '"Se não fosse ele…", "se as coisas fossem diferentes…".', ferramenta: 'Para cada problema, separe: o que é do outro, o que é da situação e o que é meu. Trabalhe só a sua parte.' },
   // ---- maduras (o destino: defesas saudáveis) ----
-  { nome: 'Sublimação', nivel: 'madura', oque: 'Transformar impulsos em criação, trabalho e cuidado, como Freud via na arte e na cultura.', sinal: 'Raiva que vira esporte, dor que vira arte, ferida que vira missão.', ferramenta: 'Escolha um canal para a emoção difícil desta semana: escrever, treinar, desenhar, cantar, servir.' },
+  { nome: 'Sublimação', nivel: 'madura', oque: 'Transformar impulsos em criação, trabalho e cuidado, como acontece na arte, no serviço e na cultura.', sinal: 'Raiva que vira esporte, dor que vira arte, ferida que vira missão.', ferramenta: 'Escolha um canal para a emoção difícil desta semana: escrever, treinar, desenhar, cantar, servir.' },
   { nome: 'Humor', nivel: 'madura', oque: 'Encontrar leveza na dor, sem negá-la.', sinal: 'Rir de si mesmo com carinho, não com desprezo.', ferramenta: 'Conte uma situação difícil a alguém de confiança e procure, juntos, o lado absurdo dela.' },
   { nome: 'Altruísmo', nivel: 'madura', oque: 'Cuidar dos outros de um jeito que também te faz bem, sem se anular.', sinal: 'Ajudar sem esperar retorno e sem se esgotar.', ferramenta: 'Antes de ajudar, pergunte: "Estou ajudando por amor ou por medo de ser rejeitado?".' },
   { nome: 'Antecipação', nivel: 'madura', oque: 'Preparar-se emocionalmente para algo difícil que está por vir.', sinal: 'Pensar com calma em cenários, sem catastrofizar.', ferramenta: 'Antes de um evento difícil, escreva: o que posso sentir, o que posso fazer, a quem posso pedir apoio.' },

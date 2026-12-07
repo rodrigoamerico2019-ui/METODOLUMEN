@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>DESCIDA · Qual mecanismo de defesa comanda a sua vida?</title>
-<meta name="description" content="Teste gratuito baseado na psicanálise de Freud: descubra qual mecanismo de defesa sua mente mais usa para te proteger, e o que ele esconde." />
+<meta name="description" content="Teste gratuito baseado na psicanálise: descubra qual mecanismo de defesa sua mente mais usa para te proteger, e o que ele esconde." />
 <meta property="og:title" content="Qual mecanismo de defesa comanda a sua vida?" />
 <meta property="og:description" content="12 perguntas. 3 minutos. Uma descida para dentro de você." />
 <meta name="theme-color" content="#07090c" />
@@ -233,7 +233,7 @@
     </button>
     <p class="virada">A resposta não está no que você pensa.<br><b>Está no que você nunca viu.</b></p>
     <button class="btn" onclick="entrar()">Entrar na minha mente</button>
-    <p class="nota">12 perguntas · 3 minutos · baseado na psicanálise de Sigmund Freud<br>Responda com o que você <i>faz</i>, não com o que gostaria de fazer.</p>
+    <p class="nota">12 perguntas · 3 minutos · baseado na psicanálise<br>Responda com o que você <i>faz</i>, não com o que gostaria de fazer.</p>
   </section>
 
   <!-- 2. perguntas -->
@@ -364,11 +364,11 @@ const P = [
 const DORES = {
   padrao:        ['Por que você sempre volta <em>para o mesmo lugar?</em>', 'Mesmo tipo de relação. Mesma briga. Mesma culpa.<br>Isso não é azar. É a sua mente te protegendo<br>de algo que você ainda não viu.'],
   sabotagem:     ['Você sabe o que precisa fazer. <em>Então por que não faz?</em>', 'Não é preguiça. Não é falta de força de vontade.<br>Uma parte de você trava de propósito,<br>e ela tem um motivo.'],
-  relacionamento:['Por que você sempre escolhe <em>quem te machuca?</em>', 'Pessoas diferentes, a mesma história.<br>Freud chamou isso de repetição:<br>a mente volta onde a ferida começou.'],
+  relacionamento:['Por que você sempre escolhe <em>quem te machuca?</em>', 'Pessoas diferentes, a mesma história.<br>Isso tem nome: repetição.<br>a mente volta onde a ferida começou.'],
   raiva:         ['Por que você explode <em>com quem mais ama?</em>', 'A raiva não é com eles.<br>Ela só encontrou o lugar mais seguro<br>para sair.'],
   culpa:         ['Por que você se sente culpado <em>sem ter feito nada?</em>', 'Existe uma voz dentro de você que cobra, julga e condena.<br>Ela não nasceu com você.<br>Alguém a colocou aí.'],
   vazio:         ['Você tem motivos para estar bem. <em>Então por que esse vazio?</em>', 'O vazio não é falta de coisas.<br>É a presença de algo que foi guardado<br>longe demais de você.'],
-  ansiedade:     ['Por que o peito aperta <em>sem motivo nenhum?</em>', 'Para Freud, a angústia é um sinal:<br>algo que você afastou da consciência<br>está tentando voltar.']
+  ansiedade:     ['Por que o peito aperta <em>sem motivo nenhum?</em>', 'A angústia é um sinal:<br>algo que você afastou da consciência<br>está tentando voltar.']
 };
 const CAMADAS = [
   { num: 'I', nome: 'CONSCIENTE', sub: 'o que você sabe sobre você' },
@@ -574,14 +574,14 @@ function renderResultado(d, novo){
         <h3>${esc(d.nome)}, o ${esc(m.nome.toLowerCase())} não vai embora sozinho.</h3>
         <p>Ele foi construído para te proteger, e continua trabalhando todos os dias, sem pedir licença, mesmo quando o perigo já passou há muito tempo.</p>
         <p>E ele não trabalha sozinho: <b>existem mais ${outros.length} defesas ativas no seu mapa</b>, e você ainda não sabe quais são. São elas que fazem você jurar que dessa vez vai ser diferente… e voltar ao mesmo ponto.</p>
-        <p class="cit">Freud mostrou em 1914: aquilo que não conseguimos lembrar, nós repetimos.</p>
+        <p class="cit">Aquilo que não conseguimos lembrar, nós repetimos.</p>
         <p>Pense na última vez em que você se perguntou "por que eu sou assim?". Sem enxergar o que age em você, a tendência é que daqui a um ano seja a mesma relação, a mesma briga, o mesmo cansaço. Só que com um ano a menos.</p>
       </div>
       <div class="esperanca">
         <small>Mas existe uma boa notícia</small>
         <h3>Uma defesa que é vista perde força.</h3>
         <p>Você não precisa destruir nada em você, nem virar outra pessoa. Precisa enxergar o que está trancado e ter a chave certa para cada porta. A partir do momento em que você reconhece uma defesa agindo, ela deixa de mandar sozinha.</p>
-        <p class="cit">"Onde estava o isso, ali deverá advir o eu."<span>Sigmund Freud</span></p>
+        <p class="cit">"Aquilo que é visto deixa de mandar em você."</p>
       </div>
       <div class="oferta">
         <div class="chaves-ico">🗝️</div>
@@ -593,7 +593,7 @@ function renderResultado(d, novo){
           <li><b>A chave para romper cada uma:</b> 3 passos práticos por defesa</li>
           <li><b>De onde vem cada defesa</b> na sua história, e como o seu corpo avisa quando ela liga</li>
           <li><b>As 47 ferramentas:</b> os mecanismos de defesa descritos pela psicanálise, cada um com um exercício</li>
-          <li><b>A chave mestra:</b> o caminho de Freud para parar de repetir</li>
+          <li><b>A chave mestra:</b> o caminho para parar de repetir</li>
         </ul>
         <div class="preco"><span>R$</span>14<small>,90</small></div>
         <p class="preco-sub">pagamento único · Pix ou cartão · acesso na hora</p>
@@ -656,7 +656,7 @@ function aguardarPagamento(){
 async function recarregar(){ const d = await fetch('/api/descida/r/' + token).then(r => r.json()); renderResultado(d, false); }
 
 // ---------- mapa completo (depois do pagamento) ----------
-const NIVEIS = { arcaica: ['Defesas arcaicas', 'as mais primitivas, nascidas nos primeiros anos de vida'], imatura: ['Defesas imaturas', 'aliviam na hora, cobram caro depois'], neurotica: ['Defesas neuróticas', 'as clássicas descritas por Freud'], madura: ['Defesas maduras', 'o destino: formas saudáveis de lidar com a dor'] };
+const NIVEIS = { arcaica: ['Defesas arcaicas', 'as mais primitivas, nascidas nos primeiros anos de vida'], imatura: ['Defesas imaturas', 'aliviam na hora, cobram caro depois'], neurotica: ['Defesas neuróticas', 'as clássicas do dia a dia adulto'], madura: ['Defesas maduras', 'o destino: formas saudáveis de lidar com a dor'] };
 function renderCompleto(d){
   const c = d.completo;
   $('resultado').innerHTML = `
