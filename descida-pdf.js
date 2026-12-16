@@ -8,8 +8,8 @@
 import PDFDocument from 'pdfkit';
 import { ORDEM, MEC, CHAVE_MESTRA, CAMADA, NOMES_CAMADA, VERBO, CONSTELACAO, SAIDA, cruzar } from './descida-conteudo.js';
 
-const FUNDO = '#0A1117', FUNDO2 = '#101A22', OURO = '#D8B45A', OURO2 = '#F0D78C', OURO_E = '#8A7136',
-  TINTA = '#ECE3CC', SUAVE = '#B9AF98', FRACO = '#7D7563', LINHA = '#2C3A44', VERMELHO = '#D98B78', VERDE = '#9DB89A';
+const FUNDO = '#25070D', FUNDO2 = '#371019', OURO = '#D9A66B', OURO2 = '#F4D7A6', OURO_E = '#A8733A',
+  TINTA = '#F7EEE2', SUAVE = '#DCC5B6', FRACO = '#A3837E', LINHA = '#4E1F2A', VERMELHO = '#E39A84', VERDE = '#B3BE93';
 const NIVEL_NOME = { arcaica: 'Defesas arcaicas', imatura: 'Defesas imaturas', neurotica: 'Defesas neuróticas', madura: 'Defesas maduras' };
 const NIVEL_SUB = { arcaica: 'as mais primitivas, nascidas nos primeiros anos de vida', imatura: 'aliviam na hora, cobram caro depois', neurotica: 'as clássicas do dia a dia adulto', madura: 'o destino: formas saudáveis de lidar com a dor' };
 const INTENS = ['leve', 'moderada', 'alta'];
@@ -21,7 +21,7 @@ export function gerarMapaPdf({ nome, pontos, data = new Date() }) {
     const rank = ORDEM.slice().sort((a, b) => (pontos[b] || 0) - (pontos[a] || 0) || ORDEM.indexOf(a) - ORDEM.indexOf(b));
     const cx = cruzar(pontos);
     const doc = new PDFDocument({ size: 'A5', margins: { top: 46, bottom: 52, left: 34, right: 34 }, autoFirstPage: false,
-      info: { Title: `Mapa da Psique de ${limpa(nome)}`, Author: 'DESCIDA · TriLumen', Subject: 'Mapa pessoal de mecanismos de defesa' } });
+      info: { Title: `Mapa da Psique de ${limpa(nome)}`, Author: 'DESCIDA · Nina Américo', Subject: 'Mapa pessoal de mecanismos de defesa' } });
     const partes = []; doc.on('data', b => partes.push(b)); doc.on('end', () => resolve(Buffer.concat(partes))); doc.on('error', reject);
     const W = 419.53, H = 595.28, L = W - 68;
     let comRodape = false;
@@ -52,12 +52,12 @@ export function gerarMapaPdf({ nome, pontos, data = new Date() }) {
     const barra = (x, y, w, v, cor = OURO) => { doc.save().roundedRect(x, y, w, 4, 2).fill(LINHA).roundedRect(x, y, Math.max(4, w * v / 100), 4, 2).fill(cor).restore(); };
     // ================= 1. CAPA =================
     doc.addPage();
-    const g = doc.radialGradient(W / 2, 250, 10, W / 2, 250, 260); g.stop(0, '#3A2F12').stop(.35, '#16191A').stop(1, FUNDO);
+    const g = doc.radialGradient(W / 2, 250, 10, W / 2, 250, 260); g.stop(0, '#5A2A1E').stop(.35, '#3A0C16').stop(1, FUNDO);
     doc.save().rect(0, 0, W, H).fill(g).restore();
     [150, 118, 88, 60, 34].forEach((r, i) => doc.save().circle(W / 2, 250, r).lineWidth(.7).strokeOpacity(.25 + i * .14).stroke(OURO).restore());
-    doc.save().circle(W / 2, 250, 9).fill('#000').circle(W / 2, 250, 9).lineWidth(1.4).stroke(OURO2).restore();
+    doc.save().circle(W / 2, 250, 9).fill('#12030A').circle(W / 2, 250, 9).lineWidth(1.4).stroke(OURO2).restore();
     doc.font('Helvetica-Bold').fontSize(9).fillColor(OURO).text('D E S C I D A', 34, 70, { width: L, align: 'center', characterSpacing: 3 });
-    doc.font('Helvetica').fontSize(7).fillColor(FRACO).text('UM MAPA DO SEU INCONSCIENTE · TRILUMEN', { width: L, align: 'center', characterSpacing: 1.5 });
+    doc.font('Helvetica').fontSize(7).fillColor(FRACO).text('UM MAPA DO SEU INCONSCIENTE · COM NINA AMÉRICO', { width: L, align: 'center', characterSpacing: 1.5 });
     doc.font('Times-Bold').fontSize(30).fillColor(OURO2).text('Mapa da Psique', 34, 418, { width: L, align: 'center' });
     doc.font('Times-Italic').fontSize(17).fillColor(TINTA).text(limpa(nome), { width: L, align: 'center' });
     doc.moveDown(.8);
@@ -90,7 +90,7 @@ export function gerarMapaPdf({ nome, pontos, data = new Date() }) {
     titulo('O seu mapa da psique', { align: 'center', depois: .1 });
     par('Do consciente (borda) ao inconsciente (centro). O tamanho de cada círculo mostra a força da defesa. Toque para abrir.', { align: 'center', cor: SUAVE, tam: 8.4 });
     const MX = W / 2, MY = 305, R = [168, 120, 74];
-    const gg = doc.radialGradient(MX, MY, 4, MX, MY, R[0]); gg.stop(0, '#000000').stop(.4, '#121A1F').stop(1, '#1B2830');
+    const gg = doc.radialGradient(MX, MY, 4, MX, MY, R[0]); gg.stop(0, '#12030A').stop(.4, '#2E0A13').stop(1, '#43141F');
     doc.save().circle(MX, MY, R[0]).fill(gg).restore();
     R.forEach((r, i) => doc.save().circle(MX, MY, r).lineWidth(.8).dash(i === 0 ? 0.1 : 3, { space: i === 0 ? 0 : 3 }).strokeOpacity(.55).stroke(OURO).undash().restore());
     NOMES_CAMADA.forEach((n, i) => doc.font('Helvetica-Bold').fontSize(6.3).fillColor(OURO_E).text(n.toUpperCase(), MX - 60, MY - R[i] + 5, { width: 120, align: 'center', characterSpacing: 1.4, lineBreak: false }));
@@ -117,10 +117,10 @@ export function gerarMapaPdf({ nome, pontos, data = new Date() }) {
     });
     rank.forEach((k, i) => {
       const p = pos[k], r = 9 + (pontos[k] || 0) / 100 * 15;
-      const cg = doc.radialGradient(p.x, p.y, 1, p.x, p.y, r); cg.stop(0, i === 0 ? OURO2 : '#C9A84F').stop(1, i === 0 ? '#7A5E1A' : '#3E3418');
+      const cg = doc.radialGradient(p.x, p.y, 1, p.x, p.y, r); cg.stop(0, i === 0 ? OURO2 : '#C98F5E').stop(1, i === 0 ? '#8A5A2C' : '#5A2A22');
       doc.save().circle(p.x, p.y, r).fill(cg).restore();
       doc.save().circle(p.x, p.y, r).lineWidth(i === 0 ? 1.6 : .8).stroke(OURO2).restore();
-      doc.font('Helvetica-Bold').fontSize(7.4).fillColor(i === 0 ? '#1A1405' : TINTA).text(String(pontos[k]) + '%', p.x - 20, p.y - 3.5, { width: 40, align: 'center', lineBreak: false });
+      doc.font('Helvetica-Bold').fontSize(7.4).fillColor(i === 0 ? '#330910' : TINTA).text(String(pontos[k]) + '%', p.x - 20, p.y - 3.5, { width: 40, align: 'center', lineBreak: false });
       doc.font('Helvetica-Bold').fontSize(7.6).fillColor(OURO2).text(MEC[k].nome.toUpperCase(), p.x - 45, p.y + r + 3, { width: 90, align: 'center', lineBreak: false, characterSpacing: .6 });
       doc.goTo(p.x - r, p.y - r, r * 2, r * 2 + 14, 'def-' + k);
     });

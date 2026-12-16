@@ -116,17 +116,18 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
   }
 
   function moldura(conteudo) {
-    return `<div style="background:#07090c;padding:28px 14px;font-family:Arial,Helvetica,sans-serif">
-      <div style="max-width:560px;margin:0 auto;background:#0d1117;border:1px solid #3a3220;border-radius:16px;padding:28px 24px;color:#e9e0c9">
-        <p style="text-align:center;letter-spacing:6px;color:#E4C878;font-size:13px;margin:0">DESCIDA</p>
-        <p style="text-align:center;letter-spacing:2px;color:#7a725f;font-size:10px;margin:4px 0 22px">UM MAPA DO SEU INCONSCIENTE · TRILUMEN</p>
+    return `<div style="background:#EFE1CF;padding:28px 14px;font-family:Montserrat,Arial,Helvetica,sans-serif">
+      <div style="max-width:560px;margin:0 auto;background:#F7EEE2;border:1px solid #E9CDB5;border-radius:16px;padding:28px 24px;color:#3B2228">
+        <p style="text-align:center;margin:0 0 6px"><img src="${BASE()}/descida-nina.png" alt="Nina Américo" width="58" style="width:58px;height:auto"></p>
+        <p style="text-align:center;letter-spacing:6px;color:#5A1420;font-size:13px;margin:0;font-family:Georgia,serif">DESCIDA</p>
+        <p style="text-align:center;letter-spacing:2px;color:#A8733A;font-size:10px;margin:4px 0 22px">UM MAPA DO SEU INCONSCIENTE · COM NINA AMÉRICO</p>
         ${conteudo}
-        <p style="font-size:11px;color:#6f6857;line-height:1.6;margin-top:28px;border-top:1px solid #2a2619;padding-top:14px">
+        <p style="font-size:11px;color:#8a6d6a;line-height:1.6;margin-top:28px;border-top:1px solid #E9CDB5;padding-top:14px">
           Ferramenta de autoconhecimento inspirada na teoria psicanalítica. Não é diagnóstico e não substitui terapia.
           Em sofrimento intenso, ligue 188 (CVV, 24h, gratuito).</p>
       </div></div>`;
   }
-  const botao = (url, txt) => `<p style="text-align:center;margin:26px 0 6px"><a href="${url}" style="background:#C9A227;color:#2a2208;text-decoration:none;font-weight:bold;padding:15px 26px;border-radius:12px;display:inline-block">${txt}</a></p>`;
+  const botao = (url, txt) => `<p style="text-align:center;margin:26px 0 6px"><a href="${url}" style="background:#5A1420;color:#F7EEE2;text-decoration:none;font-weight:bold;padding:15px 26px;border-radius:12px;display:inline-block">${txt}</a></p>`;
 
   async function emailRelatorio(lead) {
     const m = MEC[lead.principal]; if (!m) return;
@@ -134,17 +135,17 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     const link = `${BASE()}/descida.html?r=${lead.token}`;
     const html = moldura(`
       <p style="font-size:15px;line-height:1.6">${nome}, este é o seu relatório.</p>
-      <p style="text-align:center;font-size:11px;letter-spacing:3px;color:#7a725f;margin:22px 0 4px">O MECANISMO QUE MAIS AGE EM VOCÊ</p>
-      <p style="text-align:center;font-size:32px;color:#E4C878;margin:0;font-family:Georgia,serif">${esc(m.nome)}</p>
+      <p style="text-align:center;font-size:11px;letter-spacing:3px;color:#9a7b78;margin:22px 0 4px">O MECANISMO QUE MAIS AGE EM VOCÊ</p>
+      <p style="text-align:center;font-size:32px;color:#5A1420;margin:0;font-family:Georgia,serif">${esc(m.nome)}</p>
       <p style="text-align:center;font-style:italic;font-size:18px;line-height:1.5;font-family:Georgia,serif;margin:18px 6px">${esc(m.frase)}</p>
-      <p style="font-size:14px;line-height:1.7;color:#d6ccb4">${esc(m.oque)}</p>
-      <p style="font-size:12px;letter-spacing:2px;color:#E4C878;margin-top:20px">COMO APARECE NA SUA VIDA</p>
-      <ul style="font-size:14px;line-height:1.7;color:#d6ccb4;padding-left:18px">${m.vida.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
-      <p style="font-size:12px;letter-spacing:2px;color:#E4C878;margin-top:20px">O PREÇO QUE VOCÊ PAGA</p>
-      <p style="font-size:14px;line-height:1.7;color:#d6ccb4">${esc(m.custo)}</p>
-      <div style="border:1px solid #5c4d22;background:#151208;border-radius:14px;padding:18px;margin-top:24px;text-align:center">
+      <p style="font-size:14px;line-height:1.7;color:#4a2f35">${esc(m.oque)}</p>
+      <p style="font-size:12px;letter-spacing:2px;color:#A8733A;margin-top:20px">COMO APARECE NA SUA VIDA</p>
+      <ul style="font-size:14px;line-height:1.7;color:#4a2f35;padding-left:18px">${m.vida.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+      <p style="font-size:12px;letter-spacing:2px;color:#A8733A;margin-top:20px">O PREÇO QUE VOCÊ PAGA</p>
+      <p style="font-size:14px;line-height:1.7;color:#4a2f35">${esc(m.custo)}</p>
+      <div style="border:1px solid #D9A66B;background:#FBF4EA;border-radius:14px;padding:18px;margin-top:24px;text-align:center">
         <p style="font-size:15px;margin:0 0 8px"><b>🔒 Outras 5 defesas continuam trancadas.</b></p>
-        <p style="font-size:13px;line-height:1.6;color:#b7ad95;margin:0">São elas que fazem você mudar e voltar sempre ao mesmo ponto.
+        <p style="font-size:13px;line-height:1.6;color:#6D5157;margin:0">São elas que fazem você mudar e voltar sempre ao mesmo ponto.
           As chaves para romper cada uma, e as 47 ferramentas, estão no seu mapa completo, por R$ 14,90.</p>
         ${botao(link, 'Destravar minhas chaves')}
       </div>`);
@@ -157,13 +158,13 @@ export function registrarDescida(app, { pool, adminKey, asaas, asaasOn, mailer }
     const nome = esc(so(lead.nome).split(/\s+/)[0]);
     const link = `${BASE()}/descida.html?r=${lead.token}`;
     const html = moldura(`
-      <p style="font-size:22px;text-align:center;font-family:Georgia,serif;color:#E4C878;margin:6px 0 14px">Suas chaves estão liberadas.</p>
+      <p style="font-size:22px;text-align:center;font-family:Georgia,serif;color:#5A1420;margin:6px 0 14px">Suas chaves estão liberadas.</p>
       <p style="font-size:15px;line-height:1.7">${nome}, o pagamento foi confirmado. Em anexo está o seu <b>Mapa da Psique</b>:
         um PDF pessoal e navegável, feito a partir das suas respostas e cruzado com os 47 mecanismos de defesa.</p>
-      <p style="font-size:14px;line-height:1.7;color:#d6ccb4">Toque nos círculos do mapa para descer até cada defesa. Lá estão a origem, os sinais do corpo,
+      <p style="font-size:14px;line-height:1.7;color:#4a2f35">Toque nos círculos do mapa para descer até cada defesa. Lá estão a origem, os sinais do corpo,
         as chaves para romper, as armadilhas da sua mente, as áreas da vida em que você paga o preço e um plano de 4 semanas.</p>
       ${botao(link, 'Abrir meu mapa completo online')}
-      <p style="font-size:12px;color:#7a725f;text-align:center;line-height:1.6">Guarde este e-mail: este link é o seu acesso pessoal. Não compartilhe.</p>`);
+      <p style="font-size:12px;color:#9a7b78;text-align:center;line-height:1.6">Guarde este e-mail: este link é o seu acesso pessoal. Não compartilhe.</p>`);
     let anexos;
     try { anexos = [{ filename: nomeArquivo(lead), content: await gerarMapaPdf({ nome: lead.nome, pontos: lead.pontos || {} }), contentType: 'application/pdf' }]; }
     catch (e) { console.error('  [descida] pdf:', e.message); }
